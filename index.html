@@ -1,0 +1,4126 @@
+<!DOCTYPE html>
+<html lang="en" data-phase="focus" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearth — Cozy Pomodoro</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d46747'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fffaf5' stroke-width='6'/%3E%3C/svg%3E" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — Warm & Cozy Phase-Driven Paper Palettes
+       ============================================================ */
+    :root {
+      --font-ui: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 10px 30px -12px rgba(68, 42, 26, 0.12), 0 2px 6px rgba(68, 42, 26, 0.05);
+      --shadow-soft: 0 4px 14px -4px rgba(68, 42, 26, 0.12);
+      --shadow-handle: 0 3px 10px rgba(45, 25, 14, 0.24);
+
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Light Paper — Focus (Warm Apricot / Terracotta) */
+    html[data-theme="light"][data-phase="focus"] {
+      --bg-canvas: #f7ece2;
+      --bg-canvas-2: #f1dccb;
+      --surface: #fffaf5;
+      --surface-subtle: #f5ebe1;
+      --surface-hover: #eedfd1;
+      --ink: #38271f;
+      --ink-muted: #7a6255;
+      --ink-faint: #a89082;
+      --border: rgba(120, 80, 56, 0.14);
+      --border-strong: rgba(120, 80, 56, 0.24);
+      --accent: #d46646;
+      --accent-hover: #bf5637;
+      --accent-soft: rgba(212, 102, 70, 0.13);
+      --accent-soft-2: rgba(212, 102, 70, 0.22);
+      --accent-ink: #fffaf5;
+      --ring-track: rgba(212, 102, 70, 0.16);
+      --ring-extend: #b44729;
+      --success: #548a63;
+      --success-soft: rgba(84, 138, 99, 0.15);
+      --danger: #c64b4b;
+      --danger-soft: rgba(198, 75, 75, 0.12);
+    }
+
+    /* Light Paper — Short Break (Soft Sage Leaf) */
+    html[data-theme="light"][data-phase="short"] {
+      --bg-canvas: #e7f0e6;
+      --bg-canvas-2: #d8e7d6;
+      --surface: #f9fcf8;
+      --surface-subtle: #ecf4eb;
+      --surface-hover: #e1ecdf;
+      --ink: #233327;
+      --ink-muted: #5a7260;
+      --ink-faint: #899f8e;
+      --border: rgba(58, 96, 68, 0.14);
+      --border-strong: rgba(58, 96, 68, 0.24);
+      --accent: #568a65;
+      --accent-hover: #477655;
+      --accent-soft: rgba(86, 138, 101, 0.14);
+      --accent-soft-2: rgba(86, 138, 101, 0.24);
+      --accent-ink: #f9fcf8;
+      --ring-track: rgba(86, 138, 101, 0.16);
+      --ring-extend: #396547;
+      --success: #467d56;
+      --success-soft: rgba(70, 125, 86, 0.15);
+      --danger: #c15454;
+      --danger-soft: rgba(193, 84, 84, 0.12);
+    }
+
+    /* Light Paper — Long Break (Misty Dusk-Blue) */
+    html[data-theme="light"][data-phase="long"] {
+      --bg-canvas: #e6ecf3;
+      --bg-canvas-2: #d7e2ee;
+      --surface: #f8fafd;
+      --surface-subtle: #ecf1f7;
+      --surface-hover: #e0e8f2;
+      --ink: #24303e;
+      --ink-muted: #5b6c81;
+      --ink-faint: #8998ac;
+      --border: rgba(58, 80, 110, 0.14);
+      --border-strong: rgba(58, 80, 110, 0.24);
+      --accent: #5778a2;
+      --accent-hover: #48668e;
+      --accent-soft: rgba(87, 120, 162, 0.14);
+      --accent-soft-2: rgba(87, 120, 162, 0.24);
+      --accent-ink: #f8fafd;
+      --ring-track: rgba(87, 120, 162, 0.16);
+      --ring-extend: #3c5980;
+      --success: #548a63;
+      --success-soft: rgba(84, 138, 99, 0.15);
+      --danger: #c2555a;
+      --danger-soft: rgba(194, 85, 90, 0.12);
+    }
+
+    /* Cozy Dark — Warm Espresso / Charcoal with Subtle Phase Shifts */
+    html[data-theme="dark"] {
+      --shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.24);
+      --shadow-soft: 0 4px 14px -4px rgba(0, 0, 0, 0.35);
+      --shadow-handle: 0 3px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    html[data-theme="dark"][data-phase="focus"] {
+      --bg-canvas: #221a17;
+      --bg-canvas-2: #2d211c;
+      --surface: #2d231f;
+      --surface-subtle: #372b26;
+      --surface-hover: #43352e;
+      --ink: #f5ebe2;
+      --ink-muted: #baa597;
+      --ink-faint: #8a7568;
+      --border: rgba(246, 224, 206, 0.10);
+      --border-strong: rgba(246, 224, 206, 0.20);
+      --accent: #e48464;
+      --accent-hover: #ee9476;
+      --accent-soft: rgba(228, 132, 100, 0.18);
+      --accent-soft-2: rgba(228, 132, 100, 0.28);
+      --accent-ink: #231814;
+      --ring-track: rgba(228, 132, 100, 0.18);
+      --ring-extend: #f3a68a;
+      --success: #7db88d;
+      --success-soft: rgba(125, 184, 141, 0.18);
+      --danger: #e07878;
+      --danger-soft: rgba(224, 120, 120, 0.16);
+    }
+
+    html[data-theme="dark"][data-phase="short"] {
+      --bg-canvas: #18211b;
+      --bg-canvas-2: #202d24;
+      --surface: #212c25;
+      --surface-subtle: #2b3930;
+      --surface-hover: #35463b;
+      --ink: #eaf2eb;
+      --ink-muted: #a1b8a6;
+      --ink-faint: #738a78;
+      --border: rgba(220, 240, 224, 0.10);
+      --border-strong: rgba(220, 240, 224, 0.20);
+      --accent: #7db68c;
+      --accent-hover: #90c59e;
+      --accent-soft: rgba(125, 182, 140, 0.18);
+      --accent-soft-2: rgba(125, 182, 140, 0.28);
+      --accent-ink: #142117;
+      --ring-track: rgba(125, 182, 140, 0.18);
+      --ring-extend: #a6d4b2;
+      --success: #82bf93;
+      --success-soft: rgba(130, 191, 147, 0.18);
+      --danger: #df7b7b;
+      --danger-soft: rgba(223, 123, 123, 0.16);
+    }
+
+    html[data-theme="dark"][data-phase="long"] {
+      --bg-canvas: #191f27;
+      --bg-canvas-2: #212935;
+      --surface: #222a35;
+      --surface-subtle: #2c3543;
+      --surface-hover: #374253;
+      --ink: #ebf0f7;
+      --ink-muted: #a1b2c9;
+      --ink-faint: #73849c;
+      --border: rgba(220, 232, 248, 0.10);
+      --border-strong: rgba(220, 232, 248, 0.20);
+      --accent: #84a6d1;
+      --accent-hover: #97b6dd;
+      --accent-soft: rgba(132, 166, 209, 0.18);
+      --accent-soft-2: rgba(132, 166, 209, 0.28);
+      --accent-ink: #141c27;
+      --ring-track: rgba(132, 166, 209, 0.18);
+      --ring-extend: #abc6e8;
+      --success: #7db88d;
+      --success-soft: rgba(125, 184, 141, 0.18);
+      --danger: #df7d81;
+      --danger-soft: rgba(223, 125, 129, 0.16);
+    }
+
+    /* ============================================================
+       BASE & PAPER TEXTURE
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 12%, var(--bg-canvas-2) 0%, transparent 52%),
+        radial-gradient(circle at 88% 84%, var(--bg-canvas-2) 0%, transparent 48%),
+        var(--bg-canvas);
+      transition: background-color 0.6s ease, color 0.35s ease;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle warm stationery paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       APP SHELL — Fits 1 Desktop Viewport Cleanly
+       ============================================================ */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 22px 24px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.5s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1.12rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(40, 25, 15, 0.04);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    .icon-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-soft-2);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Two-Column Main Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Cozy Paper Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.35s ease;
+    }
+
+    /* ============================================================
+       TIMER HERO CARD
+       ============================================================ */
+    .timer-card {
+      padding: 20px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Phase Segmented Switcher */
+    .phase-tabs {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      gap: 4px;
+      width: 100%;
+      max-width: 370px;
+    }
+
+    .phase-tab {
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 650;
+      color: var(--ink-muted);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-spring), box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .phase-tab:hover:not(.is-active) {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .phase-tab.is-active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(45, 25, 14, 0.08);
+    }
+
+    /* Draggable SVG Ring */
+    .ring-stage {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      display: grid;
+      place-items: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .ring-stage.is-celebrating::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      opacity: 0;
+      animation: ringPulse 0.9s var(--ease-smooth) 2;
+      pointer-events: none;
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.94); opacity: 0.65; }
+      100% { transform: scale(1.14); opacity: 0; }
+    }
+
+    .timer-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ring-ticks line {
+      stroke: var(--ink-faint);
+      opacity: 0.35;
+      stroke-linecap: round;
+    }
+
+    .ring-ticks line.major {
+      opacity: 0.6;
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 13;
+      cursor: pointer;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 13;
+      stroke-linecap: round;
+      pointer-events: none;
+      transition: stroke 0.5s ease;
+    }
+
+    .ring-extend {
+      fill: none;
+      stroke: var(--ring-extend);
+      stroke-width: 13;
+      stroke-linecap: round;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, stroke 0.5s ease;
+    }
+
+    .ring-extend.is-visible {
+      opacity: 0.85;
+    }
+
+    .ring-handle-hit {
+      fill: transparent;
+      cursor: grab;
+    }
+
+    .ring-stage.is-dragging .ring-handle-hit,
+    .ring-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .ring-handle {
+      fill: var(--surface);
+      stroke: var(--accent);
+      stroke-width: 4.5;
+      filter: drop-shadow(0 3px 6px rgba(45, 25, 14, 0.22));
+      transition: r 0.18s var(--ease-spring), stroke 0.4s ease, fill 0.35s ease;
+      pointer-events: none;
+    }
+
+    .ring-handle-inner {
+      fill: var(--accent);
+      transition: r 0.18s var(--ease-spring), fill 0.4s ease;
+      pointer-events: none;
+    }
+
+    .ring-stage:hover .ring-handle,
+    .ring-stage.is-dragging .ring-handle {
+      r: 12.5;
+    }
+
+    .ring-stage.is-dragging .ring-handle-inner {
+      r: 4.5;
+    }
+
+    /* Center Countdown Readout */
+    .ring-center {
+      position: absolute;
+      inset: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      gap: 4px;
+    }
+
+    .phase-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: color 0.4s ease;
+    }
+
+    .time-digits {
+      font-size: 3.65rem;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      color: var(--ink);
+    }
+
+    .ring-hint {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      min-height: 1.2em;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ring-stage.is-dragging .ring-hint {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    /* Active Task Pill inside Timer Card */
+    .active-task-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .active-task-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .active-task-pill.is-empty .active-task-dot {
+      background: var(--ink-faint);
+    }
+
+    .active-task-name {
+      color: var(--ink);
+      font-weight: 650;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 260px;
+    }
+
+    .active-task-pill.is-empty .active-task-name {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Primary Timer Controls */
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      height: 50px;
+      min-width: 154px;
+      padding: 0 28px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 20px -6px var(--accent-soft-2), 0 3px 0 rgba(0, 0, 0, 0.09);
+      transition: background-color 0.25s ease, transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-secondary {
+      height: 44px;
+      width: 44px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.94);
+    }
+
+    .btn-secondary svg, .btn-primary svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* ============================================================
+       AMBIENT MINI-MIXER CARD
+       ============================================================ */
+    .ambient-card {
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 720;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+    }
+
+    .ambient-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 650;
+      color: var(--ink-muted);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-toggle:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .pill-toggle.is-on {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-soft-2);
+    }
+
+    .pill-toggle .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    .pill-toggle.is-on .dot {
+      opacity: 1;
+    }
+
+    .mixer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sound-tile {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .sound-tile.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-2);
+    }
+
+    .sound-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sound-toggle-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      font-weight: 650;
+      color: var(--ink);
+      text-align: left;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sound-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .sound-tile.is-active .sound-icon {
+      background: var(--accent);
+      color: var(--accent-ink);
+      transform: scale(1.05);
+    }
+
+    .sound-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .sound-status-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sound-tile.is-active .sound-status-tag {
+      color: var(--accent);
+    }
+
+    /* Cozy Range Slider */
+    input[type="range"].cozy-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].cozy-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 2px 5px rgba(30, 18, 10, 0.25);
+      transition: transform 0.15s var(--ease-spring);
+    }
+
+    input[type="range"].cozy-range::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    input[type="range"].cozy-range::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 2px 5px rgba(30, 18, 10, 0.25);
+    }
+
+    .ambient-footnote {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 1.2em;
+    }
+
+    /* ============================================================
+       DAILY STATS CARD
+       ============================================================ */
+    .stats-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stats-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metric-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-value {
+      font-size: 1.32rem;
+      font-weight: 760;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Cycle Dots + Goal Bar */
+    .progress-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cycle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .cycle-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .cycle-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      border: 2px solid var(--border-strong);
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-spring);
+    }
+
+    .cycle-dot.is-filled {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.08);
+    }
+
+    .goal-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .goal-bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .goal-track {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .goal-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      transition: width 0.5s var(--ease-smooth), background-color 0.45s ease;
+    }
+
+    /* ============================================================
+       TASK LIST CARD
+       ============================================================ */
+    .tasks-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .task-input::placeholder {
+      color: var(--ink-faint);
+    }
+
+    .task-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .est-stepper {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0 4px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .est-btn {
+      width: 24px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .est-btn:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .est-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .btn-add {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, transform 0.18s var(--ease-spring);
+    }
+
+    .btn-add:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-add:active {
+      transform: scale(0.96);
+    }
+
+    /* Task List Scroll Container */
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .task-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .task-list::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .task-empty {
+      padding: 22px 14px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1.5px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, opacity 0.2s ease;
+    }
+
+    .task-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .task-item.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .task-item.is-completed {
+      opacity: 0.62;
+    }
+
+    .task-item.is-dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+
+    .task-item.drag-over {
+      border-color: var(--accent);
+      box-shadow: 0 -2px 0 var(--accent);
+    }
+
+    .task-drag-grip {
+      color: var(--ink-faint);
+      cursor: grab;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+
+    .task-drag-grip:hover {
+      color: var(--ink-muted);
+    }
+
+    .task-check {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .task-check:hover {
+      border-color: var(--accent);
+    }
+
+    .task-item.is-completed .task-check {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-title {
+      font-size: 0.88rem;
+      font-weight: 620;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .task-item.is-completed .task-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .task-count-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .task-count-pill.is-reached {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: transparent;
+      animation: softGlow 1.6s ease 2;
+    }
+
+    @keyframes softGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .active-badge {
+      font-size: 0.67rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .task-act-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .task-act-btn:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .task-act-btn.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .task-act-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Inline Task Edit Row */
+    .task-edit-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .task-edit-input {
+      flex: 1;
+      min-width: 0;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: var(--surface);
+      font-size: 0.85rem;
+    }
+
+    .task-edit-est {
+      width: 52px;
+      height: 32px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .tasks-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding-top: 2px;
+    }
+
+    .text-link-btn {
+      font-size: 0.77rem;
+      font-weight: 650;
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .text-link-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* ============================================================
+       SETTINGS DRAWER & SHORTCUTS MODAL
+       ============================================================ */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 16, 11, 0.36);
+      backdrop-filter: blur(3px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(410px, calc(100vw - 24px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(20, 12, 8, 0.32);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(100% + 24px));
+      transition: transform 0.34s var(--ease-smooth);
+      overflow: hidden;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 1.06rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setting-group-label {
+      font-size: 0.74rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .duration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .field-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .field-card label {
+      font-size: 0.74rem;
+      font-weight: 650;
+      color: var(--ink-muted);
+    }
+
+    .field-card input[type="number"] {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 1.15rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .field-card input[type="number"]:focus {
+      outline: none;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .setting-row-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .setting-row-title {
+      font-size: 0.87rem;
+      font-weight: 650;
+    }
+
+    .setting-row-desc {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .mini-num-input {
+      width: 64px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cozy Toggle Switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: background-color 0.22s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(19px);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .chime-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chime-pill {
+      padding: 9px 8px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .chime-pill:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .chime-pill.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .danger-btn {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-align: center;
+      transition: filter 0.15s ease;
+    }
+
+    .danger-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    /* Shortcuts Modal */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      width: min(390px, calc(100vw - 28px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(20, 12, 8, 0.3);
+      z-index: 55;
+      padding: 20px 22px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 2px 0 var(--border);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    /* Toast Banner */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: min(460px, calc(100vw - 28px));
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.3s var(--ease-spring);
+      text-align: center;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Celebration Canvas */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* ============================================================
+       RESPONSIVE & REDUCED MOTION
+       ============================================================ */
+    @media (max-width: 860px) {
+      .app-shell {
+        padding: 12px 14px 28px;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .task-list {
+        max-height: none;
+      }
+      .ring-stage {
+        width: 248px;
+        height: 248px;
+      }
+      .time-digits {
+        font-size: 3.3rem;
+      }
+      .icon-btn .btn-label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mixer-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-metrics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .task-form {
+        flex-wrap: wrap;
+      }
+      .task-input {
+        flex-basis: 100%;
+      }
+      .est-stepper {
+        flex: 1;
+        justify-content: center;
+      }
+      .btn-add {
+        flex: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 1.5"></path>
+            <path d="M9.5 3.5c1.5 1 3.5 1 5 0"></path>
+            <path d="M12 5V3"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Hearth</span>
+          <span class="brand-sub">Cozy Pomodoro Studio</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-notify" class="icon-btn" type="button" title="Toggle desktop notifications" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="btn-label" id="notify-label">Alerts</span>
+        </button>
+
+        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Cozy Dark mode" aria-pressed="false">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="btn-label" id="theme-label">Cozy Dark</span>
+        </button>
+
+        <button id="btn-shortcuts" class="icon-btn" type="button" title="Keyboard shortcuts (?)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+
+        <button id="btn-settings" class="icon-btn" type="button" title="Timer & audio settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span class="btn-label">Settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace">
+      <!-- LEFT COLUMN: Timer Hero + Ambient Mini-Mixer -->
+      <div class="col-left">
+        <section class="card timer-card" aria-label="Pomodoro timer">
+          <div class="phase-tabs" role="tablist" aria-label="Timer phases">
+            <button class="phase-tab is-active" role="tab" aria-selected="true" data-phase-btn="focus" type="button">Focus</button>
+            <button class="phase-tab" role="tab" aria-selected="false" data-phase-btn="short" type="button">Short Break</button>
+            <button class="phase-tab" role="tab" aria-selected="false" data-phase-btn="long" type="button">Long Break</button>
+          </div>
+
+          <div class="ring-stage" id="ring-stage">
+            <svg class="timer-svg" id="timer-svg" viewBox="0 0 280 280" aria-hidden="true">
+              <g class="ring-ticks" id="ring-ticks"></g>
+              <circle class="ring-track" id="ring-track" cx="140" cy="140" r="112"></circle>
+              <circle class="ring-progress" id="ring-progress" cx="140" cy="140" r="112" transform="rotate(-90 140 140)"></circle>
+              <circle class="ring-extend" id="ring-extend" cx="140" cy="140" r="112" transform="rotate(-90 140 140)"></circle>
+              <g id="ring-handle-group" transform="translate(140, 28)">
+                <circle class="ring-handle-hit" id="ring-handle-hit" cx="0" cy="0" r="24" tabindex="0" role="slider" aria-label="Adjust current session minutes" aria-valuemin="1" aria-valuemax="60" aria-valuenow="25"></circle>
+                <circle class="ring-handle" cx="0" cy="0" r="10.5"></circle>
+                <circle class="ring-handle-inner" cx="0" cy="0" r="3.5"></circle>
+              </g>
+            </svg>
+
+            <div class="ring-center" aria-live="off">
+              <span class="phase-kicker" id="phase-kicker">Time to Focus</span>
+              <div class="time-digits" id="time-display">25:00</div>
+              <span class="ring-hint" id="ring-hint">Drag dial to tweak</span>
+            </div>
+          </div>
+
+          <div class="active-task-pill is-empty" id="active-task-pill">
+            <span class="active-task-dot" aria-hidden="true"></span>
+            <span class="active-task-name" id="active-task-label">Pick a task to focus on</span>
+          </div>
+
+          <div class="timer-controls">
+            <button id="btn-reset" class="btn-secondary" type="button" title="Reset current phase (R)" aria-label="Reset timer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+            </button>
+
+            <button id="btn-start-pause" class="btn-primary" type="button" title="Start or pause (Space)">
+              <svg id="play-pause-icon" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="7 4 20 12 7 20 7 4"></polygon>
+              </svg>
+              <span id="play-pause-label">Start</span>
+            </button>
+
+            <button id="btn-skip" class="btn-secondary" type="button" title="Skip to next phase (S)" aria-label="Skip phase">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Ambient Mini-Mixer -->
+        <section class="card ambient-card" aria-label="Ambient sound mixer">
+          <div class="section-head">
+            <div class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              <span>Ambient Mixer</span>
+            </div>
+            <div class="ambient-head-actions">
+              <button id="btn-focus-only" class="pill-toggle is-on" type="button" title="Automatically fade ambient sound in during Focus and out during breaks or pauses" aria-pressed="true">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Focus only</span>
+              </button>
+              <button id="btn-mute-ambient" class="pill-toggle" type="button" title="Mute/unmute all ambient layers (M)" aria-pressed="false">
+                <span id="mute-label">Sound On</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mixer-grid" id="mixer-grid">
+            <!-- Populated cleanly via JS -->
+          </div>
+
+          <div class="ambient-footnote">
+            <span id="ambient-status">Toggle any layers to blend your cozy study backdrop.</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Daily Stats + Task List -->
+      <div class="col-right">
+        <section class="card stats-card" aria-label="Daily progress">
+          <div class="section-head">
+            <div class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V10"></path>
+                <path d="M18 20V4"></path>
+                <path d="M6 20v-4"></path>
+              </svg>
+              <span>Today's Rhythm</span>
+            </div>
+            <span style="font-size:0.76rem;color:var(--ink-muted);font-weight:600;" id="today-date-label"></span>
+          </div>
+
+          <div class="stats-metrics">
+            <div class="metric-box">
+              <span class="metric-value" id="stat-pomos">0</span>
+              <span class="metric-label">Pomodoros</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value" id="stat-minutes">0m</span>
+              <span class="metric-label">Focused</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value" id="stat-goal-pct">0%</span>
+              <span class="metric-label">Daily Goal</span>
+            </div>
+          </div>
+
+          <div class="progress-rows">
+            <div class="cycle-row">
+              <span id="cycle-label">Cycle 0 of 4 toward Long Break</span>
+              <div class="cycle-dots" id="cycle-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="goal-bar-wrap">
+              <div class="goal-bar-head">
+                <span>Daily target</span>
+                <span id="goal-fraction">0 / 8 sessions</span>
+              </div>
+              <div class="goal-track" role="progressbar" id="goal-progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+                <div class="goal-fill" id="goal-fill"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Task List Card -->
+        <section class="card tasks-card" aria-label="Focus tasks">
+          <div class="section-head">
+            <div class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span>Focus Tasks</span>
+            </div>
+            <button id="btn-clear-completed" class="text-link-btn" type="button" hidden>Clear completed</button>
+          </div>
+
+          <form class="task-form" id="task-form">
+            <input id="task-title-input" class="task-input" type="text" maxlength="120" placeholder="Add a cozy task..." autocomplete="off" aria-label="New task title" />
+            <div class="est-stepper" title="Estimated Pomodoros">
+              <button class="est-btn" id="est-dec" type="button" aria-label="Decrease estimated Pomodoros">−</button>
+              <span class="est-val" id="est-val">1</span>
+              <button class="est-btn" id="est-inc" type="button" aria-label="Increase estimated Pomodoros">+</button>
+            </div>
+            <button class="btn-add" type="submit">Add</button>
+          </form>
+
+          <ul class="task-list" id="task-list" aria-label="Task list"></ul>
+
+          <div class="tasks-footer">
+            <span id="tasks-summary">No tasks yet</span>
+            <span>Click a task to focus on it</span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Settings Slide-Over Drawer -->
+  <aside class="drawer" id="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="settings-title" style="margin:0;">Settings</h2>
+      <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Durations -->
+      <div class="setting-group">
+        <span class="setting-group-label">Default Durations (Minutes)</span>
+        <div class="duration-grid">
+          <div class="field-card">
+            <label for="set-focus">Focus</label>
+            <input id="set-focus" type="number" min="1" max="60" value="25" />
+          </div>
+          <div class="field-card">
+            <label for="set-short">Short Break</label>
+            <input id="set-short" type="number" min="1" max="60" value="5" />
+          </div>
+          <div class="field-card">
+            <label for="set-long">Long Break</label>
+            <input id="set-long" type="number" min="1" max="60" value="15" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Cycles & Goal -->
+      <div class="setting-group">
+        <span class="setting-group-label">Cycles & Daily Goal</span>
+        <div class="setting-row">
+          <div class="setting-row-text">
+            <span class="setting-row-title">Long break interval</span>
+            <span class="setting-row-desc">Focus sessions before a Long Break</span>
+          </div>
+          <input id="set-interval" class="mini-num-input" type="number" min="2" max="10" value="4" />
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-text">
+            <span class="setting-row-title">Daily Pomodoro goal</span>
+            <span class="setting-row-desc">Resets automatically at local midnight</span>
+          </div>
+          <input id="set-goal" class="mini-num-input" type="number" min="1" max="30" value="8" />
+        </div>
+      </div>
+
+      <!-- Auto-Start -->
+      <div class="setting-group">
+        <span class="setting-group-label">Flow & Transitions</span>
+        <div class="setting-row">
+          <div class="setting-row-text">
+            <span class="setting-row-title">Auto-start breaks</span>
+            <span class="setting-row-desc">Begin Short or Long Break immediately</span>
+          </div>
+          <label class="switch">
+            <input id="set-auto-breaks" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-text">
+            <span class="setting-row-title">Auto-start focus</span>
+            <span class="setting-row-desc">Begin next Focus session after a break</span>
+          </div>
+          <label class="switch">
+            <input id="set-auto-focus" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Completion Chime -->
+      <div class="setting-group">
+        <span class="setting-group-label">Completion Chime</span>
+        <div class="chime-pills" id="chime-pills">
+          <button type="button" class="chime-pill is-active" data-chime="marimba">Marimba</button>
+          <button type="button" class="chime-pill" data-chime="bell">Soft Bell</button>
+          <button type="button" class="chime-pill" data-chime="bowl">Singing Bowl</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row-text" style="flex:1;">
+            <span class="setting-row-title">Chime volume (<span id="chime-vol-pct">70%</span>)</span>
+            <input id="set-chime-vol" class="cozy-range" type="range" min="0" max="100" value="70" style="margin-top:6px;" />
+          </div>
+          <button id="btn-preview-chime" class="pill-toggle is-on" type="button">Preview</button>
+        </div>
+      </div>
+
+      <!-- Stats Reset -->
+      <div class="setting-group">
+        <span class="setting-group-label">Data & Reset</span>
+        <button id="btn-reset-stats" class="danger-btn" type="button">Reset Today's Stats & Cycle Dots</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <h2 class="drawer-title" id="shortcuts-title" style="margin:0;">Keyboard Shortcuts</h2>
+      <button id="btn-close-shortcuts" class="icon-btn" type="button" aria-label="Close shortcuts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="shortcut-list">
+      <div class="shortcut-row"><span>Start / Pause timer</span><kbd>Space</kbd></div>
+      <div class="shortcut-row"><span>Reset current phase</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>Skip to next phase</span><kbd>S</kbd></div>
+      <div class="shortcut-row"><span>Mute / Unmute ambient</span><kbd>M</kbd></div>
+      <div class="shortcut-row"><span>Switch to Focus / Short / Long</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+      <div class="shortcut-row"><span>Adjust dial handle (focused)</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+      <div class="shortcut-row"><span>Toggle this help</span><kbd>?</kbd></div>
+      <div class="shortcut-row"><span>Close drawers or edits</span><kbd>Esc</kbd></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ============================================================
+         CONSTANTS & DEFAULT STATE
+         ============================================================ */
+      const STORAGE_KEY = "hearth_pomodoro_v1";
+      const RING_R = 112;
+      const RING_CX = 140;
+      const RING_CY = 140;
+      const RING_CIRC = 2 * Math.PI * RING_R;
+
+      const PHASE_META = {
+        focus: { label: "Focus", kicker: "Time to Focus", emoji: "🍅" },
+        short: { label: "Short Break", kicker: "Take a Breather", emoji: "🌿" },
+        long:  { label: "Long Break", kicker: "Deep Recharge", emoji: "☁️" }
+      };
+
+      const AMBIENT_DEFS = [
+        {
+          id: "brown",
+          name: "Brown Noise",
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>`
+        },
+        {
+          id: "pink",
+          name: "Pink Noise",
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14c1.5-5 3-5 4.5 0S10.5 19 12 14s3-5 4.5 0S19.5 19 21 14"/></svg>`
+        },
+        {
+          id: "rain",
+          name: "Soft Rain",
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13a4 4 0 0 0 0-8h-1.26A6 6 0 1 0 6 13"/><path d="M8 16v3M12 17v3M16 16v3"/></svg>`
+        },
+        {
+          id: "tick",
+          name: "Soft Tick",
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`
+        }
+      ];
+
+      function getLocalDateKey(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function createDefaultState() {
+        return {
+          settings: {
+            focusMin: 25,
+            shortMin: 5,
+            longMin: 15,
+            longBreakInterval: 4,
+            dailyGoal: 8,
+            autoStartBreaks: false,
+            autoStartFocus: false,
+            chimeType: "marimba",
+            chimeVolume: 0.7,
+            notificationsEnabled: false
+          },
+          theme: "light",
+          ambient: {
+            focusOnly: true,
+            muted: false,
+            layers: {
+              brown: { enabled: false, volume: 0.45 },
+              pink:  { enabled: false, volume: 0.35 },
+              rain:  { enabled: false, volume: 0.55 },
+              tick:  { enabled: false, volume: 0.32 }
+            }
+          },
+          stats: {
+            dateKey: getLocalDateKey(),
+            todayPomodoros: 0,
+            todayMinutes: 0,
+            cycleCount: 0
+          },
+          tasks: [],
+          activeTaskId: null,
+          timer: {
+            phase: "focus",
+            status: "idle", // "idle" | "running" | "paused"
+            sessionTotalSeconds: 25 * 60,
+            remainingSeconds: 25 * 60,
+            endTime: null,
+            lastTickTime: null,
+            focusedSecondsThisSession: 0
+          }
+        };
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function loadState() {
+        const def = createDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return def;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return def;
+
+          const s = parsed.settings || {};
+          def.settings.focusMin = clamp(parseInt(s.focusMin, 10) || 25, 1, 60);
+          def.settings.shortMin = clamp(parseInt(s.shortMin, 10) || 5, 1, 60);
+          def.settings.longMin = clamp(parseInt(s.longMin, 10) || 15, 1, 60);
+          def.settings.longBreakInterval = clamp(parseInt(s.longBreakInterval, 10) || 4, 2, 10);
+          def.settings.dailyGoal = clamp(parseInt(s.dailyGoal, 10) || 8, 1, 30);
+          def.settings.autoStartBreaks = Boolean(s.autoStartBreaks);
+          def.settings.autoStartFocus = Boolean(s.autoStartFocus);
+          def.settings.chimeType = ["marimba", "bell", "bowl"].includes(s.chimeType) ? s.chimeType : "marimba";
+          def.settings.chimeVolume = clamp(typeof s.chimeVolume === "number" ? s.chimeVolume : 0.7, 0, 1);
+          def.settings.notificationsEnabled = Boolean(s.notificationsEnabled);
+
+          def.theme = parsed.theme === "dark" ? "dark" : "light";
+
+          if (parsed.ambient && typeof parsed.ambient === "object") {
+            def.ambient.focusOnly = parsed.ambient.focusOnly !== false;
+            def.ambient.muted = Boolean(parsed.ambient.muted);
+            const layers = parsed.ambient.layers || {};
+            for (const id of Object.keys(def.ambient.layers)) {
+              if (layers[id]) {
+                def.ambient.layers[id].enabled = Boolean(layers[id].enabled);
+                def.ambient.layers[id].volume = clamp(
+                  typeof layers[id].volume === "number" ? layers[id].volume : def.ambient.layers[id].volume,
+                  0, 1
+                );
+              }
+            }
+          }
+
+          if (parsed.stats && typeof parsed.stats === "object") {
+            def.stats.dateKey = typeof parsed.stats.dateKey === "string" ? parsed.stats.dateKey : getLocalDateKey();
+            def.stats.todayPomodoros = Math.max(0, parseInt(parsed.stats.todayPomodoros, 10) || 0);
+            def.stats.todayMinutes = Math.max(0, parseInt(parsed.stats.todayMinutes, 10) || 0);
+            def.stats.cycleCount = clamp(parseInt(parsed.stats.cycleCount, 10) || 0, 0, def.settings.longBreakInterval);
+          }
+
+          if (Array.isArray(parsed.tasks)) {
+            def.tasks = parsed.tasks
+              .filter(t => t && typeof t.title === "string" && t.title.trim().length > 0)
+              .map(t => ({
+                id: String(t.id || cryptoId()),
+                title: t.title.trim().slice(0, 120),
+                est: clamp(parseInt(t.est, 10) || 1, 1, 20),
+                done: Math.max(0, parseInt(t.done, 10) || 0),
+                completed: Boolean(t.completed)
+              }));
+          }
+
+          def.activeTaskId = def.tasks.some(t => t.id === parsed.activeTaskId) ? parsed.activeTaskId : null;
+
+          if (parsed.timer && typeof parsed.timer === "object") {
+            const t = parsed.timer;
+            const phase = ["focus", "short", "long"].includes(t.phase) ? t.phase : "focus";
+            const defaultSec = getPhaseDefaultSecondsFrom(def.settings, phase);
+            def.timer.phase = phase;
+            def.timer.status = ["idle", "running", "paused"].includes(t.status) ? t.status : "idle";
+            def.timer.sessionTotalSeconds = clamp(parseInt(t.sessionTotalSeconds, 10) || defaultSec, 60, 3600);
+            def.timer.remainingSeconds = clamp(
+              typeof t.remainingSeconds === "number" ? t.remainingSeconds : def.timer.sessionTotalSeconds,
+              0,
+              3600
+            );
+            def.timer.endTime = typeof t.endTime === "number" ? t.endTime : null;
+            def.timer.lastTickTime = typeof t.lastTickTime === "number" ? t.lastTickTime : null;
+            def.timer.focusedSecondsThisSession = Math.max(0, Number(t.focusedSecondsThisSession) || 0);
+          }
+        } catch (err) {
+          console.warn("Could not read saved state, starting fresh.", err);
+        }
+        return def;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn("Could not save state to localStorage.", err);
+        }
+      }
+
+      function cryptoId() {
+        return "t_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      function getPhaseDefaultSecondsFrom(settings, phase) {
+        if (phase === "short") return settings.shortMin * 60;
+        if (phase === "long") return settings.longMin * 60;
+        return settings.focusMin * 60;
+      }
+
+      function getPhaseDefaultSeconds(phase = state.timer.phase) {
+        return getPhaseDefaultSecondsFrom(state.settings, phase);
+      }
+
+      let state = loadState();
+      let newTaskEst = 1;
+      let editingTaskId = null;
+      let draggedTaskId = null;
+      let lastFaviconKey = "";
+
+      /* ============================================================
+         DOM REFERENCES
+         ============================================================ */
+      const $ = (id) => document.getElementById(id);
+      const htmlEl = document.documentElement;
+
+      const els = {
+        favicon: $("dynamic-favicon"),
+        btnNotify: $("btn-notify"),
+        notifyLabel: $("notify-label"),
+        btnTheme: $("btn-theme"),
+        themeIcon: $("theme-icon"),
+        themeLabel: $("theme-label"),
+        btnShortcuts: $("btn-shortcuts"),
+        btnSettings: $("btn-settings"),
+
+        phaseBtns: Array.from(document.querySelectorAll("[data-phase-btn]")),
+        ringStage: $("ring-stage"),
+        timerSvg: $("timer-svg"),
+        ringTicks: $("ring-ticks"),
+        ringTrack: $("ring-track"),
+        ringProgress: $("ring-progress"),
+        ringExtend: $("ring-extend"),
+        ringHandleGroup: $("ring-handle-group"),
+        ringHandleHit: $("ring-handle-hit"),
+        phaseKicker: $("phase-kicker"),
+        timeDisplay: $("time-display"),
+        ringHint: $("ring-hint"),
+        activeTaskPill: $("active-task-pill"),
+        activeTaskLabel: $("active-task-label"),
+
+        btnReset: $("btn-reset"),
+        btnStartPause: $("btn-start-pause"),
+        playPauseIcon: $("play-pause-icon"),
+        playPauseLabel: $("play-pause-label"),
+        btnSkip: $("btn-skip"),
+
+        btnFocusOnly: $("btn-focus-only"),
+        btnMuteAmbient: $("btn-mute-ambient"),
+        muteLabel: $("mute-label"),
+        mixerGrid: $("mixer-grid"),
+        ambientStatus: $("ambient-status"),
+
+        todayDateLabel: $("today-date-label"),
+        statPomos: $("stat-pomos"),
+        statMinutes: $("stat-minutes"),
+        statGoalPct: $("stat-goal-pct"),
+        cycleLabel: $("cycle-label"),
+        cycleDots: $("cycle-dots"),
+        goalFraction: $("goal-fraction"),
+        goalProgressbar: $("goal-progressbar"),
+        goalFill: $("goal-fill"),
+
+        btnClearCompleted: $("btn-clear-completed"),
+        taskForm: $("task-form"),
+        taskTitleInput: $("task-title-input"),
+        estDec: $("est-dec"),
+        estInc: $("est-inc"),
+        estVal: $("est-val"),
+        taskList: $("task-list"),
+        tasksSummary: $("tasks-summary"),
+
+        backdrop: $("backdrop"),
+        settingsDrawer: $("settings-drawer"),
+        btnCloseSettings: $("btn-close-settings"),
+        setFocus: $("set-focus"),
+        setShort: $("set-short"),
+        setLong: $("set-long"),
+        setIntervalInput: $("set-interval"),
+        setGoal: $("set-goal"),
+        setAutoBreaks: $("set-auto-breaks"),
+        setAutoFocus: $("set-auto-focus"),
+        chimePills: Array.from(document.querySelectorAll("[data-chime]")),
+        setChimeVol: $("set-chime-vol"),
+        chimeVolPct: $("chime-vol-pct"),
+        btnPreviewChime: $("btn-preview-chime"),
+        btnResetStats: $("btn-reset-stats"),
+
+        shortcutsModal: $("shortcuts-modal"),
+        btnCloseShortcuts: $("btn-close-shortcuts"),
+        toastStack: $("toast-stack"),
+        celebrationCanvas: $("celebration-canvas")
+      };
+
+      /* ============================================================
+         TOAST NOTIFICATIONS
+         ============================================================ */
+      function showToast(message, durationMs = 3600) {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = message;
+        els.toastStack.appendChild(toast);
+        setTimeout(() => {
+          toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(8px) scale(0.96)";
+          setTimeout(() => toast.remove(), 260);
+        }, durationMs);
+      }
+
+      /* ============================================================
+         WEB AUDIO ENGINE — Synthesized Chimes & Layerable Ambient Mixer
+         ============================================================ */
+      const AudioEngine = (() => {
+        let ctx = null;
+        let masterAmbientGain = null;
+        let noiseBuffers = null;
+        const activeNodes = {}; // { brown, pink, rain }
+        let rainDropTimer = null;
+        let tickTimer = null;
+        let tickToggle = false;
+        let unlocked = false;
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+            masterAmbientGain = ctx.createGain();
+            masterAmbientGain.gain.value = 1;
+            masterAmbientGain.connect(ctx.destination);
+          }
+          if (ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          unlocked = true;
+          return ctx;
+        }
+
+        function buildNoiseBuffers(audioCtx) {
+          if (noiseBuffers) return noiseBuffers;
+          const length = audioCtx.sampleRate * 4;
+
+          // Brown noise (warm integrated random walk, DC removed & normalized)
+          const brownBuf = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+          const brownData = brownBuf.getChannelData(0);
+          let lastOut = 0;
+          let maxB = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            lastOut = (lastOut + 0.02 * white) / 1.02;
+            brownData[i] = lastOut;
+            if (Math.abs(lastOut) > maxB) maxB = Math.abs(lastOut);
+          }
+          const bNorm = maxB > 0 ? 0.55 / maxB : 1;
+          for (let i = 0; i < length; i++) brownData[i] *= bNorm;
+          crossfadeLoop(brownData, Math.floor(audioCtx.sampleRate * 0.08));
+
+          // Pink noise (Paul Kellet 7-stage filter)
+          const pinkBuf = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+          const pinkData = pinkBuf.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            pinkData[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.055;
+            b6 = white * 0.115926;
+          }
+          crossfadeLoop(pinkData, Math.floor(audioCtx.sampleRate * 0.08));
+
+          noiseBuffers = { brown: brownBuf, pink: pinkBuf };
+          return noiseBuffers;
+        }
+
+        function crossfadeLoop(arr, fadeSamples) {
+          const n = arr.length;
+          for (let i = 0; i < fadeSamples; i++) {
+            const t = i / fadeSamples;
+            arr[i] = arr[i] * t + arr[n - fadeSamples + i] * (1 - t);
+          }
+        }
+
+        function shouldAmbientPlayNow() {
+          if (state.ambient.muted) return false;
+          if (state.ambient.focusOnly) {
+            return state.timer.phase === "focus" && state.timer.status === "running";
+          }
+          return true;
+        }
+
+        function ensureContinuousLayer(id) {
+          const audioCtx = ensureContext();
+          if (!audioCtx) return null;
+          if (activeNodes[id]) return activeNodes[id];
+
+          const bufs = buildNoiseBuffers(audioCtx);
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0;
+          gain.connect(masterAmbientGain);
+
+          const src = audioCtx.createBufferSource();
+          src.loop = true;
+
+          if (id === "brown") {
+            src.buffer = bufs.brown;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.value = 380;
+            filter.Q.value = 0.65;
+            src.connect(filter);
+            filter.connect(gain);
+          } else if (id === "pink") {
+            src.buffer = bufs.pink;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.value = 2100;
+            filter.Q.value = 0.5;
+            src.connect(filter);
+            filter.connect(gain);
+          } else if (id === "rain") {
+            src.buffer = bufs.pink;
+            const hp = audioCtx.createBiquadFilter();
+            hp.type = "highpass";
+            hp.frequency.value = 520;
+            const lp = audioCtx.createBiquadFilter();
+            lp.type = "lowpass";
+            lp.frequency.value = 2800;
+
+            // Gentle organic swell LFO on rain filter
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.value = 0.14;
+            lfoGain.gain.value = 380;
+            lfo.connect(lfoGain);
+            lfoGain.connect(lp.frequency);
+            lfo.start();
+
+            src.connect(hp);
+            hp.connect(lp);
+            lp.connect(gain);
+          }
+
+          src.start();
+          activeNodes[id] = { src, gain };
+          return activeNodes[id];
+        }
+
+        function scheduleRainDrop() {
+          clearTimeout(rainDropTimer);
+          const rainLayer = state.ambient.layers.rain;
+          if (!unlocked || !ctx || !rainLayer.enabled || !shouldAmbientPlayNow() || rainLayer.volume <= 0.01) {
+            rainDropTimer = null;
+            return;
+          }
+
+          const now = ctx.currentTime;
+          const dur = 0.025 + Math.random() * 0.03;
+          const osc = ctx.createOscillator();
+          const bp = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+
+          // Soft water-drop blip
+          const startFreq = 1100 + Math.random() * 1400;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(startFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(startFreq * 0.55, now + dur);
+
+          bp.type = "bandpass";
+          bp.frequency.value = 1600;
+          bp.Q.value = 1.2;
+
+          const peak = rainLayer.volume * (0.014 + Math.random() * 0.018);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), now + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc.connect(bp);
+          bp.connect(g);
+          g.connect(masterAmbientGain);
+          osc.start(now);
+          osc.stop(now + dur + 0.01);
+
+          const nextDelay = 110 + Math.random() * 320;
+          rainDropTimer = setTimeout(scheduleRainDrop, nextDelay);
+        }
+
+        function playTickImpulse() {
+          const tickLayer = state.ambient.layers.tick;
+          if (!unlocked || !ctx || !tickLayer.enabled || !shouldAmbientPlayNow() || tickLayer.volume <= 0.01) {
+            return;
+          }
+          const now = ctx.currentTime;
+          tickToggle = !tickToggle;
+
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(tickToggle ? 940 : 760, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.016);
+
+          filter.type = "bandpass";
+          filter.frequency.value = tickToggle ? 1150 : 900;
+          filter.Q.value = 2.4;
+
+          const peak = tickLayer.volume * 0.14;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.002);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterAmbientGain);
+          osc.start(now);
+          osc.stop(now + 0.028);
+        }
+
+        function syncAmbient(fromUserGesture = false) {
+          const anyEnabled = Object.values(state.ambient.layers).some(l => l.enabled);
+          if (fromUserGesture && anyEnabled) {
+            ensureContext();
+          }
+          if (!unlocked || !ctx) return;
+
+          const playNow = shouldAmbientPlayNow();
+          const now = ctx.currentTime;
+
+          // Continuous noise layers
+          for (const id of ["brown", "pink", "rain"]) {
+            const cfg = state.ambient.layers[id];
+            if (cfg.enabled) {
+              const node = ensureContinuousLayer(id);
+              const scale = id === "brown" ? 0.45 : id === "pink" ? 0.34 : 0.36;
+              const target = playNow ? cfg.volume * scale : 0;
+              node.gain.gain.setTargetAtTime(target, now, 0.14);
+            } else if (activeNodes[id]) {
+              activeNodes[id].gain.gain.setTargetAtTime(0, now, 0.12);
+            }
+          }
+
+          // Rain droplets
+          if (playNow && state.ambient.layers.rain.enabled) {
+            if (!rainDropTimer) scheduleRainDrop();
+          } else {
+            clearTimeout(rainDropTimer);
+            rainDropTimer = null;
+          }
+
+          // Mechanical soft tick
+          if (playNow && state.ambient.layers.tick.enabled) {
+            if (!tickTimer) {
+              tickTimer = setInterval(playTickImpulse, 1000);
+            }
+          } else {
+            clearInterval(tickTimer);
+            tickTimer = null;
+          }
+        }
+
+        function playChime(type = state.settings.chimeType, volume = state.settings.chimeVolume) {
+          if (volume <= 0.005) return;
+          const audioCtx = ensureContext();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime + 0.02;
+          const master = audioCtx.createGain();
+          master.gain.value = volume * 0.65;
+          master.connect(audioCtx.destination);
+
+          if (type === "marimba") {
+            const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+            notes.forEach((freq, idx) => {
+              const t = now + idx * 0.135;
+              const osc = audioCtx.createOscillator();
+              const overtone = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              const g2 = audioCtx.createGain();
+
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, t);
+              overtone.type = "sine";
+              overtone.frequency.setValueAtTime(freq * 4, t);
+
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(0.42, t + 0.009);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
+
+              g2.gain.setValueAtTime(0.0001, t);
+              g2.gain.linearRampToValueAtTime(0.08, t + 0.005);
+              g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+
+              osc.connect(g);
+              overtone.connect(g2);
+              g.connect(master);
+              g2.connect(master);
+
+              osc.start(t);
+              overtone.start(t);
+              osc.stop(t + 0.68);
+              overtone.stop(t + 0.16);
+            });
+          } else if (type === "bell") {
+            const chord = [349.23, 440.0, 523.25, 783.99]; // Fmaj9 cozy shimmer
+            chord.forEach((freq, idx) => {
+              const t = now + idx * 0.055;
+              const osc = audioCtx.createOscillator();
+              const shimmer = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              const sg = audioCtx.createGain();
+
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, t);
+              shimmer.type = "sine";
+              shimmer.frequency.setValueAtTime(freq * 2.003, t);
+
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(0.24, t + 0.025);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 2.3);
+
+              sg.gain.setValueAtTime(0.0001, t);
+              sg.gain.linearRampToValueAtTime(0.06, t + 0.02);
+              sg.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+
+              osc.connect(g);
+              shimmer.connect(sg);
+              g.connect(master);
+              sg.connect(master);
+
+              osc.start(t);
+              shimmer.start(t);
+              osc.stop(t + 2.4);
+              shimmer.stop(t + 1.2);
+            });
+          } else {
+            // Singing Bowl
+            const partials = [
+              { freq: 220, amp: 0.34, dur: 3.4 },
+              { freq: 608, amp: 0.14, dur: 2.6 },
+              { freq: 1185, amp: 0.06, dur: 1.9 }
+            ];
+            partials.forEach(p => {
+              const osc = audioCtx.createOscillator();
+              const lfo = audioCtx.createOscillator();
+              const lfoGain = audioCtx.createGain();
+              const g = audioCtx.createGain();
+
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(p.freq, now);
+
+              lfo.frequency.value = 2.6;
+              lfoGain.gain.value = p.amp * 0.12;
+              lfo.connect(lfoGain);
+              lfoGain.connect(g.gain);
+
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(p.amp, now + 0.09);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
+
+              osc.connect(g);
+              g.connect(master);
+              osc.start(now);
+              lfo.start(now);
+              osc.stop(now + p.dur + 0.1);
+              lfo.stop(now + p.dur + 0.1);
+            });
+          }
+        }
+
+        return { ensureContext, syncAmbient, playChime, shouldAmbientPlayNow };
+      })();
+
+      /* ============================================================
+         CELEBRATION PETAL ANIMATION
+         ============================================================ */
+      function triggerCelebration() {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+        els.ringStage.classList.remove("is-celebrating");
+        void els.ringStage.offsetWidth;
+        els.ringStage.classList.add("is-celebrating");
+        setTimeout(() => els.ringStage.classList.remove("is-celebrating"), 1900);
+
+        const canvas = els.celebrationCanvas;
+        const c = canvas.getContext("2d");
+        if (!c) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const rect = els.ringStage.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        const palette = ["#d46646", "#e8a87c", "#568a65", "#94b49f", "#5778a2", "#e9c46a"];
+        const particles = Array.from({ length: 38 }, () => {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.4 + Math.random() * 4.4;
+          return {
+            x: originX + Math.cos(angle) * 32,
+            y: originY + Math.sin(angle) * 32,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            size: 5 + Math.random() * 5.5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.16,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            shape: Math.random() > 0.45 ? "petal" : "dot"
+          };
+        });
+
+        const start = performance.now();
+        function frame(now) {
+          const elapsed = now - start;
+          c.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          let alive = false;
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.985;
+            p.vy += 0.11;
+            p.rot += p.vrot;
+            p.alpha = Math.max(0, 1 - elapsed / 2100);
+            if (p.alpha <= 0.01) continue;
+            alive = true;
+
+            c.save();
+            c.globalAlpha = p.alpha;
+            c.translate(p.x, p.y);
+            c.rotate(p.rot);
+            c.fillStyle = p.color;
+            if (p.shape === "dot") {
+              c.beginPath();
+              c.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+              c.fill();
+            } else {
+              c.beginPath();
+              c.ellipse(0, 0, p.size * 0.65, p.size * 0.34, 0, 0, Math.PI * 2);
+              c.fill();
+            }
+            c.restore();
+          }
+
+          if (alive && elapsed < 2200) {
+            requestAnimationFrame(frame);
+          } else {
+            c.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      /* ============================================================
+         DESKTOP NOTIFICATIONS (Graceful file:// fallback)
+         ============================================================ */
+      function notificationsSupported() {
+        return typeof window !== "undefined" && "Notification" in window;
+      }
+
+      async function toggleNotifications() {
+        if (!notificationsSupported()) {
+          showToast("Desktop notifications aren't supported in this browser — chimes & tab alerts still work.");
+          return;
+        }
+        if (state.settings.notificationsEnabled) {
+          state.settings.notificationsEnabled = false;
+          saveState();
+          renderHeaderButtons();
+          showToast("Desktop notifications turned off.");
+          return;
+        }
+
+        try {
+          if (Notification.permission === "granted") {
+            state.settings.notificationsEnabled = true;
+            saveState();
+            renderHeaderButtons();
+            showToast("Desktop notifications enabled.");
+            return;
+          }
+          if (Notification.permission === "denied") {
+            const extra = location.protocol === "file:"
+              ? " Local file:// pages often block desktop alerts — chimes & tab alerts still work!"
+              : " Check your browser site permissions to re-enable.";
+            showToast("Desktop alerts are blocked." + extra, 4500);
+            return;
+          }
+          const perm = await Notification.requestPermission();
+          if (perm === "granted") {
+            state.settings.notificationsEnabled = true;
+            saveState();
+            renderHeaderButtons();
+            showToast("Desktop notifications enabled.");
+          } else {
+            const extra = location.protocol === "file:"
+              ? " (Note: browsers often restrict alerts on local file:// pages — chimes & tab alerts still work!)"
+              : "";
+            showToast("Desktop notifications not granted." + extra, 4500);
+          }
+        } catch (err) {
+          showToast("Browser restricts desktop notifications here — chimes & tab alerts still work!", 4500);
+        }
+      }
+
+      function sendDesktopNotification(title, body) {
+        if (!state.settings.notificationsEnabled || !notificationsSupported()) return;
+        if (Notification.permission !== "granted") return;
+        try {
+          const n = new Notification(title, { body, silent: true });
+          setTimeout(() => n.close(), 6000);
+        } catch (err) {
+          // Graceful no-op on restricted contexts
+        }
+      }
+
+      /* ============================================================
+         MIDNIGHT ROLLOVER & TIMER ENGINE
+         ============================================================ */
+      function checkMidnightRollover() {
+        const today = getLocalDateKey();
+        if (state.stats.dateKey !== today) {
+          state.stats.dateKey = today;
+          state.stats.todayPomodoros = 0;
+          state.stats.todayMinutes = 0;
+          state.stats.cycleCount = 0;
+          saveState();
+          renderStats();
+        }
+      }
+
+      function formatTime(totalSeconds) {
+        const sec = Math.max(0, Math.ceil(totalSeconds));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function formatMinutesHuman(totalMin) {
+        if (totalMin < 60) return `${totalMin}m`;
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        return m === 0 ? `${h}h` : `${h}h ${m}m`;
+      }
+
+      function startTimer() {
+        AudioEngine.ensureContext();
+        if (state.timer.remainingSeconds <= 0) {
+          const def = getPhaseDefaultSeconds();
+          state.timer.sessionTotalSeconds = def;
+          state.timer.remainingSeconds = def;
+        }
+        const now = Date.now();
+        state.timer.status = "running";
+        state.timer.endTime = now + state.timer.remainingSeconds * 1000;
+        state.timer.lastTickTime = now;
+        saveState();
+        AudioEngine.syncAmbient(true);
+        renderTimer();
+        renderAmbient();
+      }
+
+      function pauseTimer() {
+        if (state.timer.status !== "running") return;
+        const now = Date.now();
+        accumulateFocusTime(now);
+        const leftSec = Math.max(0, Math.ceil((state.timer.endTime - now) / 1000));
+        state.timer.remainingSeconds = leftSec;
+        state.timer.endTime = null;
+        state.timer.lastTickTime = null;
+        state.timer.status = "paused";
+        saveState();
+        AudioEngine.syncAmbient(false);
+        renderTimer();
+        renderAmbient();
+      }
+
+      function toggleStartPause() {
+        if (state.timer.status === "running") {
+          pauseTimer();
+        } else {
+          startTimer();
+        }
+      }
+
+      function resetTimer() {
+        const def = getPhaseDefaultSeconds();
+        state.timer.status = "idle";
+        state.timer.sessionTotalSeconds = def;
+        state.timer.remainingSeconds = def;
+        state.timer.endTime = null;
+        state.timer.lastTickTime = null;
+        state.timer.focusedSecondsThisSession = 0;
+        saveState();
+        AudioEngine.syncAmbient(false);
+        renderTimer();
+        renderAmbient();
+      }
+
+      function switchPhase(phase, { autoStart = false, resetCycleIfLeavingLong = false } = {}) {
+        if (resetCycleIfLeavingLong && state.timer.phase === "long" && phase === "focus") {
+          state.stats.cycleCount = 0;
+        }
+        const def = getPhaseDefaultSeconds(phase);
+        state.timer.phase = phase;
+        state.timer.sessionTotalSeconds = def;
+        state.timer.remainingSeconds = def;
+        state.timer.status = "idle";
+        state.timer.endTime = null;
+        state.timer.lastTickTime = null;
+        state.timer.focusedSecondsThisSession = 0;
+
+        if (autoStart) {
+          startTimer();
+        } else {
+          saveState();
+          AudioEngine.syncAmbient(false);
+          renderAll();
+        }
+      }
+
+      function skipPhase() {
+        // Skipping NEVER credits stats, cycle dots, or task counters
+        const cur = state.timer.phase;
+        if (cur === "focus") {
+          const next = state.stats.cycleCount >= state.settings.longBreakInterval ? "long" : "short";
+          switchPhase(next, { autoStart: false });
+          showToast(`Skipped to ${PHASE_META[next].label} (not counted).`);
+        } else {
+          const resetCycle = cur === "long" && state.stats.cycleCount >= state.settings.longBreakInterval;
+          switchPhase("focus", { autoStart: false, resetCycleIfLeavingLong: resetCycle });
+          showToast("Skipped back to Focus.");
+        }
+      }
+
+      function accumulateFocusTime(nowMs) {
+        if (state.timer.phase !== "focus" || state.timer.status !== "running") return;
+        const prev = state.timer.lastTickTime || nowMs;
+        const cappedNow = state.timer.endTime ? Math.min(nowMs, state.timer.endTime) : nowMs;
+        const deltaSec = Math.max(0, (cappedNow - prev) / 1000);
+        state.timer.focusedSecondsThisSession += deltaSec;
+        state.timer.lastTickTime = cappedNow;
+      }
+
+      function completeCurrentPhase({ awayMode = false } = {}) {
+        checkMidnightRollover();
+        const finishedPhase = state.timer.phase;
+        let nextPhase = "focus";
+        let shouldAutoStart = false;
+        let taskReachedMsg = "";
+
+        if (finishedPhase === "focus") {
+          const focusedMin = Math.max(
+            1,
+            Math.round((state.timer.focusedSecondsThisSession || state.timer.sessionTotalSeconds) / 60)
+          );
+          state.stats.todayPomodoros += 1;
+          state.stats.todayMinutes += focusedMin;
+          state.stats.cycleCount = Math.min(state.settings.longBreakInterval, state.stats.cycleCount + 1);
+
+          // Increment active incomplete task
+          const activeTask = state.tasks.find(t => t.id === state.activeTaskId && !t.completed);
+          if (activeTask) {
+            activeTask.done += 1;
+            if (activeTask.done === activeTask.est) {
+              taskReachedMsg = ` "${activeTask.title}" reached its ${activeTask.est}-Pomodoro estimate!`;
+            }
+          }
+
+          nextPhase = state.stats.cycleCount >= state.settings.longBreakInterval ? "long" : "short";
+          shouldAutoStart = !awayMode && state.settings.autoStartBreaks;
+        } else {
+          if (finishedPhase === "long" && state.stats.cycleCount >= state.settings.longBreakInterval) {
+            state.stats.cycleCount = 0;
+          }
+          nextPhase = "focus";
+          shouldAutoStart = !awayMode && state.settings.autoStartFocus;
+        }
+
+        // Transition into next phase cleanly
+        const nextDef = getPhaseDefaultSeconds(nextPhase);
+        state.timer.phase = nextPhase;
+        state.timer.sessionTotalSeconds = nextDef;
+        state.timer.remainingSeconds = nextDef;
+        state.timer.status = "idle";
+        state.timer.endTime = null;
+        state.timer.lastTickTime = null;
+        state.timer.focusedSecondsThisSession = 0;
+
+        if (shouldAutoStart) {
+          const now = Date.now();
+          state.timer.status = "running";
+          state.timer.endTime = now + nextDef * 1000;
+          state.timer.lastTickTime = now;
+        }
+
+        saveState();
+        AudioEngine.syncAmbient(false);
+        renderAll();
+
+        if (awayMode) {
+          showToast(
+            `Welcome back! Your ${PHASE_META[finishedPhase].label} finished while away — ready for ${PHASE_META[nextPhase].label}.${taskReachedMsg}`,
+            6000
+          );
+        } else {
+          AudioEngine.playChime();
+          triggerCelebration();
+          const title = `${PHASE_META[finishedPhase].label} complete!`;
+          const body = `Next up: ${PHASE_META[nextPhase].label}.${taskReachedMsg}`;
+          showToast(`${title} ${body}`, 4500);
+          sendDesktopNotification(title, body);
+        }
+      }
+
+      function reconcilePersistedTimerOnLoad() {
+        checkMidnightRollover();
+        if (state.timer.status !== "running" || !state.timer.endTime) {
+          if (state.timer.status === "running") {
+            state.timer.status = "paused";
+            saveState();
+          }
+          return;
+        }
+        const now = Date.now();
+        const msLeft = state.timer.endTime - now;
+        if (msLeft <= 500) {
+          // Credit exactly 1 completed session and rest at next phase
+          accumulateFocusTime(state.timer.endTime);
+          completeCurrentPhase({ awayMode: true });
+        } else {
+          accumulateFocusTime(now);
+          state.timer.remainingSeconds = Math.ceil(msLeft / 1000);
+          saveState();
+        }
+      }
+
+      // Main 250ms drift-proof ticker
+      let tickLoopId = null;
+      function startTickLoop() {
+        clearInterval(tickLoopId);
+        tickLoopId = setInterval(() => {
+          if (dragState.active) return;
+          if (state.timer.status !== "running" || !state.timer.endTime) return;
+          const now = Date.now();
+          accumulateFocusTime(now);
+          const msLeft = state.timer.endTime - now;
+          if (msLeft <= 0) {
+            state.timer.remainingSeconds = 0;
+            completeCurrentPhase({ awayMode: false });
+          } else {
+            const secLeft = Math.ceil(msLeft / 1000);
+            if (secLeft !== state.timer.remainingSeconds) {
+              state.timer.remainingSeconds = secLeft;
+              saveState();
+              renderTimer();
+            } else {
+              // Still smoothly update the ring arc between integer seconds
+              renderRingVisual(msLeft / 1000, state.timer.sessionTotalSeconds, false, 0);
+            }
+          }
+        }, 250);
+      }
+
+      /* ============================================================
+         INTERACTIVE DRAGGABLE CIRCULAR RING (1–60 min, 1-min snap)
+         ============================================================ */
+      const dragState = {
+        active: false,
+        pointerId: null,
+        baseMinutes: 25,
+        lastPointerDeg: 0,
+        unwrappedDeg: 360,
+        previewMinutes: 25
+      };
+
+      function buildRingTicks() {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 60; i++) {
+          const deg = i * 6;
+          const rad = ((deg - 90) * Math.PI) / 180;
+          const isMajor = i % 5 === 0;
+          const rOuter = 132;
+          const rInner = isMajor ? 124.5 : 127.5;
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", (RING_CX + Math.cos(rad) * rInner).toFixed(2));
+          line.setAttribute("y1", (RING_CY + Math.sin(rad) * rInner).toFixed(2));
+          line.setAttribute("x2", (RING_CX + Math.cos(rad) * rOuter).toFixed(2));
+          line.setAttribute("y2", (RING_CY + Math.sin(rad) * rOuter).toFixed(2));
+          line.setAttribute("stroke-width", isMajor ? "2" : "1.2");
+          if (isMajor) line.classList.add("major");
+          frag.appendChild(line);
+        }
+        els.ringTicks.appendChild(frag);
+      }
+
+      function getPointerAngleDeg(clientX, clientY) {
+        const rect = els.timerSvg.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        // 0° at 12 o'clock, increasing clockwise to 360°
+        let deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+        if (deg < 0) deg += 360;
+        return deg;
+      }
+
+      function degToMinutes(unwrappedDeg, baseMinutes) {
+        if (unwrappedDeg <= 360) {
+          return clamp(Math.round((unwrappedDeg / 360) * baseMinutes), 1, Math.min(60, baseMinutes));
+        }
+        const extra = Math.round((unwrappedDeg - 360) / 6);
+        return clamp(baseMinutes + extra, 1, 60);
+      }
+
+      function applyTweakedMinutes(minutes) {
+        const clampedMin = clamp(Math.round(minutes), 1, 60);
+        const newSec = clampedMin * 60;
+        state.timer.remainingSeconds = newSec;
+        if (newSec > state.timer.sessionTotalSeconds) {
+          state.timer.sessionTotalSeconds = newSec;
+        }
+        if (state.timer.status === "running") {
+          const now = Date.now();
+          state.timer.endTime = now + newSec * 1000;
+          state.timer.lastTickTime = now;
+        }
+        saveState();
+        renderTimer();
+      }
+
+      function beginRingDrag(e, jumpToClick = false) {
+        e.preventDefault();
+        AudioEngine.ensureContext();
+        const baseMinutes = clamp(Math.round(state.timer.sessionTotalSeconds / 60), 1, 60);
+        const ptrDeg = getPointerAngleDeg(e.clientX, e.clientY);
+
+        let initialUnwrapped;
+        if (jumpToClick) {
+          initialUnwrapped = ptrDeg === 0 ? 360 : ptrDeg;
+        } else {
+          const ratio = clamp(state.timer.remainingSeconds / state.timer.sessionTotalSeconds, 0, 1);
+          initialUnwrapped = ratio * 360;
+        }
+
+        dragState.active = true;
+        dragState.pointerId = e.pointerId;
+        dragState.baseMinutes = baseMinutes;
+        dragState.lastPointerDeg = ptrDeg;
+        dragState.unwrappedDeg = initialUnwrapped;
+        dragState.previewMinutes = degToMinutes(initialUnwrapped, baseMinutes);
+
+        els.ringStage.classList.add("is-dragging");
+        try {
+          els.ringStage.setPointerCapture(e.pointerId);
+        } catch (_) {}
+
+        updateDragPreview();
+      }
+
+      function moveRingDrag(e) {
+        if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+        const ptrDeg = getPointerAngleDeg(e.clientX, e.clientY);
+        let delta = ptrDeg - dragState.lastPointerDeg;
+        if (delta > 180) delta -= 360;
+        if (delta < -180) delta += 360;
+        dragState.lastPointerDeg = ptrDeg;
+
+        const minDeg = (1 / dragState.baseMinutes) * 360;
+        const maxDeg = 360 + Math.max(0, 60 - dragState.baseMinutes) * 6;
+        dragState.unwrappedDeg = clamp(dragState.unwrappedDeg + delta, minDeg, maxDeg);
+        dragState.previewMinutes = degToMinutes(dragState.unwrappedDeg, dragState.baseMinutes);
+
+        updateDragPreview();
+      }
+
+      function endRingDrag(e) {
+        if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+        dragState.active = false;
+        els.ringStage.classList.remove("is-dragging");
+        try {
+          els.ringStage.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+
+        applyTweakedMinutes(dragState.previewMinutes);
+      }
+
+      function updateDragPreview() {
+        const mins = dragState.previewMinutes;
+        const extraDeg = Math.max(0, dragState.unwrappedDeg - 360);
+        const mainDeg = Math.min(360, dragState.unwrappedDeg);
+
+        els.timeDisplay.textContent = formatTime(mins * 60);
+        const defMin = Math.round(getPhaseDefaultSeconds() / 60);
+        if (mins !== defMin) {
+          const diff = mins - defMin;
+          els.ringHint.textContent = `${mins} min (${diff > 0 ? "+" : ""}${diff}m · session only)`;
+        } else {
+          els.ringHint.textContent = `${mins} min (default)`;
+        }
+
+        renderRingFromDegrees(mainDeg, extraDeg, dragState.unwrappedDeg % 360);
+      }
+
+      function renderRingFromDegrees(mainDeg, extraDeg, handleDeg) {
+        const mainFrac = clamp(mainDeg / 360, 0, 1);
+        const extraFrac = clamp(extraDeg / 360, 0, 1);
+
+        els.ringProgress.style.strokeDasharray = `${RING_CIRC}`;
+        els.ringProgress.style.strokeDashoffset = `${RING_CIRC * (1 - mainFrac)}`;
+
+        if (extraFrac > 0.002) {
+          els.ringExtend.classList.add("is-visible");
+          els.ringExtend.style.strokeDasharray = `${RING_CIRC}`;
+          els.ringExtend.style.strokeDashoffset = `${RING_CIRC * (1 - extraFrac)}`;
+        } else {
+          els.ringExtend.classList.remove("is-visible");
+        }
+
+        const rad = ((handleDeg - 90) * Math.PI) / 180;
+        const hx = RING_CX + Math.cos(rad) * RING_R;
+        const hy = RING_CY + Math.sin(rad) * RING_R;
+        els.ringHandleGroup.setAttribute("transform", `translate(${hx.toFixed(2)}, ${hy.toFixed(2)})`);
+      }
+
+      function renderRingVisual(remainingSec, totalSec) {
+        const ratio = totalSec > 0 ? clamp(remainingSec / totalSec, 0, 1) : 0;
+        const deg = ratio * 360;
+        renderRingFromDegrees(deg, 0, deg);
+      }
+
+      /* ============================================================
+         DYNAMIC FAVICON & DOCUMENT TITLE
+         ============================================================ */
+      function updateBrowserTabMeta() {
+        const meta = PHASE_META[state.timer.phase];
+        const timeStr = formatTime(state.timer.remainingSeconds);
+
+        if (state.timer.status === "running") {
+          document.title = `${timeStr} · ${meta.label} — Hearth`;
+        } else if (state.timer.status === "paused") {
+          document.title = `⏸ ${timeStr} · ${meta.label} — Hearth`;
+        } else {
+          document.title = `Hearth — Cozy Pomodoro`;
+        }
+
+        // Throttle favicon SVG regeneration to ~2.5% steps or phase/status change
+        const pctBucket = Math.round((state.timer.remainingSeconds / Math.max(1, state.timer.sessionTotalSeconds)) * 40);
+        const key = `${state.theme}|${state.timer.phase}|${state.timer.status}|${pctBucket}`;
+        if (key === lastFaviconKey) return;
+        lastFaviconKey = key;
+
+        const accentColors = {
+          light: { focus: "#d46646", short: "#568a65", long: "#5778a2" },
+          dark:  { focus: "#e48464", short: "#7db68c", long: "#84a6d1" }
+        };
+        const bg = accentColors[state.theme][state.timer.phase];
+        const fg = state.theme === "dark" ? "#221a17" : "#fffaf5";
+        const frac = pctBucket / 40;
+        const r = 18;
+        const c = 2 * Math.PI * r;
+        const offset = (c * (1 - frac)).toFixed(1);
+        const centerMark = state.timer.status === "paused"
+          ? `<rect x="26" y="24" width="4.5" height="16" rx="2" fill="${fg}"/><rect x="33.5" y="24" width="4.5" height="16" rx="2" fill="${fg}"/>`
+          : `<circle cx="32" cy="32" r="5" fill="${fg}"/>`;
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${bg}"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${fg}" stroke-opacity="0.28" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset}" transform="rotate(-90 32 32)"/>${centerMark}</svg>`;
+        els.favicon.href = "data:image/svg+xml," + encodeURIComponent(svg);
+      }
+
+      /* ============================================================
+         RENDERING FUNCTIONS
+         ============================================================ */
+      function renderThemeAndPhase() {
+        htmlEl.setAttribute("data-theme", state.theme);
+        htmlEl.setAttribute("data-phase", state.timer.phase);
+
+        els.phaseBtns.forEach(btn => {
+          const active = btn.dataset.phaseBtn === state.timer.phase;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      function renderHeaderButtons() {
+        const isDark = state.theme === "dark";
+        els.btnTheme.classList.toggle("is-active", isDark);
+        els.btnTheme.setAttribute("aria-pressed", String(isDark));
+        els.themeLabel.textContent = isDark ? "Warm Paper" : "Cozy Dark";
+        els.themeIcon.innerHTML = isDark
+          ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+
+        const notifyOn = state.settings.notificationsEnabled && notificationsSupported() && Notification.permission === "granted";
+        els.btnNotify.classList.toggle("is-active", notifyOn);
+        els.btnNotify.setAttribute("aria-pressed", String(notifyOn));
+        els.notifyLabel.textContent = notifyOn ? "Alerts On" : "Alerts";
+      }
+
+      function renderTimer() {
+        renderThemeAndPhase();
+        const meta = PHASE_META[state.timer.phase];
+        els.phaseKicker.textContent = meta.kicker;
+
+        if (!dragState.active) {
+          els.timeDisplay.textContent = formatTime(state.timer.remainingSeconds);
+          renderRingVisual(state.timer.remainingSeconds, state.timer.sessionTotalSeconds);
+
+          const defSec = getPhaseDefaultSeconds();
+          if (state.timer.status === "running") {
+            els.ringHint.textContent = "Drag handle to adjust";
+          } else if (state.timer.status === "paused") {
+            els.ringHint.textContent = "Paused · drag to tweak";
+          } else if (state.timer.remainingSeconds !== defSec) {
+            els.ringHint.textContent = `Custom ${Math.round(state.timer.remainingSeconds / 60)}m session`;
+          } else {
+            els.ringHint.textContent = "Drag handle to tweak";
+          }
+        }
+
+        const currentMin = clamp(Math.round(state.timer.remainingSeconds / 60), 1, 60);
+        els.ringHandleHit.setAttribute("aria-valuenow", String(currentMin));
+
+        const running = state.timer.status === "running";
+        els.playPauseLabel.textContent = running ? "Pause" : (state.timer.status === "paused" ? "Resume" : "Start");
+        els.playPauseIcon.innerHTML = running
+          ? `<rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>`
+          : `<polygon points="7 4 20 12 7 20 7 4"></polygon>`;
+
+        // Active Task Pill
+        const activeTask = state.tasks.find(t => t.id === state.activeTaskId && !t.completed);
+        if (activeTask) {
+          els.activeTaskPill.classList.remove("is-empty");
+          els.activeTaskLabel.textContent = `${activeTask.title} (${activeTask.done}/${activeTask.est})`;
+        } else {
+          els.activeTaskPill.classList.add("is-empty");
+          els.activeTaskLabel.textContent = "Pick a task to focus on";
+        }
+
+        updateBrowserTabMeta();
+      }
+
+      function renderStats() {
+        const now = new Date();
+        els.todayDateLabel.textContent = now.toLocaleDateString(undefined, {
+          weekday: "short",
+          month: "short",
+          day: "numeric"
+        });
+
+        const pomos = state.stats.todayPomodoros;
+        const goal = state.settings.dailyGoal;
+        const pct = Math.min(100, Math.round((pomos / Math.max(1, goal)) * 100));
+
+        els.statPomos.textContent = String(pomos);
+        els.statMinutes.textContent = formatMinutesHuman(state.stats.todayMinutes);
+        els.statGoalPct.textContent = `${pct}%`;
+
+        const interval = state.settings.longBreakInterval;
+        const filled = Math.min(interval, state.stats.cycleCount);
+        els.cycleLabel.textContent = filled >= interval
+          ? `Cycle complete! Enjoy your Long Break`
+          : `Cycle ${filled} of ${interval} toward Long Break`;
+
+        els.cycleDots.innerHTML = "";
+        for (let i = 0; i < interval; i++) {
+          const dot = document.createElement("span");
+          dot.className = "cycle-dot" + (i < filled ? " is-filled" : "");
+          els.cycleDots.appendChild(dot);
+        }
+
+        els.goalFraction.textContent = `${pomos} / ${goal} sessions`;
+        els.goalProgressbar.setAttribute("aria-valuemax", String(goal));
+        els.goalProgressbar.setAttribute("aria-valuenow", String(pomos));
+        els.goalFill.style.width = `${pct}%`;
+      }
+
+      function renderAmbient() {
+        els.btnFocusOnly.classList.toggle("is-on", state.ambient.focusOnly);
+        els.btnFocusOnly.setAttribute("aria-pressed", String(state.ambient.focusOnly));
+
+        els.btnMuteAmbient.classList.toggle("is-on", !state.ambient.muted);
+        els.btnMuteAmbient.setAttribute("aria-pressed", String(state.ambient.muted));
+        els.muteLabel.textContent = state.ambient.muted ? "Muted" : "Sound On";
+
+        const enabledNames = [];
+        for (const def of AMBIENT_DEFS) {
+          const cfg = state.ambient.layers[def.id];
+          if (cfg.enabled) enabledNames.push(def.name);
+          const tile = els.mixerGrid.querySelector(`[data-sound-tile="${def.id}"]`);
+          if (!tile) continue;
+          tile.classList.toggle("is-active", cfg.enabled);
+          const btn = tile.querySelector(".sound-toggle-btn");
+          btn.setAttribute("aria-pressed", String(cfg.enabled));
+          const tag = tile.querySelector(".sound-status-tag");
+          tag.textContent = cfg.enabled ? `${Math.round(cfg.volume * 100)}%` : "Off";
+          const slider = tile.querySelector("input[type='range']");
+          slider.value = String(Math.round(cfg.volume * 100));
+        }
+
+        if (enabledNames.length === 0) {
+          els.ambientStatus.textContent = "Toggle any layers to blend your cozy study backdrop.";
+        } else if (state.ambient.muted) {
+          els.ambientStatus.textContent = `Muted (${enabledNames.join(" + ")} ready). Press M to unmute.`;
+        } else if (state.ambient.focusOnly && !(state.timer.phase === "focus" && state.timer.status === "running")) {
+          els.ambientStatus.textContent = `Armed: ${enabledNames.join(" + ")} — fades in when Focus runs.`;
+        } else {
+          els.ambientStatus.textContent = `Playing: ${enabledNames.join(" + ")}`;
+        }
+      }
+
+      function buildAmbientTiles() {
+        els.mixerGrid.innerHTML = "";
+        for (const def of AMBIENT_DEFS) {
+          const cfg = state.ambient.layers[def.id];
+          const tile = document.createElement("div");
+          tile.className = "sound-tile" + (cfg.enabled ? " is-active" : "");
+          tile.dataset.soundTile = def.id;
+
+          tile.innerHTML = `
+            <div class="sound-tile-top">
+              <button type="button" class="sound-toggle-btn" aria-pressed="${cfg.enabled}">
+                <span class="sound-icon" aria-hidden="true">${def.icon}</span>
+                <span>${def.name}</span>
+              </button>
+              <span class="sound-status-tag">${cfg.enabled ? Math.round(cfg.volume * 100) + "%" : "Off"}</span>
+            </div>
+            <input type="range" class="cozy-range" min="0" max="100" value="${Math.round(cfg.volume * 100)}" aria-label="${def.name} volume" />
+          `;
+
+          const toggleBtn = tile.querySelector(".sound-toggle-btn");
+          const slider = tile.querySelector("input[type='range']");
+
+          toggleBtn.addEventListener("click", () => {
+            state.ambient.layers[def.id].enabled = !state.ambient.layers[def.id].enabled;
+            if (state.ambient.layers[def.id].enabled && state.ambient.muted) {
+              state.ambient.muted = false;
+            }
+            saveState();
+            AudioEngine.syncAmbient(true);
+            renderAmbient();
+          });
+
+          slider.addEventListener("input", () => {
+            const val = clamp(parseInt(slider.value, 10) || 0, 0, 100) / 100;
+            state.ambient.layers[def.id].volume = val;
+            if (val > 0 && !state.ambient.layers[def.id].enabled) {
+              state.ambient.layers[def.id].enabled = true;
+            }
+            saveState();
+            AudioEngine.syncAmbient(true);
+            renderAmbient();
+          });
+
+          els.mixerGrid.appendChild(tile);
+        }
+      }
+
+      function renderTasks() {
+        els.taskList.innerHTML = "";
+        const completedCount = state.tasks.filter(t => t.completed).length;
+        els.btnClearCompleted.hidden = completedCount === 0;
+
+        if (state.tasks.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "task-empty";
+          empty.textContent = "Your cozy desk is clear. Add a task above to track Pomodoros.";
+          els.taskList.appendChild(empty);
+          els.tasksSummary.textContent = "No tasks yet";
+          renderTimer();
+          return;
+        }
+
+        const remainingTasks = state.tasks.filter(t => !t.completed);
+        const remainingEst = remainingTasks.reduce((acc, t) => acc + Math.max(0, t.est - t.done), 0);
+        els.tasksSummary.textContent = `${remainingTasks.length} remaining · ~${remainingEst} Pomodoro${remainingEst === 1 ? "" : "s"} left`;
+
+        state.tasks.forEach((task, idx) => {
+          const li = document.createElement("li");
+          const isActive = task.id === state.activeTaskId && !task.completed;
+          li.className = "task-item" + (isActive ? " is-active" : "") + (task.completed ? " is-completed" : "");
+          li.dataset.taskId = task.id;
+          li.draggable = editingTaskId !== task.id;
+
+          if (editingTaskId === task.id) {
+            const form = document.createElement("form");
+            form.className = "task-edit-form";
+            form.innerHTML = `
+              <input type="text" class="task-edit-input" maxlength="120" value="${escapeAttr(task.title)}" aria-label="Edit task title" />
+              <input type="number" class="task-edit-est" min="1" max="20" value="${task.est}" aria-label="Edit estimated Pomodoros" title="Estimated Pomodoros" />
+              <button type="submit" class="task-act-btn" title="Save">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <button type="button" class="task-act-btn" data-cancel-edit title="Cancel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            `;
+            const titleIn = form.querySelector(".task-edit-input");
+            const estIn = form.querySelector(".task-edit-est");
+
+            form.addEventListener("submit", (ev) => {
+              ev.preventDefault();
+              const trimmed = titleIn.value.trim();
+              if (trimmed) {
+                task.title = trimmed.slice(0, 120);
+                task.est = clamp(parseInt(estIn.value, 10) || 1, 1, 20);
+              }
+              editingTaskId = null;
+              saveState();
+              renderTasks();
+            });
+            form.querySelector("[data-cancel-edit]").addEventListener("click", () => {
+              editingTaskId = null;
+              renderTasks();
+            });
+
+            li.appendChild(form);
+            els.taskList.appendChild(li);
+            setTimeout(() => {
+              titleIn.focus();
+              titleIn.select();
+            }, 0);
+            return;
+          }
+
+          const reached = !task.completed && task.done >= task.est;
+          li.innerHTML = `
+            <span class="task-drag-grip" title="Drag to reorder" aria-hidden="true">
+              <svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor">
+                <circle cx="3.5" cy="3.5" r="1.3"/><circle cx="8.5" cy="3.5" r="1.3"/>
+                <circle cx="3.5" cy="8" r="1.3"/><circle cx="8.5" cy="8" r="1.3"/>
+                <circle cx="3.5" cy="12.5" r="1.3"/><circle cx="8.5" cy="12.5" r="1.3"/>
+              </svg>
+            </span>
+            <button type="button" class="task-check" aria-label="${task.completed ? "Mark incomplete" : "Mark complete"}" aria-pressed="${task.completed}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+            <div class="task-body" role="button" tabindex="0" aria-label="Select task: ${escapeAttr(task.title)}">
+              <span class="task-title">${escapeHtml(task.title)}</span>
+              <div class="task-meta">
+                <span class="task-count-pill ${reached ? "is-reached" : ""}">${reached ? "✓ " : ""}${task.done} / ${task.est}</span>
+                ${isActive ? `<span class="active-badge">Active</span>` : ""}
+              </div>
+            </div>
+            <div class="task-actions">
+              <button type="button" class="task-act-btn" data-move="-1" title="Move up" aria-label="Move task up" ${idx === 0 ? "disabled style='opacity:0.3;'" : ""}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              </button>
+              <button type="button" class="task-act-btn" data-move="1" title="Move down" aria-label="Move task down" ${idx === state.tasks.length - 1 ? "disabled style='opacity:0.3;'" : ""}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <button type="button" class="task-act-btn" data-edit title="Edit task" aria-label="Edit task">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
+              <button type="button" class="task-act-btn danger" data-delete title="Delete task" aria-label="Delete task">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
+              </button>
+            </div>
+          `;
+
+          // Check off
+          li.querySelector(".task-check").addEventListener("click", () => {
+            task.completed = !task.completed;
+            if (task.completed && state.activeTaskId === task.id) {
+              const nextIncomplete = state.tasks.find(t => !t.completed);
+              state.activeTaskId = nextIncomplete ? nextIncomplete.id : null;
+            }
+            saveState();
+            renderTasks();
+          });
+
+          // Select active
+          const bodyEl = li.querySelector(".task-body");
+          const selectTask = () => {
+            if (task.completed) return;
+            state.activeTaskId = state.activeTaskId === task.id ? null : task.id;
+            saveState();
+            renderTasks();
+          };
+          bodyEl.addEventListener("click", selectTask);
+          bodyEl.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              selectTask();
+            }
+          });
+
+          // Move up/down
+          li.querySelectorAll("[data-move]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const dir = parseInt(btn.dataset.move, 10);
+              const target = idx + dir;
+              if (target < 0 || target >= state.tasks.length) return;
+              const [moved] = state.tasks.splice(idx, 1);
+              state.tasks.splice(target, 0, moved);
+              saveState();
+              renderTasks();
+            });
+          });
+
+          // Edit
+          li.querySelector("[data-edit]").addEventListener("click", () => {
+            editingTaskId = task.id;
+            renderTasks();
+          });
+
+          // Delete
+          li.querySelector("[data-delete]").addEventListener("click", () => {
+            state.tasks = state.tasks.filter(t => t.id !== task.id);
+            if (state.activeTaskId === task.id) {
+              const next = state.tasks.find(t => !t.completed);
+              state.activeTaskId = next ? next.id : null;
+            }
+            saveState();
+            renderTasks();
+          });
+
+          // Drag & Drop Reorder
+          li.addEventListener("dragstart", (ev) => {
+            draggedTaskId = task.id;
+            li.classList.add("is-dragging");
+            ev.dataTransfer.effectAllowed = "move";
+            try { ev.dataTransfer.setData("text/plain", task.id); } catch (_) {}
+          });
+          li.addEventListener("dragend", () => {
+            draggedTaskId = null;
+            li.classList.remove("is-dragging");
+            els.taskList.querySelectorAll(".drag-over").forEach(n => n.classList.remove("drag-over"));
+          });
+          li.addEventListener("dragover", (ev) => {
+            if (!draggedTaskId || draggedTaskId === task.id) return;
+            ev.preventDefault();
+            ev.dataTransfer.dropEffect = "move";
+            li.classList.add("drag-over");
+          });
+          li.addEventListener("dragleave", () => li.classList.remove("drag-over"));
+          li.addEventListener("drop", (ev) => {
+            ev.preventDefault();
+            li.classList.remove("drag-over");
+            if (!draggedTaskId || draggedTaskId === task.id) return;
+            const fromIdx = state.tasks.findIndex(t => t.id === draggedTaskId);
+            const toIdx = state.tasks.findIndex(t => t.id === task.id);
+            if (fromIdx === -1 || toIdx === -1) return;
+            const [moved] = state.tasks.splice(fromIdx, 1);
+            state.tasks.splice(toIdx, 0, moved);
+            saveState();
+            renderTasks();
+          });
+
+          els.taskList.appendChild(li);
+        });
+
+        renderTimer();
+      }
+
+      function renderSettingsInputs() {
+        els.setFocus.value = String(state.settings.focusMin);
+        els.setShort.value = String(state.settings.shortMin);
+        els.setLong.value = String(state.settings.longMin);
+        els.setIntervalInput.value = String(state.settings.longBreakInterval);
+        els.setGoal.value = String(state.settings.dailyGoal);
+        els.setAutoBreaks.checked = state.settings.autoStartBreaks;
+        els.setAutoFocus.checked = state.settings.autoStartFocus;
+
+        const volPct = Math.round(state.settings.chimeVolume * 100);
+        els.setChimeVol.value = String(volPct);
+        els.chimeVolPct.textContent = `${volPct}%`;
+
+        els.chimePills.forEach(p => {
+          p.classList.toggle("is-active", p.dataset.chime === state.settings.chimeType);
+        });
+      }
+
+      function renderAll() {
+        renderHeaderButtons();
+        renderTimer();
+        renderStats();
+        renderAmbient();
+        renderTasks();
+        renderSettingsInputs();
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, "&#39;");
+      }
+
+      /* ============================================================
+         DRAWERS & MODALS
+         ============================================================ */
+      function openSettings() {
+        closeModals();
+        renderSettingsInputs();
+        els.backdrop.classList.add("is-open");
+        els.settingsDrawer.classList.add("is-open");
+        els.settingsDrawer.setAttribute("aria-hidden", "false");
+        els.btnCloseSettings.focus();
+      }
+
+      function openShortcuts() {
+        closeModals();
+        els.backdrop.classList.add("is-open");
+        els.shortcutsModal.classList.add("is-open");
+        els.shortcutsModal.setAttribute("aria-hidden", "false");
+        els.btnCloseShortcuts.focus();
+      }
+
+      function closeModals() {
+        els.backdrop.classList.remove("is-open");
+        els.settingsDrawer.classList.remove("is-open");
+        els.settingsDrawer.setAttribute("aria-hidden", "true");
+        els.shortcutsModal.classList.remove("is-open");
+        els.shortcutsModal.setAttribute("aria-hidden", "true");
+      }
+
+      function isAnyModalOpen() {
+        return els.settingsDrawer.classList.contains("is-open") || els.shortcutsModal.classList.contains("is-open");
+      }
+
+      /* ============================================================
+         EVENT WIRING
+         ============================================================ */
+      function wireEvents() {
+        // Header controls
+        els.btnTheme.addEventListener("click", () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          saveState();
+          renderHeaderButtons();
+          renderTimer();
+        });
+
+        els.btnNotify.addEventListener("click", toggleNotifications);
+        els.btnSettings.addEventListener("click", openSettings);
+        els.btnShortcuts.addEventListener("click", openShortcuts);
+        els.btnCloseSettings.addEventListener("click", closeModals);
+        els.btnCloseShortcuts.addEventListener("click", closeModals);
+        els.backdrop.addEventListener("click", closeModals);
+
+        // Phase switcher
+        els.phaseBtns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = btn.dataset.phaseBtn;
+            if (next === state.timer.phase) return;
+            const resetCycle = state.timer.phase === "long" && next === "focus" &&
+              state.stats.cycleCount >= state.settings.longBreakInterval;
+            switchPhase(next, { autoStart: false, resetCycleIfLeavingLong: resetCycle });
+          });
+        });
+
+        // Timer primary controls
+        els.btnStartPause.addEventListener("click", toggleStartPause);
+        els.btnReset.addEventListener("click", resetTimer);
+        els.btnSkip.addEventListener("click", skipPhase);
+
+        // Draggable SVG ring
+        els.ringHandleHit.addEventListener("pointerdown", (e) => beginRingDrag(e, false));
+        els.ringTrack.addEventListener("pointerdown", (e) => beginRingDrag(e, true));
+        els.ringStage.addEventListener("pointermove", moveRingDrag);
+        els.ringStage.addEventListener("pointerup", endRingDrag);
+        els.ringStage.addEventListener("pointercancel", endRingDrag);
+
+        // Keyboard adjustment on ring handle slider
+        els.ringHandleHit.addEventListener("keydown", (e) => {
+          const curMin = Math.round(state.timer.remainingSeconds / 60);
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+            e.preventDefault();
+            applyTweakedMinutes(curMin + 1);
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+            e.preventDefault();
+            applyTweakedMinutes(curMin - 1);
+          }
+        });
+
+        // Ambient controls
+        els.btnFocusOnly.addEventListener("click", () => {
+          state.ambient.focusOnly = !state.ambient.focusOnly;
+          saveState();
+          AudioEngine.syncAmbient(true);
+          renderAmbient();
+        });
+
+        els.btnMuteAmbient.addEventListener("click", () => {
+          state.ambient.muted = !state.ambient.muted;
+          saveState();
+          AudioEngine.syncAmbient(true);
+          renderAmbient();
+        });
+
+        // Task form
+        els.estDec.addEventListener("click", () => {
+          newTaskEst = clamp(newTaskEst - 1, 1, 20);
+          els.estVal.textContent = String(newTaskEst);
+        });
+        els.estInc.addEventListener("click", () => {
+          newTaskEst = clamp(newTaskEst + 1, 1, 20);
+          els.estVal.textContent = String(newTaskEst);
+        });
+
+        els.taskForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const title = els.taskTitleInput.value.trim();
+          if (!title) return;
+          const task = {
+            id: cryptoId(),
+            title: title.slice(0, 120),
+            est: newTaskEst,
+            done: 0,
+            completed: false
+          };
+          state.tasks.push(task);
+          if (!state.activeTaskId) {
+            state.activeTaskId = task.id;
+          }
+          els.taskTitleInput.value = "";
+          newTaskEst = 1;
+          els.estVal.textContent = "1";
+          saveState();
+          renderTasks();
+        });
+
+        els.btnClearCompleted.addEventListener("click", () => {
+          state.tasks = state.tasks.filter(t => !t.completed);
+          saveState();
+          renderTasks();
+        });
+
+        // Settings live updates
+        function bindDurationInput(inputEl, key, phaseName) {
+          inputEl.addEventListener("change", () => {
+            const val = clamp(parseInt(inputEl.value, 10) || state.settings[key], 1, 60);
+            inputEl.value = String(val);
+            state.settings[key] = val;
+            if (state.timer.phase === phaseName && state.timer.status === "idle") {
+              state.timer.sessionTotalSeconds = val * 60;
+              state.timer.remainingSeconds = val * 60;
+            }
+            saveState();
+            renderTimer();
+          });
+        }
+        bindDurationInput(els.setFocus, "focusMin", "focus");
+        bindDurationInput(els.setShort, "shortMin", "short");
+        bindDurationInput(els.setLong, "longMin", "long");
+
+        els.setIntervalInput.addEventListener("change", () => {
+          const val = clamp(parseInt(els.setIntervalInput.value, 10) || 4, 2, 10);
+          els.setIntervalInput.value = String(val);
+          state.settings.longBreakInterval = val;
+          state.stats.cycleCount = Math.min(state.stats.cycleCount, val);
+          saveState();
+          renderStats();
+        });
+
+        els.setGoal.addEventListener("change", () => {
+          const val = clamp(parseInt(els.setGoal.value, 10) || 8, 1, 30);
+          els.setGoal.value = String(val);
+          state.settings.dailyGoal = val;
+          saveState();
+          renderStats();
+        });
+
+        els.setAutoBreaks.addEventListener("change", () => {
+          state.settings.autoStartBreaks = els.setAutoBreaks.checked;
+          saveState();
+        });
+        els.setAutoFocus.addEventListener("change", () => {
+          state.settings.autoStartFocus = els.setAutoFocus.checked;
+          saveState();
+        });
+
+        els.chimePills.forEach(pill => {
+          pill.addEventListener("click", () => {
+            state.settings.chimeType = pill.dataset.chime;
+            saveState();
+            renderSettingsInputs();
+            AudioEngine.playChime();
+          });
+        });
+
+        els.setChimeVol.addEventListener("input", () => {
+          const pct = clamp(parseInt(els.setChimeVol.value, 10) || 0, 0, 100);
+          state.settings.chimeVolume = pct / 100;
+          els.chimeVolPct.textContent = `${pct}%`;
+          saveState();
+        });
+
+        els.btnPreviewChime.addEventListener("click", () => {
+          AudioEngine.playChime();
+        });
+
+        els.btnResetStats.addEventListener("click", () => {
+          state.stats.todayPomodoros = 0;
+          state.stats.todayMinutes = 0;
+          state.stats.cycleCount = 0;
+          state.stats.dateKey = getLocalDateKey();
+          saveState();
+          renderStats();
+          showToast("Today's stats & cycle dots reset.");
+        });
+
+        // Global Keyboard Shortcuts (disabled while typing in inputs/modals)
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (isAnyModalOpen()) {
+              closeModals();
+              return;
+            }
+            if (editingTaskId) {
+              editingTaskId = null;
+              renderTasks();
+              return;
+            }
+          }
+
+          const tag = document.activeElement ? document.activeElement.tagName : "";
+          const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" ||
+            (document.activeElement && document.activeElement.isContentEditable);
+          if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
+
+          if (e.key === "?") {
+            e.preventDefault();
+            if (els.shortcutsModal.classList.contains("is-open")) {
+              closeModals();
+            } else {
+              openShortcuts();
+            }
+            return;
+          }
+
+          if (isAnyModalOpen()) return;
+
+          if (e.code === "Space") {
+            // Avoid double-triggering if a button already has focus
+            if (tag === "BUTTON") return;
+            e.preventDefault();
+            toggleStartPause();
+          } else if (e.key === "r" || e.key === "R") {
+            e.preventDefault();
+            resetTimer();
+          } else if (e.key === "s" || e.key === "S") {
+            e.preventDefault();
+            skipPhase();
+          } else if (e.key === "m" || e.key === "M") {
+            e.preventDefault();
+            state.ambient.muted = !state.ambient.muted;
+            saveState();
+            AudioEngine.syncAmbient(true);
+            renderAmbient();
+            showToast(state.ambient.muted ? "Ambient muted." : "Ambient unmuted.");
+          } else if (e.key === "1") {
+            e.preventDefault();
+            const resetCycle = state.timer.phase === "long" &&
+              state.stats.cycleCount >= state.settings.longBreakInterval;
+            switchPhase("focus", { resetCycleIfLeavingLong: resetCycle });
+          } else if (e.key === "2") {
+            e.preventDefault();
+            switchPhase("short");
+          } else if (e.key === "3") {
+            e.preventDefault();
+            switchPhase("long");
+          }
+        });
+
+        // Catch up accurately when returning to a backgrounded tab
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) {
+            checkMidnightRollover();
+            if (state.timer.status === "running" && state.timer.endTime) {
+              const now = Date.now();
+              accumulateFocusTime(now);
+              const msLeft = state.timer.endTime - now;
+              if (msLeft <= 0) {
+                completeCurrentPhase({ awayMode: false });
+              } else {
+                state.timer.remainingSeconds = Math.ceil(msLeft / 1000);
+                renderTimer();
+              }
+            }
+          }
+        });
+
+        // Resume persisted ambient layers smoothly on first user gesture after reload
+        const unlockOnFirstGesture = () => {
+          const anyEnabled = Object.values(state.ambient.layers).some(l => l.enabled);
+          if (anyEnabled) {
+            AudioEngine.syncAmbient(true);
+            renderAmbient();
+          }
+          document.removeEventListener("pointerdown", unlockOnFirstGesture);
+          document.removeEventListener("keydown", unlockOnFirstGesture);
+        };
+        document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
+        document.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
+
+        // Periodic local midnight check if left open overnight
+        setInterval(checkMidnightRollover, 30000);
+      }
+
+      /* ============================================================
+         BOOT
+         ============================================================ */
+      buildRingTicks();
+      buildAmbientTiles();
+      reconcilePersistedTimerOnLoad();
+      wireEvents();
+      renderAll();
+      startTickLoop();
+    })();
+  </script>
+</body>
+</html>
