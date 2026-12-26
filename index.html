@@ -3078,6 +3078,265 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
+    /* ============================================================
+       UNIFIED PLAN QUEUE, BREAK CHECKLIST & ACTIONABLE TRIAGE
+       ============================================================ */
+    .plan-unified-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plan-form-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ai-breakdown {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-control);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-soft-2);
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition-property: background-color, opacity, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .btn-ai-breakdown:disabled {
+      opacity: 0.55;
+    }
+
+    .btn-ai-breakdown svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .task-deliverable {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .task-tag-pill {
+      font-size: 0.69rem;
+      font-weight: 680;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .task-min-pill {
+      font-size: 0.71rem;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-hero);
+      color: var(--accent);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
+    }
+
+    /* Break Checklist surfaced inside Timer Hero during Short/Long Break */
+    .break-checklist {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      margin-top: 2px;
+      padding: 10px 12px;
+      border-radius: var(--radius-inner);
+      background: var(--success-soft);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .break-checklist[hidden] {
+      display: none;
+    }
+
+    .break-checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 740;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--success);
+    }
+
+    .break-checklist-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .break-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .break-check-item.is-done .break-check-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .triage-bucket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .triage-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .triage-item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.77rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .triage-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .triage-item-text {
+      word-break: break-word;
+    }
+
+    .triage-item-text.is-done {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .triage-mini-check {
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-input);
+      background: var(--surface-hero);
+      color: transparent;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition-property: background-color, border-color, color;
+      transition-duration: 140ms;
+      transition-timing-function: ease;
+    }
+
+    .triage-mini-check.is-checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--accent-ink);
+    }
+
+    .triage-mini-btn {
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-hero);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition-property: background-color, color, transform;
+      transition-duration: 140ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .triage-mini-btn--muted {
+      color: var(--ink-muted);
+    }
+
+    .debrief-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .debrief-check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .vibe-quick-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      max-width: 100%;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-2);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 660;
+      transition-property: background-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .vibe-quick-active[hidden] {
+      display: none;
+    }
+
+    .vibe-quick-active-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 260px;
+    }
+
     /* Celebration Canvas */
     #celebration-canvas {
       position: fixed;
@@ -3243,6 +3502,16 @@
         background: var(--success-soft);
         color: var(--success);
         box-shadow: var(--shadow-border);
+      }
+
+      .btn-ai-breakdown:hover:not(:disabled),
+      .vibe-quick-active:hover {
+        background: var(--accent-soft-2);
+      }
+
+      .triage-mini-btn:hover {
+        background: var(--accent-soft);
+        color: var(--accent);
       }
     }
 
@@ -3482,6 +3751,15 @@
             </button>
           </div>
 
+          <!-- Break Checklist (surfaces Quick Break distractions during Short/Long Breaks) -->
+          <div class="break-checklist" id="break-checklist" hidden>
+            <div class="break-checklist-head">
+              <span>Quick Break Checklist</span>
+              <button id="btn-clear-done-break" class="text-link-btn pressable" type="button" hidden>Clear done</button>
+            </div>
+            <ul class="break-checklist-list" id="break-checklist-list" aria-label="Quick break checklist"></ul>
+          </div>
+
           <!-- Slim Now Playing Mini-Bar (only shown when soundtrack or ambience is active) -->
           <div class="now-playing-bar" id="now-playing-bar" hidden>
             <button id="btn-np-play" class="np-btn pressable" type="button" aria-label="Play or pause audio">
@@ -3531,16 +3809,24 @@
 
           <div class="triage-grid" id="triage-grid" hidden>
             <div class="triage-bucket triage-bucket--quick">
-              <span class="triage-bucket-title">Quick Break</span>
-              <ul id="triage-quick"></ul>
+              <div class="triage-bucket-head">
+                <span class="triage-bucket-title">Quick Break</span>
+              </div>
+              <ul class="triage-list" id="triage-quick"></ul>
             </div>
             <div class="triage-bucket triage-bucket--defer">
-              <span class="triage-bucket-title">Defer Later</span>
-              <ul id="triage-defer"></ul>
+              <div class="triage-bucket-head">
+                <span class="triage-bucket-title">Defer Later</span>
+                <button id="btn-defer-add-all" class="triage-mini-btn pressable" type="button" hidden>+ Add All</button>
+              </div>
+              <ul class="triage-list" id="triage-defer"></ul>
             </div>
             <div class="triage-bucket triage-bucket--ignore">
-              <span class="triage-bucket-title">Ignore</span>
-              <ul id="triage-ignore"></ul>
+              <div class="triage-bucket-head">
+                <span class="triage-bucket-title">Ignore</span>
+                <button id="btn-ignore-dismiss-all" class="triage-mini-btn triage-mini-btn--muted pressable" type="button" hidden>Dismiss</button>
+              </div>
+              <ul class="triage-list" id="triage-ignore"></ul>
             </div>
           </div>
         </section>
@@ -3566,30 +3852,8 @@
             </div>
           </div>
 
-          <!-- TAB 1: Plan & Tasks (AI Sprint Breakdown + Focus Tasks) -->
+          <!-- TAB 1: Unified Plan & Tasks (Quick Tasks + AI Sprint Breakdown in One Queue) -->
           <div class="tab-panel" id="panel-plan" role="tabpanel">
-            <div class="panel-subsection">
-              <div class="section-head">
-                <div class="section-title">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                  </svg>
-                  <span>AI Sprint Breakdown</span>
-                </div>
-                <button id="btn-clear-sprints" class="text-link-btn pressable" type="button" hidden>Clear sprints</button>
-              </div>
-
-              <form class="sprint-form" id="sprint-form">
-                <input id="sprint-goal-input" class="task-input" type="text" maxlength="160" placeholder="Break down a big goal (e.g., finish lab report)" autocomplete="off" aria-label="Big goal to break into sprints" />
-                <button id="btn-sprint-go" class="btn-add pressable" type="submit">Break Down</button>
-              </form>
-
-              <div class="sprint-status" id="sprint-status" aria-live="polite" hidden></div>
-              <ul class="sprint-queue" id="sprint-queue" aria-label="Sprint queue" hidden></ul>
-            </div>
-
-            <div class="sprint-divider" aria-hidden="true"></div>
-
             <div class="panel-subsection">
               <div class="section-head">
                 <div class="section-title">
@@ -3597,7 +3861,7 @@
                     <path d="M9 11l3 3L22 4"></path>
                     <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
                   </svg>
-                  <span>Focus Tasks</span>
+                  <span>Focus Plan</span>
                 </div>
                 <div class="ambient-head-actions">
                   <button id="btn-open-debrief" class="text-link-btn pressable" type="button" title="Open Focus Debrief">Debrief</button>
@@ -3605,21 +3869,31 @@
                 </div>
               </div>
 
-              <form class="task-form" id="task-form">
-                <input id="task-title-input" class="task-input" type="text" maxlength="120" placeholder="Add a cozy task..." autocomplete="off" aria-label="New task title" />
-                <div class="est-stepper" title="Estimated Pomodoros">
-                  <button class="est-btn pressable" id="est-dec" type="button" aria-label="Decrease estimated Pomodoros">−</button>
-                  <span class="est-val" id="est-val">1</span>
-                  <button class="est-btn pressable" id="est-inc" type="button" aria-label="Increase estimated Pomodoros">+</button>
+              <form class="plan-unified-form" id="task-form">
+                <input id="task-title-input" class="task-input" type="text" maxlength="160" placeholder="Add a task or big goal (e.g., finish lab report)..." autocomplete="off" aria-label="Add a task or big goal" />
+                <div class="plan-form-controls">
+                  <div class="est-stepper" title="Estimated Pomodoros">
+                    <button class="est-btn pressable" id="est-dec" type="button" aria-label="Decrease estimated Pomodoros">−</button>
+                    <span class="est-val" id="est-val">1</span>
+                    <button class="est-btn pressable" id="est-inc" type="button" aria-label="Increase estimated Pomodoros">+</button>
+                  </div>
+                  <button class="btn-add pressable" type="submit" style="flex:1;">Add Task</button>
+                  <button id="btn-sprint-go" class="btn-ai-breakdown pressable" type="button" title="Use AI to split this goal into 3–5 concrete micro-sprints in your queue">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span>Break Down</span>
+                  </button>
                 </div>
-                <button class="btn-add pressable" type="submit">Add</button>
               </form>
 
-              <ul class="task-list" id="task-list" aria-label="Task list"></ul>
+              <div class="sprint-status" id="sprint-status" aria-live="polite" hidden></div>
+
+              <ul class="task-list" id="task-list" aria-label="Unified focus plan and tasks"></ul>
 
               <div class="tasks-footer">
                 <span id="tasks-summary">No tasks yet</span>
-                <span>Click a task to focus on it</span>
+                <span>Click a task to focus · Split any big task with AI</span>
               </div>
             </div>
           </div>
@@ -3697,6 +3971,13 @@
                 <button type="button" class="preset-pill pressable" data-st-preset="lofi-chill">Lo-Fi Chill</button>
                 <button type="button" class="preset-pill pressable" data-st-preset="energetic">Energetic</button>
               </div>
+
+              <button id="btn-vibe-active-task" class="vibe-quick-active pressable" type="button" hidden>
+                <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span class="vibe-quick-active-text" id="vibe-active-task-label">Match vibe for active task</span>
+              </button>
 
               <form class="soundtrack-unified-form" id="st-unified-form">
                 <input id="st-unified-input" class="soundtrack-input" type="text" maxlength="200" placeholder="Describe your task or vibe (e.g., studying calculus, calm lo-fi)..." autocomplete="off" aria-label="Describe your task or music vibe" />
@@ -4062,12 +4343,19 @@
           <div class="debrief-score-badge" id="debrief-score-badge">8<span>/10</span></div>
           <p class="debrief-feedback" id="debrief-feedback"></p>
         </div>
+        <label class="debrief-check-row" id="debrief-mark-done-row" hidden>
+          <input id="debrief-mark-done" type="checkbox" />
+          <span id="debrief-mark-done-label">Mark current task complete</span>
+        </label>
         <div class="debrief-next-box">
           <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
-            <span class="debrief-goal-label">Suggested Next Sprint</span>
+            <span class="debrief-goal-label">Suggested Follow-Up (Inserts New Task)</span>
             <span class="debrief-next-text" id="debrief-next-goal"></span>
           </div>
-          <button id="btn-load-next-sprint" class="btn-add pressable" type="button">Load Next Sprint</button>
+          <button id="btn-load-next-sprint" class="btn-add pressable" type="button">Insert Up Next</button>
+        </div>
+        <div class="debrief-actions">
+          <button id="btn-debrief-keep" class="text-link-btn pressable" type="button">Keep my existing queue</button>
         </div>
       </div>
     </div>
@@ -4175,8 +4463,6 @@
           },
           tasks: [],
           activeTaskId: null,
-          sprints: [],
-          activeSprintId: null,
           distractions: [],
           triage: null,
           vibeMatch: null,
@@ -4254,26 +4540,35 @@
               .filter(t => t && typeof t.title === "string" && t.title.trim().length > 0)
               .map(t => ({
                 id: String(t.id || cryptoId()),
-                title: t.title.trim().slice(0, 120),
+                title: t.title.trim().slice(0, 140),
                 est: clamp(parseInt(t.est, 10) || 1, 1, 20),
                 done: Math.max(0, parseInt(t.done, 10) || 0),
-                completed: Boolean(t.completed)
+                completed: Boolean(t.completed),
+                minutes: t.minutes ? clamp(parseInt(t.minutes, 10) || 25, 1, 60) : null,
+                deliverable: typeof t.deliverable === "string" ? t.deliverable.trim().slice(0, 200) : "",
+                goalGroup: typeof t.goalGroup === "string" ? t.goalGroup.trim().slice(0, 80) : ""
               }));
           }
 
-          def.activeTaskId = def.tasks.some(t => t.id === parsed.activeTaskId) ? parsed.activeTaskId : null;
-
-          if (Array.isArray(parsed.sprints)) {
-            def.sprints = parsed.sprints
+          // Seamlessly migrate any legacy separate sprints into the unified task queue
+          if (Array.isArray(parsed.sprints) && parsed.sprints.length > 0) {
+            const migrated = parsed.sprints
               .filter(sp => sp && typeof sp.title === "string" && sp.title.trim())
               .map(sp => ({
                 id: String(sp.id || cryptoId()),
                 title: sp.title.trim().slice(0, 140),
+                est: 1,
+                done: 0,
+                completed: false,
                 minutes: clamp(parseInt(sp.minutes, 10) || 25, 1, 60),
-                deliverable: typeof sp.deliverable === "string" ? sp.deliverable.trim().slice(0, 200) : ""
+                deliverable: typeof sp.deliverable === "string" ? sp.deliverable.trim().slice(0, 200) : "",
+                goalGroup: "Sprint"
               }));
+            def.tasks = [...migrated, ...def.tasks];
           }
-          def.activeSprintId = def.sprints.some(sp => sp.id === parsed.activeSprintId) ? parsed.activeSprintId : null;
+
+          const candidateActive = parsed.activeTaskId || parsed.activeSprintId || null;
+          def.activeTaskId = def.tasks.some(t => t.id === candidateActive) ? candidateActive : null;
 
           if (Array.isArray(parsed.distractions)) {
             def.distractions = parsed.distractions
@@ -4282,11 +4577,31 @@
           }
 
           if (parsed.triage && typeof parsed.triage === "object") {
-            def.triage = {
-              quickBreakTasks: Array.isArray(parsed.triage.quickBreakTasks) ? parsed.triage.quickBreakTasks.map(String) : [],
-              deferLater: Array.isArray(parsed.triage.deferLater) ? parsed.triage.deferLater.map(String) : [],
-              ignore: Array.isArray(parsed.triage.ignore) ? parsed.triage.ignore.map(String) : []
-            };
+            const normQuick = (arr) => (Array.isArray(arr) ? arr : [])
+              .map(item => {
+                if (typeof item === "string" && item.trim()) return { id: cryptoId(), text: item.trim(), done: false };
+                if (item && typeof item.text === "string" && item.text.trim()) {
+                  return { id: String(item.id || cryptoId()), text: item.text.trim(), done: Boolean(item.done) };
+                }
+                return null;
+              })
+              .filter(Boolean);
+            const normPlain = (arr) => (Array.isArray(arr) ? arr : [])
+              .map(item => {
+                if (typeof item === "string" && item.trim()) return { id: cryptoId(), text: item.trim() };
+                if (item && typeof item.text === "string" && item.text.trim()) {
+                  return { id: String(item.id || cryptoId()), text: item.text.trim() };
+                }
+                return null;
+              })
+              .filter(Boolean);
+
+            const q = normQuick(parsed.triage.quickBreakTasks);
+            const d = normPlain(parsed.triage.deferLater);
+            const ig = normPlain(parsed.triage.ignore);
+            if (q.length || d.length || ig.length) {
+              def.triage = { quickBreakTasks: q, deferLater: d, ignore: ig };
+            }
           }
 
           if (parsed.vibeMatch && typeof parsed.vibeMatch === "object" && typeof parsed.vibeMatch.reason === "string") {
@@ -4375,6 +4690,10 @@
         soundTabDot: $("sound-tab-dot"),
         soundTabDotCopy: $("sound-tab-dot-copy"),
 
+        breakChecklist: $("break-checklist"),
+        breakChecklistList: $("break-checklist-list"),
+        btnClearDoneBreak: $("btn-clear-done-break"),
+
         nowPlayingBar: $("now-playing-bar"),
         btnNpPlay: $("btn-np-play"),
         npPlaySvg: $("np-play-svg"),
@@ -4418,6 +4737,8 @@
 
         stUnifiedForm: $("st-unified-form"),
         stUnifiedInput: $("st-unified-input"),
+        btnVibeActiveTask: $("btn-vibe-active-task"),
+        vibeActiveTaskLabel: $("vibe-active-task-label"),
         btnStFind: $("btn-st-find"),
         btnMatchVibe: $("btn-match-vibe"),
         vibeBanner: $("vibe-banner"),
@@ -4436,12 +4757,8 @@
         stVolume: $("st-volume"),
         stAudio: $("soundtrack-audio"),
 
-        sprintForm: $("sprint-form"),
-        sprintGoalInput: $("sprint-goal-input"),
         btnSprintGo: $("btn-sprint-go"),
-        btnClearSprints: $("btn-clear-sprints"),
         sprintStatus: $("sprint-status"),
-        sprintQueue: $("sprint-queue"),
         btnOpenDebrief: $("btn-open-debrief"),
 
         parkingForm: $("parking-form"),
@@ -4454,6 +4771,8 @@
         triageQuick: $("triage-quick"),
         triageDefer: $("triage-defer"),
         triageIgnore: $("triage-ignore"),
+        btnDeferAddAll: $("btn-defer-add-all"),
+        btnIgnoreDismissAll: $("btn-ignore-dismiss-all"),
 
         debriefModal: $("debrief-modal"),
         btnCloseDebrief: $("btn-close-debrief"),
@@ -4466,8 +4785,12 @@
         debriefResult: $("debrief-result"),
         debriefScoreBadge: $("debrief-score-badge"),
         debriefFeedback: $("debrief-feedback"),
+        debriefMarkDoneRow: $("debrief-mark-done-row"),
+        debriefMarkDone: $("debrief-mark-done"),
+        debriefMarkDoneLabel: $("debrief-mark-done-label"),
         debriefNextGoal: $("debrief-next-goal"),
         btnLoadNextSprint: $("btn-load-next-sprint"),
+        btnDebriefKeep: $("btn-debrief-keep"),
 
         setGeminiKey: $("set-gemini-key"),
         geminiModelCaption: $("gemini-model-caption"),
@@ -5461,9 +5784,15 @@
         }
 
         async function matchVibeWithAI(taskText) {
-          const cleaned = String(taskText || "").trim();
+          let cleaned = String(taskText || "").trim();
           if (!cleaned) {
-            showToast("Describe your task or vibe first.");
+            const active = getActiveTask();
+            if (active) {
+              cleaned = active.deliverable ? `${active.title} — ${active.deliverable}` : active.title;
+            }
+          }
+          if (!cleaned) {
+            showToast("Describe your task or select an active task in Plan first.");
             els.stUnifiedInput.focus();
             return;
           }
@@ -5610,44 +5939,115 @@
       })();
 
       /* ============================================================
-         AI FOCUS FEATURES — Sprint Breakdown, Parking Lot Triage, Debrief
+         UNIFIED AI FOCUS LOOP — Sprints-in-Tasks, Actionable Triage, Non-Destructive Debrief
          ============================================================ */
       let lastDebriefResult = null;
-      let debriefTargetContext = { title: "General Focus Session", deliverable: "" };
+      let debriefTargetContext = { taskId: null, title: "General Focus Session", deliverable: "", goalGroup: "" };
+      let splittingTaskId = null;
 
-      function getCurrentFocusGoal() {
-        const sprint = state.sprints.find(sp => sp.id === state.activeSprintId);
-        if (sprint) {
-          return {
-            kind: "sprint",
-            id: sprint.id,
-            title: sprint.title,
-            deliverable: sprint.deliverable || "",
-            minutes: sprint.minutes
-          };
-        }
-        const task = state.tasks.find(t => t.id === state.activeTaskId && !t.completed);
-        if (task) {
-          return {
-            kind: "task",
-            id: task.id,
-            title: task.title,
-            deliverable: `${task.done}/${task.est} Pomodoros`,
-            minutes: state.settings.focusMin
-          };
-        }
-        return { kind: "none", id: null, title: "General Focus Session", deliverable: "", minutes: state.settings.focusMin };
+      function getActiveTask() {
+        return state.tasks.find(t => t.id === state.activeTaskId && !t.completed) || null;
       }
 
-      async function breakDownGoalWithAI(goalText) {
-        const cleaned = String(goalText || "").trim();
-        if (!cleaned) return;
+      function getEffectiveFocusSeconds() {
+        const active = getActiveTask();
+        if (active && active.minutes) {
+          return clamp(active.minutes, 1, 60) * 60;
+        }
+        return state.settings.focusMin * 60;
+      }
 
+      // Sync timer duration ONLY when Focus is idle — never disrupt a running or paused countdown
+      function syncIdleFocusDurationForActiveTask() {
+        if (state.timer.phase !== "focus" || state.timer.status !== "idle") return;
+        const sec = getEffectiveFocusSeconds();
+        state.timer.sessionTotalSeconds = sec;
+        state.timer.remainingSeconds = sec;
+      }
+
+      function selectActiveTask(taskId, { toggleOffIfSame = false } = {}) {
+        const task = state.tasks.find(t => t.id === taskId && !t.completed);
+        if (!task) {
+          state.activeTaskId = null;
+        } else if (toggleOffIfSame && state.activeTaskId === task.id) {
+          state.activeTaskId = null;
+        } else {
+          state.activeTaskId = task.id;
+        }
+        syncIdleFocusDurationForActiveTask();
+        saveState();
+        renderTasks();
+        renderSoundtrack();
+      }
+
+      function addDeferredItemToTasks(itemText, { silent = false } = {}) {
+        const cleaned = String(itemText || "").trim().slice(0, 140);
+        if (!cleaned) return null;
+        const task = {
+          id: cryptoId(),
+          title: cleaned,
+          est: 1,
+          done: 0,
+          completed: false,
+          minutes: null,
+          deliverable: "",
+          goalGroup: "Parked"
+        };
+        state.tasks.push(task);
+        if (!state.activeTaskId) {
+          state.activeTaskId = task.id;
+          syncIdleFocusDurationForActiveTask();
+        }
+        saveState();
+        renderTasks();
+        renderSoundtrack();
+        if (!silent) showToast(`Added "${cleaned}" to Focus Plan.`);
+        return task;
+      }
+
+      function pruneEmptyTriage() {
+        if (!state.triage) return;
+        const total =
+          state.triage.quickBreakTasks.length +
+          state.triage.deferLater.length +
+          state.triage.ignore.length;
+        if (total === 0) {
+          state.triage = null;
+        }
+      }
+
+      function clearCompletedQuickBreakItems() {
+        if (!state.triage || state.triage.quickBreakTasks.length === 0) return;
+        state.triage.quickBreakTasks = state.triage.quickBreakTasks.filter(item => !item.done);
+        pruneEmptyTriage();
+      }
+
+      function toggleQuickBreakItem(id) {
+        if (!state.triage) return;
+        const item = state.triage.quickBreakTasks.find(x => x.id === id);
+        if (!item) return;
+        item.done = !item.done;
+        saveState();
+        renderParkingLot();
+        renderBreakChecklist();
+      }
+
+      async function breakDownGoalWithAI(goalText, { replaceTaskId = null } = {}) {
+        const cleaned = String(goalText || "").trim();
+        if (!cleaned) {
+          showToast("Type a goal to break down into micro-sprints.");
+          els.taskTitleInput.focus();
+          return;
+        }
+
+        splittingTaskId = replaceTaskId;
         els.btnSprintGo.disabled = true;
-        els.btnSprintGo.textContent = "Breaking…";
         els.sprintStatus.hidden = false;
         els.sprintStatus.classList.remove("is-error");
-        els.sprintStatus.textContent = "Generating 3–5 concrete micro-sprints…";
+        els.sprintStatus.textContent = replaceTaskId
+          ? `Splitting "${cleaned}" into micro-sprints…`
+          : `Breaking down "${cleaned}" into 3–5 concrete sprints…`;
+        if (replaceTaskId) renderTasks();
 
         try {
           const schema = {
@@ -5675,69 +6075,53 @@
           });
 
           const list = Array.isArray(result && result.sprints) ? result.sprints : [];
-          const normalized = list
+          const goalTag = cleaned.slice(0, 60);
+          const newTasks = list
             .filter(sp => sp && typeof sp.title === "string" && sp.title.trim())
             .slice(0, 5)
             .map(sp => ({
               id: cryptoId(),
               title: sp.title.trim().slice(0, 140),
+              est: 1,
+              done: 0,
+              completed: false,
               minutes: clamp(parseInt(sp.minutes, 10) || 25, 1, 60),
-              deliverable: typeof sp.deliverable === "string" ? sp.deliverable.trim().slice(0, 200) : ""
+              deliverable: typeof sp.deliverable === "string" ? sp.deliverable.trim().slice(0, 200) : "",
+              goalGroup: goalTag
             }));
 
-          if (normalized.length === 0) {
+          if (newTasks.length === 0) {
             throw new Error("No sprints returned — try phrasing your goal more specifically.");
           }
 
-          state.sprints = normalized;
-          state.activeSprintId = normalized[0].id;
-          state.activeTaskId = null;
-          els.sprintGoalInput.value = "";
+          if (replaceTaskId) {
+            const idx = state.tasks.findIndex(t => t.id === replaceTaskId);
+            if (idx !== -1) {
+              state.tasks.splice(idx, 1, ...newTasks);
+            } else {
+              state.tasks.unshift(...newTasks);
+            }
+          } else {
+            // Insert cleanly at top of queue (non-destructive to existing tasks)
+            state.tasks.unshift(...newTasks);
+            els.taskTitleInput.value = "";
+          }
 
-          // Load first sprint duration cleanly
-          selectSprint(normalized[0].id, { announce: false });
+          state.activeTaskId = newTasks[0].id;
+          syncIdleFocusDurationForActiveTask();
+          saveState();
           els.sprintStatus.hidden = true;
-          showToast(`Created ${normalized.length} sprints — loaded "${normalized[0].title}" (${normalized[0].minutes}m).`);
+          renderTasks();
+          renderSoundtrack();
+          showToast(`Added ${newTasks.length} sprints for "${goalTag}" — active: "${newTasks[0].title}" (${newTasks[0].minutes}m).`);
         } catch (err) {
           els.sprintStatus.hidden = false;
           els.sprintStatus.classList.add("is-error");
           els.sprintStatus.textContent = err && err.message ? err.message : "Could not generate sprints.";
         } finally {
+          splittingTaskId = null;
           els.btnSprintGo.disabled = false;
-          els.btnSprintGo.textContent = "Break Down";
-        }
-      }
-
-      function selectSprint(sprintId, { announce = true } = {}) {
-        const sprint = state.sprints.find(sp => sp.id === sprintId);
-        if (!sprint) return;
-
-        state.activeSprintId = sprint.id;
-        state.activeTaskId = null;
-
-        if (state.timer.phase !== "focus") {
-          state.timer.phase = "focus";
-          state.timer.status = "idle";
-          state.timer.endTime = null;
-          state.timer.lastTickTime = null;
-          state.timer.focusedSecondsThisSession = 0;
-        }
-
-        const newSec = clamp(sprint.minutes, 1, 60) * 60;
-        state.timer.sessionTotalSeconds = newSec;
-        state.timer.remainingSeconds = newSec;
-        if (state.timer.status === "running") {
-          const now = Date.now();
-          state.timer.endTime = now + newSec * 1000;
-          state.timer.lastTickTime = now;
-        }
-
-        saveState();
-        renderSprints();
-        renderTasks();
-        renderTimer();
-        if (announce) {
-          showToast(`Active sprint: "${sprint.title}" (${sprint.minutes}m).`);
+          renderTasks();
         }
       }
 
@@ -5773,14 +6157,29 @@ ${itemsText}`,
             responseSchema: schema
           });
 
+          const existing = state.triage || { quickBreakTasks: [], deferLater: [], ignore: [] };
+          const newQuick = (Array.isArray(result.quickBreakTasks) ? result.quickBreakTasks : [])
+            .map(s => String(s || "").trim()).filter(Boolean)
+            .map(text => ({ id: cryptoId(), text, done: false }));
+          const newDefer = (Array.isArray(result.deferLater) ? result.deferLater : [])
+            .map(s => String(s || "").trim()).filter(Boolean)
+            .map(text => ({ id: cryptoId(), text }));
+          const newIgnore = (Array.isArray(result.ignore) ? result.ignore : [])
+            .map(s => String(s || "").trim()).filter(Boolean)
+            .map(text => ({ id: cryptoId(), text }));
+
           state.triage = {
-            quickBreakTasks: Array.isArray(result.quickBreakTasks) ? result.quickBreakTasks.map(String) : [],
-            deferLater: Array.isArray(result.deferLater) ? result.deferLater.map(String) : [],
-            ignore: Array.isArray(result.ignore) ? result.ignore.map(String) : []
+            quickBreakTasks: [...existing.quickBreakTasks, ...newQuick],
+            deferLater: [...existing.deferLater, ...newDefer],
+            ignore: [...existing.ignore, ...newIgnore]
           };
+          // Move raw parked thoughts cleanly into sorted buckets (no duplication)
+          state.distractions = [];
+          pruneEmptyTriage();
           saveState();
-          els.parkingStatus.textContent = "Sorted into Quick Break, Defer Later, and Ignore.";
+          els.parkingStatus.textContent = "Sorted — check off Quick Breaks on break or send Defer items to Plan.";
           renderParkingLot();
+          renderBreakChecklist();
         } catch (err) {
           els.parkingStatus.classList.add("is-error");
           els.parkingStatus.textContent = err && err.message ? err.message : "Could not triage distractions.";
@@ -5792,17 +6191,26 @@ ${itemsText}`,
 
       function openDebriefModal() {
         closeModals();
-        const goal = getCurrentFocusGoal();
-        debriefTargetContext = { title: goal.title, deliverable: goal.deliverable };
+        const active = getActiveTask();
+        debriefTargetContext = active
+          ? { taskId: active.id, title: active.title, deliverable: active.deliverable || "", goalGroup: active.goalGroup || "" }
+          : { taskId: null, title: "General Focus Session", deliverable: "", goalGroup: "" };
         lastDebriefResult = null;
 
-        els.debriefGoalText.textContent = goal.deliverable
-          ? `${goal.title} — ${goal.deliverable}`
-          : goal.title;
+        els.debriefGoalText.textContent = debriefTargetContext.deliverable
+          ? `${debriefTargetContext.title} — ${debriefTargetContext.deliverable}`
+          : debriefTargetContext.title;
         els.debriefInput.value = "";
         els.debriefStatus.hidden = true;
         els.debriefStatus.classList.remove("is-error");
         els.debriefResult.hidden = true;
+        els.debriefMarkDone.checked = false;
+        if (active) {
+          els.debriefMarkDoneRow.hidden = false;
+          els.debriefMarkDoneLabel.textContent = `Mark "${active.title}" complete`;
+        } else {
+          els.debriefMarkDoneRow.hidden = true;
+        }
         els.btnDebriefSubmit.disabled = false;
         els.btnDebriefSubmit.textContent = "Review Session";
 
@@ -5826,7 +6234,7 @@ ${itemsText}`,
         els.btnDebriefSubmit.textContent = "Reviewing…";
         els.debriefStatus.hidden = false;
         els.debriefStatus.classList.remove("is-error");
-        els.debriefStatus.textContent = "Comparing against your sprint goal…";
+        els.debriefStatus.textContent = "Comparing against your goal and upcoming queue…";
 
         try {
           const schema = {
@@ -5839,21 +6247,31 @@ ${itemsText}`,
             required: ["focusScore", "feedback", "nextSprintGoal"]
           };
 
+          const curIdx = debriefTargetContext.taskId
+            ? state.tasks.findIndex(t => t.id === debriefTargetContext.taskId)
+            : -1;
+          const nextQueued = state.tasks.find((t, i) => !t.completed && i > curIdx);
+          const parkedCount = state.distractions.length + (state.triage
+            ? state.triage.quickBreakTasks.length + state.triage.deferLater.length
+            : 0);
+
           const result = await callGeminiJson({
             prompt: `Review this completed Pomodoro session.
 Planned goal: "${debriefTargetContext.title}"${debriefTargetContext.deliverable ? ` (Deliverable: ${debriefTargetContext.deliverable})` : ""}
 What the user actually got done: "${doneText}"
+Parked distractions captured: ${parkedCount}
+Already queued next in the user's task list: ${nextQueued ? `"${nextQueued.title}"` : "none"}
 
 Return:
 - focusScore: integer 1 to 10 (honest, encouraging calibration)
 - feedback: exactly 1 concise, constructive sentence
-- nextSprintGoal: a concrete, actionable micro-goal for the very next sprint`,
+- nextSprintGoal: a concrete, actionable follow-up micro-sprint (don't duplicate the already-queued next task unless bridging unfinished work)`,
             responseSchema: schema
           });
 
           const score = clamp(parseInt(result.focusScore, 10) || 7, 1, 10);
           const feedback = String(result.feedback || "Solid progress — keep the momentum going.").trim();
-          const nextSprintGoal = String(result.nextSprintGoal || "Continue from where you left off.").trim().slice(0, 140);
+          const nextSprintGoal = String(result.nextSprintGoal || "Finish remaining work from this sprint.").trim().slice(0, 140);
 
           lastDebriefResult = { focusScore: score, feedback, nextSprintGoal };
           els.debriefScoreBadge.innerHTML = `${score}<span>/10</span>`;
@@ -5871,51 +6289,55 @@ Return:
         }
       }
 
-      function loadNextSprintFromDebrief() {
+      function applyDebriefMarkCompleteIfChecked() {
+        if (!els.debriefMarkDone.checked || !debriefTargetContext.taskId) return;
+        const curTask = state.tasks.find(t => t.id === debriefTargetContext.taskId);
+        if (curTask) curTask.completed = true;
+      }
+
+      function insertNextSprintFromDebrief() {
         if (!lastDebriefResult || !lastDebriefResult.nextSprintGoal) return;
         const goalTitle = lastDebriefResult.nextSprintGoal;
+        applyDebriefMarkCompleteIfChecked();
 
-        if (state.sprints.length > 0) {
-          const curIdx = state.sprints.findIndex(sp => sp.id === state.activeSprintId);
-          const nextIdx = curIdx >= 0 && curIdx + 1 < state.sprints.length ? curIdx + 1 : -1;
-          if (nextIdx !== -1) {
-            state.sprints[nextIdx].title = goalTitle;
-            state.sprints[nextIdx].deliverable = "Updated from AI Focus Debrief";
-            state.activeSprintId = state.sprints[nextIdx].id;
-          } else {
-            const added = {
-              id: cryptoId(),
-              title: goalTitle,
-              minutes: state.settings.focusMin,
-              deliverable: "Next sprint from AI Focus Debrief"
-            };
-            state.sprints.push(added);
-            state.activeSprintId = added.id;
-          }
-          state.activeTaskId = null;
-          saveState();
-          renderSprints();
-          renderTasks();
-          renderTimer();
-        } else {
-          // Replace next incomplete task in queue, or add one
-          const curTaskIdx = state.tasks.findIndex(t => t.id === state.activeTaskId);
-          const nextTask = state.tasks.find((t, i) => !t.completed && i > curTaskIdx);
-          if (nextTask) {
-            nextTask.title = goalTitle;
-            state.activeTaskId = nextTask.id;
-          } else {
-            const added = { id: cryptoId(), title: goalTitle, est: 1, done: 0, completed: false };
-            state.tasks.push(added);
-            state.activeTaskId = added.id;
-          }
-          saveState();
-          renderTasks();
-          renderTimer();
-        }
+        const curIdx = debriefTargetContext.taskId
+          ? state.tasks.findIndex(t => t.id === debriefTargetContext.taskId)
+          : -1;
+        const curTask = curIdx >= 0 ? state.tasks[curIdx] : null;
 
+        // Non-destructive insert: creates a new task right after the current item (never overwrites!)
+        const newTask = {
+          id: cryptoId(),
+          title: goalTitle,
+          est: 1,
+          done: 0,
+          completed: false,
+          minutes: curTask && curTask.minutes ? curTask.minutes : null,
+          deliverable: "Follow-up from Session Debrief",
+          goalGroup: curTask && curTask.goalGroup ? curTask.goalGroup : ""
+        };
+        const insertAt = curIdx >= 0 ? curIdx + 1 : 0;
+        state.tasks.splice(insertAt, 0, newTask);
+        state.activeTaskId = newTask.id;
+        syncIdleFocusDurationForActiveTask();
+        saveState();
+        renderTasks();
+        renderSoundtrack();
         closeModals();
-        showToast(`Loaded next sprint: "${goalTitle}"`);
+        showToast(`Inserted up next: "${goalTitle}"`);
+      }
+
+      function keepExistingQueueFromDebrief() {
+        applyDebriefMarkCompleteIfChecked();
+        if (els.debriefMarkDone.checked && state.activeTaskId === debriefTargetContext.taskId) {
+          const nextIncomplete = state.tasks.find(t => !t.completed);
+          state.activeTaskId = nextIncomplete ? nextIncomplete.id : null;
+          syncIdleFocusDurationForActiveTask();
+          saveState();
+          renderTasks();
+          renderSoundtrack();
+        }
+        closeModals();
       }
 
       /* ============================================================
@@ -6016,7 +6438,7 @@ Return:
 
       function resetTimer({ instant = false } = {}) {
         const prevDeg = currentRingDeg;
-        const def = getPhaseDefaultSeconds();
+        const def = state.timer.phase === "focus" ? getEffectiveFocusSeconds() : getPhaseDefaultSeconds();
         state.timer.status = "idle";
         state.timer.sessionTotalSeconds = def;
         state.timer.remainingSeconds = def;
@@ -6044,12 +6466,16 @@ Return:
 
       function switchPhase(phase, { autoStart = false, resetCycleIfLeavingLong = false, instant = false } = {}) {
         const prevDeg = currentRingDeg;
-        const phaseChanged = phase !== state.timer.phase;
+        const prevPhase = state.timer.phase;
+        const phaseChanged = phase !== prevPhase;
 
-        if (resetCycleIfLeavingLong && state.timer.phase === "long" && phase === "focus") {
+        if ((prevPhase === "short" || prevPhase === "long") && phase === "focus") {
+          clearCompletedQuickBreakItems();
+        }
+        if (resetCycleIfLeavingLong && prevPhase === "long" && phase === "focus") {
           state.stats.cycleCount = 0;
         }
-        const def = getPhaseDefaultSeconds(phase);
+        const def = phase === "focus" ? getEffectiveFocusSeconds() : getPhaseDefaultSeconds(phase);
         state.timer.phase = phase;
         state.timer.sessionTotalSeconds = def;
         state.timer.remainingSeconds = def;
@@ -6137,11 +6563,13 @@ Return:
           if (finishedPhase === "long" && state.stats.cycleCount >= state.settings.longBreakInterval) {
             state.stats.cycleCount = 0;
           }
+          // Clear completed Quick Break items when returning from break to Focus
+          clearCompletedQuickBreakItems();
           nextPhase = "focus";
           shouldAutoStart = !awayMode && state.settings.autoStartFocus;
         }
 
-        const nextDef = getPhaseDefaultSeconds(nextPhase);
+        const nextDef = nextPhase === "focus" ? getEffectiveFocusSeconds() : getPhaseDefaultSeconds(nextPhase);
         state.timer.phase = nextPhase;
         state.timer.sessionTotalSeconds = nextDef;
         state.timer.remainingSeconds = nextDef;
@@ -6665,20 +7093,45 @@ Return:
 
         syncSmoothRingLoop();
 
-        const activeSprint = state.sprints.find(sp => sp.id === state.activeSprintId);
-        const activeTask = state.tasks.find(t => t.id === state.activeTaskId && !t.completed);
-        if (activeSprint) {
+        const activeTask = getActiveTask();
+        if (activeTask) {
           els.activeTaskPill.classList.remove("is-empty");
-          els.activeTaskLabel.textContent = `${activeSprint.title} (${activeSprint.minutes}m)`;
-        } else if (activeTask) {
-          els.activeTaskPill.classList.remove("is-empty");
-          els.activeTaskLabel.textContent = `${activeTask.title} (${activeTask.done}/${activeTask.est})`;
+          const suffix = activeTask.minutes ? ` · ${activeTask.minutes}m` : ` (${activeTask.done}/${activeTask.est})`;
+          els.activeTaskLabel.textContent = `${activeTask.title}${suffix}`;
         } else {
           els.activeTaskPill.classList.add("is-empty");
-          els.activeTaskLabel.textContent = "Pick a sprint or task to focus on";
+          els.activeTaskLabel.textContent = "Pick a task in Plan to focus on";
         }
 
+        renderBreakChecklist();
         updateBrowserTabMeta();
+      }
+
+      function renderBreakChecklist() {
+        const isBreak = state.timer.phase === "short" || state.timer.phase === "long";
+        const items = state.triage ? state.triage.quickBreakTasks : [];
+        if (!isBreak || items.length === 0) {
+          els.breakChecklist.hidden = true;
+          return;
+        }
+
+        els.breakChecklist.hidden = false;
+        const anyDone = items.some(x => x.done);
+        els.btnClearDoneBreak.hidden = !anyDone;
+        els.breakChecklistList.innerHTML = "";
+
+        items.forEach(item => {
+          const li = document.createElement("li");
+          li.className = "break-check-item" + (item.done ? " is-done" : "");
+          li.innerHTML = `
+            <button type="button" class="triage-mini-check pressable ${item.done ? "is-checked" : ""}" aria-pressed="${item.done}" aria-label="${item.done ? "Mark break item incomplete" : "Check off break item"}">
+              <svg class="ui-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+            <span class="break-check-text">${escapeHtml(item.text)}</span>
+          `;
+          li.querySelector(".triage-mini-check").addEventListener("click", () => toggleQuickBreakItem(item.id));
+          els.breakChecklistList.appendChild(li);
+        });
       }
 
       function renderStats() {
@@ -6828,8 +7281,9 @@ Return:
             const form = document.createElement("form");
             form.className = "task-edit-form";
             form.innerHTML = `
-              <input type="text" class="task-edit-input" maxlength="120" value="${escapeAttr(task.title)}" aria-label="Edit task title" />
+              <input type="text" class="task-edit-input" maxlength="140" value="${escapeAttr(task.title)}" aria-label="Edit task title" />
               <input type="number" class="task-edit-est" min="1" max="20" value="${task.est}" aria-label="Edit estimated Pomodoros" title="Estimated Pomodoros" />
+              <input type="number" class="task-edit-est" data-edit-min min="1" max="60" value="${task.minutes || ""}" placeholder="min" aria-label="Optional custom sprint minutes" title="Optional custom sprint minutes (1–60)" />
               <button type="submit" class="task-act-btn pressable" title="Save">
                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </button>
@@ -6839,15 +7293,19 @@ Return:
             `;
             const titleIn = form.querySelector(".task-edit-input");
             const estIn = form.querySelector(".task-edit-est");
+            const minIn = form.querySelector("[data-edit-min]");
 
             form.addEventListener("submit", (ev) => {
               ev.preventDefault();
               const trimmed = titleIn.value.trim();
               if (trimmed) {
-                task.title = trimmed.slice(0, 120);
+                task.title = trimmed.slice(0, 140);
                 task.est = clamp(parseInt(estIn.value, 10) || 1, 1, 20);
+                const parsedMin = parseInt(minIn.value, 10);
+                task.minutes = Number.isFinite(parsedMin) && parsedMin >= 1 ? clamp(parsedMin, 1, 60) : null;
               }
               editingTaskId = null;
+              syncIdleFocusDurationForActiveTask();
               saveState();
               renderTasks();
             });
@@ -6866,6 +7324,7 @@ Return:
           }
 
           const reached = !task.completed && task.done >= task.est;
+          const isSplittingThis = splittingTaskId === task.id;
           li.innerHTML = `
             <span class="task-drag-grip" title="Drag to reorder" aria-hidden="true">
               <svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor">
@@ -6879,12 +7338,18 @@ Return:
             </button>
             <div class="task-body" role="button" tabindex="0" aria-label="Select task: ${escapeAttr(task.title)}">
               <span class="task-title">${escapeHtml(task.title)}</span>
+              ${task.deliverable ? `<span class="task-deliverable">${escapeHtml(task.deliverable)}</span>` : ""}
               <div class="task-meta">
                 <span class="task-count-pill ${reached ? "is-reached" : ""}">${reached ? "✓ " : ""}${task.done} / ${task.est}</span>
+                ${task.minutes ? `<span class="task-min-pill">${task.minutes}m</span>` : ""}
+                ${task.goalGroup ? `<span class="task-tag-pill" title="${escapeAttr(task.goalGroup)}">${escapeHtml(task.goalGroup)}</span>` : ""}
                 ${isActive ? `<span class="active-badge">Active</span>` : ""}
               </div>
             </div>
             <div class="task-actions">
+              ${!task.completed ? `<button type="button" class="task-act-btn pressable" data-split title="Split into AI micro-sprints" aria-label="Split task into AI micro-sprints" ${isSplittingThis ? "disabled" : ""}>
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </button>` : ""}
               <button type="button" class="task-act-btn pressable" data-move="-1" title="Move up" aria-label="Move task up" ${idx === 0 ? "disabled" : ""}>
                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
               </button>
@@ -6905,19 +7370,17 @@ Return:
             if (task.completed && state.activeTaskId === task.id) {
               const nextIncomplete = state.tasks.find(t => !t.completed);
               state.activeTaskId = nextIncomplete ? nextIncomplete.id : null;
+              syncIdleFocusDurationForActiveTask();
             }
             saveState();
             renderTasks();
+            renderSoundtrack();
           });
 
           const bodyEl = li.querySelector(".task-body");
           const selectTask = () => {
             if (task.completed) return;
-            state.activeTaskId = state.activeTaskId === task.id ? null : task.id;
-            if (state.activeTaskId) state.activeSprintId = null;
-            saveState();
-            renderSprints();
-            renderTasks();
+            selectActiveTask(task.id, { toggleOffIfSame: true });
           };
           bodyEl.addEventListener("click", selectTask);
           bodyEl.addEventListener("keydown", (ev) => {
@@ -6926,6 +7389,13 @@ Return:
               selectTask();
             }
           });
+
+          const splitBtn = li.querySelector("[data-split]");
+          if (splitBtn) {
+            splitBtn.addEventListener("click", () => {
+              breakDownGoalWithAI(task.title, { replaceTaskId: task.id });
+            });
+          }
 
           li.querySelectorAll("[data-move]").forEach(btn => {
             btn.addEventListener("click", () => {
@@ -6949,9 +7419,11 @@ Return:
             if (state.activeTaskId === task.id) {
               const next = state.tasks.find(t => !t.completed);
               state.activeTaskId = next ? next.id : null;
+              syncIdleFocusDurationForActiveTask();
             }
             saveState();
             renderTasks();
+            renderSoundtrack();
           });
 
           li.addEventListener("dragstart", (ev) => {
@@ -7018,6 +7490,14 @@ Return:
 
       function renderSoundtrack() {
         const snap = Soundtrack.getSnapshot();
+        const activeTask = getActiveTask();
+        if (activeTask) {
+          els.btnVibeActiveTask.hidden = false;
+          els.vibeActiveTaskLabel.textContent = `Match vibe for: ${activeTask.title}`;
+        } else {
+          els.btnVibeActiveTask.hidden = true;
+        }
+
         els.btnStAutoPause.classList.toggle("is-on", state.soundtrack.autoPause);
         els.btnStAutoPause.setAttribute("aria-pressed", String(state.soundtrack.autoPause));
 
@@ -7086,32 +7566,6 @@ Return:
         renderNowPlayingBar();
       }
 
-      function renderSprints() {
-        const hasSprints = state.sprints.length > 0;
-        els.btnClearSprints.hidden = !hasSprints;
-        els.sprintQueue.hidden = !hasSprints;
-        els.sprintQueue.innerHTML = "";
-
-        state.sprints.forEach((sp) => {
-          const li = document.createElement("li");
-          const isActive = sp.id === state.activeSprintId;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "sprint-item pressable" + (isActive ? " is-active" : "");
-          btn.setAttribute("aria-pressed", String(isActive));
-          btn.innerHTML = `
-            <div class="sprint-item-main">
-              <span class="sprint-item-title">${escapeHtml(sp.title)}</span>
-              ${sp.deliverable ? `<span class="sprint-item-deliverable">${escapeHtml(sp.deliverable)}</span>` : ""}
-            </div>
-            <span class="sprint-min-pill">${sp.minutes}m</span>
-          `;
-          btn.addEventListener("click", () => selectSprint(sp.id));
-          li.appendChild(btn);
-          els.sprintQueue.appendChild(li);
-        });
-      }
-
       function renderParkingLot() {
         const count = state.distractions.length;
         els.btnTriageNow.disabled = count === 0;
@@ -7135,30 +7589,87 @@ Return:
 
         if (!state.triage) {
           els.triageGrid.hidden = true;
+          els.btnDeferAddAll.hidden = true;
+          els.btnIgnoreDismissAll.hidden = true;
           if (!els.parkingStatus.classList.contains("is-error")) {
             els.parkingStatus.textContent = count > 0
               ? `${count} parked · auto-triages at 00:00 or click Triage Now`
               : "";
           }
+          renderBreakChecklist();
           return;
         }
 
         els.triageGrid.hidden = false;
-        const fillBucket = (ul, items) => {
-          ul.innerHTML = "";
-          if (!items || items.length === 0) {
-            ul.innerHTML = `<span class="triage-empty">None</span>`;
-            return;
-          }
-          items.forEach(text => {
+        els.btnDeferAddAll.hidden = state.triage.deferLater.length === 0;
+        els.btnIgnoreDismissAll.hidden = state.triage.ignore.length === 0;
+
+        // 1. Quick Break (interactive checkable list)
+        els.triageQuick.innerHTML = "";
+        if (state.triage.quickBreakTasks.length === 0) {
+          els.triageQuick.innerHTML = `<li class="triage-empty">None</li>`;
+        } else {
+          state.triage.quickBreakTasks.forEach(item => {
             const li = document.createElement("li");
-            li.textContent = text;
-            ul.appendChild(li);
+            li.className = "triage-item-row";
+            li.innerHTML = `
+              <div class="triage-item-left">
+                <button type="button" class="triage-mini-check pressable ${item.done ? "is-checked" : ""}" aria-pressed="${item.done}" aria-label="Toggle quick break item">
+                  <svg class="ui-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <span class="triage-item-text ${item.done ? "is-done" : ""}">${escapeHtml(item.text)}</span>
+              </div>
+            `;
+            li.querySelector(".triage-mini-check").addEventListener("click", () => toggleQuickBreakItem(item.id));
+            els.triageQuick.appendChild(li);
           });
-        };
-        fillBucket(els.triageQuick, state.triage.quickBreakTasks);
-        fillBucket(els.triageDefer, state.triage.deferLater);
-        fillBucket(els.triageIgnore, state.triage.ignore);
+        }
+
+        // 2. Defer Later (1-click + Task into unified Plan queue)
+        els.triageDefer.innerHTML = "";
+        if (state.triage.deferLater.length === 0) {
+          els.triageDefer.innerHTML = `<li class="triage-empty">None</li>`;
+        } else {
+          state.triage.deferLater.forEach(item => {
+            const li = document.createElement("li");
+            li.className = "triage-item-row";
+            li.innerHTML = `
+              <span class="triage-item-text">${escapeHtml(item.text)}</span>
+              <button type="button" class="triage-mini-btn pressable" title="Add to Focus Plan">+ Task</button>
+            `;
+            li.querySelector(".triage-mini-btn").addEventListener("click", () => {
+              state.triage.deferLater = state.triage.deferLater.filter(x => x.id !== item.id);
+              pruneEmptyTriage();
+              addDeferredItemToTasks(item.text);
+              renderParkingLot();
+            });
+            els.triageDefer.appendChild(li);
+          });
+        }
+
+        // 3. Ignore (quick dismiss or rescue + Task)
+        els.triageIgnore.innerHTML = "";
+        if (state.triage.ignore.length === 0) {
+          els.triageIgnore.innerHTML = `<li class="triage-empty">None</li>`;
+        } else {
+          state.triage.ignore.forEach(item => {
+            const li = document.createElement("li");
+            li.className = "triage-item-row";
+            li.innerHTML = `
+              <span class="triage-item-text">${escapeHtml(item.text)}</span>
+              <button type="button" class="triage-mini-btn triage-mini-btn--muted pressable" title="Rescue to Focus Plan">+ Task</button>
+            `;
+            li.querySelector(".triage-mini-btn").addEventListener("click", () => {
+              state.triage.ignore = state.triage.ignore.filter(x => x.id !== item.id);
+              pruneEmptyTriage();
+              addDeferredItemToTasks(item.text);
+              renderParkingLot();
+            });
+            els.triageIgnore.appendChild(li);
+          });
+        }
+
+        renderBreakChecklist();
       }
 
       function renderAll() {
@@ -7168,7 +7679,6 @@ Return:
         renderStats();
         renderAmbient();
         renderSoundtrack();
-        renderSprints();
         renderParkingLot();
         renderTasks();
         renderSettingsInputs();
@@ -7294,32 +7804,32 @@ Return:
           {
             target: () => els.timerHeroCard,
             tab: null,
-            title: "Your Focus Dial",
-            body: "Press Start (or Space) to begin. Switch between Focus and Breaks up top, or drag the circular handle directly to adjust this session from 1–60 minutes without changing your saved defaults."
+            title: "Your Focus Dial & Break Checklist",
+            body: "Press Start (or Space) to begin, or drag the circular handle directly to tweak this session (1–60m) without changing your defaults. During breaks, your Quick Break distractions show up right here as a checkable list."
           },
           {
             target: () => els.rightPanelCard,
             tab: "plan",
-            title: "Plan & AI Sprint Breakdown",
-            body: "Add manual tasks below, or type a big goal into AI Sprint Breakdown to split it into clickable micro-sprints that automatically set your timer."
+            title: "One Unified Focus Plan",
+            body: "Type any task and press Enter to add it — or click Break Down (or the lightning bolt on any existing task) to split a big goal into concrete micro-sprints right inside the same queue. Clicking a sprint automatically loads its custom timer length when idle."
           },
           {
             target: () => els.parkingCard,
             tab: null,
-            title: "Park Distractions Mid-Sprint",
-            body: "Random thought while focusing? Type it here and press Enter without stopping the timer. When your session hits 00:00 (or when you click Triage Now), AI sorts them into Quick Break, Defer, or Ignore."
+            title: "Park Distractions → Action Loop",
+            body: "Dump random thoughts with Enter mid-sprint without stopping the timer. At 00:00 (or via Triage Now), AI sorts them into a Quick Break checklist, 1-click Defer Later tasks for your Plan, or Ignore."
           },
           {
             target: () => els.rightPanelCard,
             tab: "sound",
-            title: "Focus Soundtrack & Ambience",
-            body: "Pick an instant SoundFreely preset, match music to your task with AI, or layer Brown Noise, Rain, and Soft Tick. Once playing, a slim mini-bar stays tucked inside your timer."
+            title: "Focus Soundtrack & Active-Task Vibe",
+            body: "Pick an instant SoundFreely preset, click Match Vibe to auto-match music to your active task, or layer Brown Noise, Rain, and Soft Tick. Active audio stays reachable from the timer mini-bar."
           },
           {
             target: () => els.btnAiSetup,
             tab: "plan",
             title: "Optional Free AI Setup",
-            body: "The timer, tasks, parking lot, music presets, and ambient mixer all work with zero setup. To unlock AI Sprints, Triage, Debrief, and Vibe Match, add a free Gemini key in 30 seconds.",
+            body: "The timer, manual tasks, parking lot, music presets, and ambient mixer work with zero setup. Add a free Gemini key in 30 seconds to unlock Sprint Breakdown, Parking Triage, non-destructive Session Debrief, and Active-Task Vibe Matching.",
             showSetupBtn: true
           }
         ];
@@ -7625,6 +8135,14 @@ Return:
           Soundtrack.matchVibeWithAI(els.stUnifiedInput.value);
         });
 
+        els.btnVibeActiveTask.addEventListener("click", () => {
+          const active = getActiveTask();
+          if (!active) return;
+          const desc = active.deliverable ? `${active.title} — ${active.deliverable}` : active.title;
+          els.stUnifiedInput.value = active.title;
+          Soundtrack.matchVibeWithAI(desc);
+        });
+
         els.stPresetBtns.forEach(btn => {
           btn.addEventListener("click", () => {
             const key = btn.dataset.stPreset;
@@ -7639,19 +8157,37 @@ Return:
           });
         });
 
-        // AI Goal-to-Sprint Breakdown
-        els.sprintForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          breakDownGoalWithAI(els.sprintGoalInput.value);
+        // Unified Plan: Break Down with AI button
+        els.btnSprintGo.addEventListener("click", () => {
+          breakDownGoalWithAI(els.taskTitleInput.value);
         });
 
-        els.btnClearSprints.addEventListener("click", () => {
-          state.sprints = [];
-          state.activeSprintId = null;
-          els.sprintStatus.hidden = true;
+        // Break checklist Clear done
+        els.btnClearDoneBreak.addEventListener("click", () => {
+          clearCompletedQuickBreakItems();
           saveState();
-          renderSprints();
-          renderTimer();
+          renderParkingLot();
+          renderBreakChecklist();
+        });
+
+        // Actionable Triage bucket bulk actions
+        els.btnDeferAddAll.addEventListener("click", () => {
+          if (!state.triage || state.triage.deferLater.length === 0) return;
+          const items = [...state.triage.deferLater];
+          state.triage.deferLater = [];
+          pruneEmptyTriage();
+          items.forEach(item => addDeferredItemToTasks(item.text, { silent: true }));
+          saveState();
+          renderParkingLot();
+          showToast(`Added ${items.length} deferred item${items.length === 1 ? "" : "s"} to Focus Plan.`);
+        });
+
+        els.btnIgnoreDismissAll.addEventListener("click", () => {
+          if (!state.triage) return;
+          state.triage.ignore = [];
+          pruneEmptyTriage();
+          saveState();
+          renderParkingLot();
         });
 
         // AI Distraction Parking Lot
@@ -7677,7 +8213,7 @@ Return:
           renderParkingLot();
         });
 
-        // AI Focus Debrief modal
+        // AI Focus Debrief modal (non-destructive Insert Up Next + Keep Queue)
         els.btnOpenDebrief.addEventListener("click", openDebriefModal);
         els.btnCloseDebrief.addEventListener("click", closeModals);
         els.btnDebriefSkip.addEventListener("click", closeModals);
@@ -7685,7 +8221,8 @@ Return:
           e.preventDefault();
           submitDebriefWithAI(els.debriefInput.value);
         });
-        els.btnLoadNextSprint.addEventListener("click", loadNextSprintFromDebrief);
+        els.btnLoadNextSprint.addEventListener("click", insertNextSprintFromDebrief);
+        els.btnDebriefKeep.addEventListener("click", keepExistingQueueFromDebrief);
 
         // Gemini API Key setting in Settings Drawer
         els.setGeminiKey.addEventListener("change", () => {
@@ -7735,20 +8272,25 @@ Return:
           if (!title) return;
           const task = {
             id: cryptoId(),
-            title: title.slice(0, 120),
+            title: title.slice(0, 140),
             est: newTaskEst,
             done: 0,
-            completed: false
+            completed: false,
+            minutes: null,
+            deliverable: "",
+            goalGroup: ""
           };
           state.tasks.push(task);
           if (!state.activeTaskId) {
             state.activeTaskId = task.id;
+            syncIdleFocusDurationForActiveTask();
           }
           els.taskTitleInput.value = "";
           newTaskEst = 1;
           els.estVal.textContent = "1";
           saveState();
           renderTasks();
+          renderSoundtrack();
         });
 
         els.btnClearCompleted.addEventListener("click", () => {
@@ -7764,8 +8306,9 @@ Return:
             inputEl.value = String(val);
             state.settings[key] = val;
             if (state.timer.phase === phaseName && state.timer.status === "idle") {
-              state.timer.sessionTotalSeconds = val * 60;
-              state.timer.remainingSeconds = val * 60;
+              const sec = phaseName === "focus" ? getEffectiveFocusSeconds() : val * 60;
+              state.timer.sessionTotalSeconds = sec;
+              state.timer.remainingSeconds = sec;
             }
             saveState();
             renderTimer();
