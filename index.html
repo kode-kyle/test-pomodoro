@@ -812,6 +812,302 @@
       gap: 8px;
     }
 
+    /* AI Provider Segmented Switch (Gemini Cloud vs. Ollama Local) */
+    .provider-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.05);
+    }
+
+    .provider-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 620;
+      color: var(--ink-muted);
+      transition-property: background-color, color, box-shadow, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .provider-btn.is-active {
+      background: var(--surface-hero);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: var(--shadow-border);
+    }
+
+    .provider-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .provider-panel[hidden] {
+      display: none;
+    }
+
+    .ollama-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ollama-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ollama-field label {
+      font-size: 0.76rem;
+      font-weight: 650;
+      color: var(--ink-muted);
+    }
+
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.74rem;
+      font-weight: 720;
+    }
+
+    .conn-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .setup-status code {
+      font-size: 0.76rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-hero);
+    }
+
+    /* ============================================================
+       FOCUS GUARD (WEBCAM ACCOUNTABILITY)
+       ============================================================ */
+    :root {
+      --image-outline: oklch(0 0 0 / 0.1);
+    }
+
+    html[data-theme="dark"] {
+      --image-outline: oklch(1 0 0 / 0.1);
+    }
+
+    .fg-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .fg-head-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .fg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      font-weight: 720;
+      letter-spacing: 0.02em;
+    }
+
+    .fg-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    .fg-badge.is-focused {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .fg-badge.is-focused::before,
+    .fg-badge.is-distracted::before,
+    .fg-badge.is-away::before {
+      opacity: 1;
+    }
+
+    .fg-badge.is-distracted {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .fg-badge.is-away {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .fg-off-note {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .fg-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fg-body[hidden] {
+      display: none;
+    }
+
+    .fg-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fg-video-wrap {
+      position: relative;
+      width: 120px;
+      height: 90px;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+      outline: 1px solid var(--image-outline);
+      outline-offset: -1px;
+      display: grid;
+      place-items: center;
+    }
+
+    .fg-video-wrap[hidden] {
+      display: none;
+    }
+
+    .fg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+      display: block;
+    }
+
+    .fg-video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+    }
+
+    .fg-video-placeholder[hidden] {
+      display: none;
+    }
+
+    .fg-controls-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fg-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .fg-select {
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border-input);
+      background: var(--surface-hero);
+      font-size: 0.78rem;
+      font-weight: 640;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .fg-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .fg-check-label input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .fg-note {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .fg-note.is-error {
+      color: var(--danger);
+    }
+
+    .fg-nudge-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-inner);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fg-nudge-banner[hidden] {
+      display: none;
+    }
+
+    .fg-nudge-text {
+      font-size: 0.81rem;
+      font-weight: 640;
+      color: var(--ink);
+      flex: 1;
+      min-width: 160px;
+    }
+
     /* ============================================================
        INTERACTIVE SPOTLIGHT WALKTHROUGH TOUR
        ============================================================ */
@@ -3513,6 +3809,11 @@
         background: var(--accent-soft);
         color: var(--accent);
       }
+
+      .provider-btn:hover:not(.is-active) {
+        color: var(--ink);
+        background: var(--surface-hover);
+      }
     }
 
     /* ============================================================
@@ -3827,6 +4128,65 @@
                 <button id="btn-ignore-dismiss-all" class="triage-mini-btn triage-mini-btn--muted pressable" type="button" hidden>Dismiss</button>
               </div>
               <ul class="triage-list" id="triage-ignore"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Focus Guard (Optional Webcam Accountability) -->
+        <section class="card fg-card" id="fg-card" aria-label="Focus Guard webcam accountability">
+          <div class="section-head">
+            <div class="section-title">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 7l-7 5 7 5V7z"></path>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+              <span>Focus Guard (Webcam)</span>
+            </div>
+            <div class="fg-head-right">
+              <span class="fg-badge" id="fg-status-badge">Off</span>
+              <label class="switch" title="Enable or disable Focus Guard webcam checks">
+                <input id="fg-toggle" type="checkbox" aria-label="Toggle Focus Guard webcam accountability" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="fg-off-note" id="fg-off-note">
+            Optional AI check-ins during Focus sessions. Your camera stays completely off until enabled, and frames are never saved.
+          </div>
+
+          <div class="fg-body" id="fg-body" hidden>
+            <div class="fg-preview-row">
+              <div class="fg-video-wrap" id="fg-video-wrap">
+                <video id="fg-video" class="fg-video" autoplay playsinline muted></video>
+                <div class="fg-video-placeholder" id="fg-video-placeholder">Camera standby</div>
+              </div>
+
+              <div class="fg-controls-col">
+                <div class="fg-controls-row">
+                  <select id="fg-interval" class="fg-select" aria-label="Check interval">
+                    <option value="15">Every 15s</option>
+                    <option value="30" selected>Every 30s</option>
+                    <option value="45">Every 45s</option>
+                    <option value="60">Every 60s</option>
+                    <option value="120">Every 2m</option>
+                  </select>
+                  <button id="btn-fg-check-now" class="pill-toggle pressable is-on" type="button">Check Now</button>
+                  <button id="btn-fg-preview-toggle" class="text-link-btn pressable" type="button">Hide preview</button>
+                </div>
+
+                <label class="fg-check-label">
+                  <input id="fg-autopause" type="checkbox" checked />
+                  <span>Auto-pause timer when distracted/away</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="fg-note" id="fg-note" aria-live="polite">Ready — checks run while Focus is active, or click Check Now.</div>
+
+            <div class="fg-nudge-banner" id="fg-nudge-banner" hidden>
+              <span class="fg-nudge-text" id="fg-nudge-text">Timer paused — welcome back whenever you're ready.</span>
+              <button id="btn-fg-resume" class="btn-add pressable" type="button" style="height:34px;padding:0 13px;font-size:0.8rem;">I'm back — Resume</button>
             </div>
           </div>
         </section>
@@ -4182,16 +4542,16 @@
         </div>
       </div>
 
-      <!-- Gemini AI API Key -->
+      <!-- AI Provider Summary & Quick Access -->
       <div class="setting-group">
-        <span class="setting-group-label">Gemini AI Focus Coach</span>
+        <span class="setting-group-label">AI Focus Coach (Gemini / Ollama)</span>
         <div class="field-card">
-          <label for="set-gemini-key">Gemini API Key (saved locally in browser)</label>
+          <label for="set-gemini-key">Gemini API Key (only needed for Gemini Cloud)</label>
           <input id="set-gemini-key" class="api-key-input" type="password" autocomplete="off" placeholder="AIza..." />
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span class="setting-row-desc" id="gemini-model-caption">Model: gemini-3.5-flash-lite</span>
-          <button id="btn-open-ai-guide" class="text-link-btn pressable" type="button">Setup Guide &amp; Test Key</button>
+          <span class="setting-row-desc" id="gemini-model-caption">Provider: Gemini (gemini-3.5-flash-lite)</span>
+          <button id="btn-open-ai-guide" class="text-link-btn pressable" type="button">AI Settings &amp; Test</button>
         </div>
       </div>
 
@@ -4230,14 +4590,14 @@
     </div>
   </div>
 
-  <!-- Guided Gemini API Key Setup Modal -->
+  <!-- AI Settings Modal (Gemini Cloud & Ollama Local) -->
   <div class="modal modal--setup" id="ai-setup-modal" role="dialog" aria-modal="true" aria-labelledby="ai-setup-title" aria-hidden="true">
     <div class="modal-head">
       <div style="display:flex;align-items:center;gap:8px;">
-        <h2 class="drawer-title" id="ai-setup-title" style="margin:0;">Connect Gemini AI</h2>
-        <span class="ai-badge">Optional · Free Tier</span>
+        <h2 class="drawer-title" id="ai-setup-title" style="margin:0;">AI Settings</h2>
+        <span class="ai-badge" id="ai-setup-mode-badge">Gemini · Cloud</span>
       </div>
-      <button id="btn-close-ai-setup" class="icon-btn icon-btn--square pressable" type="button" aria-label="Close AI setup">
+      <button id="btn-close-ai-setup" class="icon-btn icon-btn--square pressable" type="button" aria-label="Close AI settings">
         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -4245,54 +4605,100 @@
       </button>
     </div>
 
-    <ol class="setup-steps">
-      <li class="setup-step">
-        <span class="setup-step-num" aria-hidden="true">1</span>
-        <span>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and sign in with a Google account.</span>
-      </li>
-      <li class="setup-step">
-        <span class="setup-step-num" aria-hidden="true">2</span>
-        <span>Click <strong>Create API key</strong> (free tier available for personal use).</span>
-      </li>
-      <li class="setup-step">
-        <span class="setup-step-num" aria-hidden="true">3</span>
-        <span>Paste your key below and click <strong>Test &amp; Save Key</strong>.</span>
-      </li>
-    </ol>
-
-    <div class="setup-privacy-note">
-      <strong>Privacy:</strong> Your key is stored only in this browser's <code>localStorage</code> and sent directly to Google's Gemini API. Without a key, the timer, manual tasks, parking lot, SoundFreely presets, and ambient mixer still work 100%.
+    <!-- Provider Toggle -->
+    <div class="provider-switch" role="tablist" aria-label="AI Provider">
+      <button type="button" class="provider-btn pressable is-active" role="tab" aria-selected="true" data-ai-provider="gemini">Gemini (Cloud)</button>
+      <button type="button" class="provider-btn pressable" role="tab" aria-selected="false" data-ai-provider="ollama">Ollama (Local)</button>
     </div>
 
-    <form id="ai-setup-form">
-      <div class="key-input-wrap">
-        <input id="ai-key-input" class="api-key-input" type="password" autocomplete="off" placeholder="Paste Gemini API key (AIza...)" aria-label="Gemini API key" />
-        <button id="btn-toggle-key-vis" class="pill-toggle pressable" type="button" aria-pressed="false">Show</button>
+    <!-- Gemini (Cloud) Panel -->
+    <div class="provider-panel" id="provider-panel-gemini">
+      <ol class="setup-steps">
+        <li class="setup-step">
+          <span class="setup-step-num" aria-hidden="true">1</span>
+          <span>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and sign in with a Google account.</span>
+        </li>
+        <li class="setup-step">
+          <span class="setup-step-num" aria-hidden="true">2</span>
+          <span>Click <strong>Create API key</strong> (free tier available for personal use).</span>
+        </li>
+        <li class="setup-step">
+          <span class="setup-step-num" aria-hidden="true">3</span>
+          <span>Paste your key below and click <strong>Test &amp; Save Key</strong>.</span>
+        </li>
+      </ol>
+
+      <div class="setup-privacy-note">
+        <strong>Privacy:</strong> Your key is stored only in this browser's <code>localStorage</code> and sent directly to Google's Gemini API. Without a key, all non-AI features still work 100%.
       </div>
 
-      <div class="setup-meta-row">
-        <span id="ai-setup-model-label">Model: gemini-3.5-flash-lite</span>
-        <button id="btn-clear-ai-key" class="text-link-btn pressable" type="button" hidden>Remove saved key</button>
-      </div>
-
-      <div class="setup-status" id="ai-setup-status" aria-live="polite" hidden></div>
-
-      <div class="setup-actions">
-        <button id="btn-save-key-only" class="text-link-btn pressable" type="button">Save without testing</button>
-        <div class="setup-actions-right">
-          <button id="btn-cancel-ai-setup" class="pill-toggle pressable" type="button">Not now</button>
-          <button id="btn-test-save-key" class="btn-add pressable" type="submit">Test &amp; Save Key</button>
+      <form id="ai-setup-form">
+        <div class="key-input-wrap">
+          <input id="ai-key-input" class="api-key-input" type="password" autocomplete="off" placeholder="Paste Gemini API key (AIza...)" aria-label="Gemini API key" />
+          <button id="btn-toggle-key-vis" class="pill-toggle pressable" type="button" aria-pressed="false">Show</button>
         </div>
+
+        <div class="setup-meta-row">
+          <span id="ai-setup-model-label">Model: gemini-3.5-flash-lite</span>
+          <button id="btn-clear-ai-key" class="text-link-btn pressable" type="button" hidden>Remove saved key</button>
+        </div>
+
+        <div class="setup-actions">
+          <button id="btn-save-key-only" class="text-link-btn pressable" type="button">Save without testing</button>
+          <div class="setup-actions-right">
+            <button id="btn-cancel-ai-setup" class="pill-toggle pressable" type="button">Not now</button>
+            <button id="btn-test-save-key" class="btn-add pressable" type="submit">Test &amp; Save Key</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Ollama (Local) Panel -->
+    <div class="provider-panel" id="provider-panel-ollama" hidden>
+      <div class="setup-privacy-note">
+        <strong>100% Local &amp; Key-Free:</strong> Runs directly against your local Ollama server with structured JSON output. If your browser blocks requests (CORS), start Ollama with <code>OLLAMA_ORIGINS=*</code>.
       </div>
-    </form>
+
+      <form id="ollama-setup-form">
+        <div class="ollama-fields">
+          <div class="ollama-field">
+            <label for="ollama-url-input">Ollama URL</label>
+            <input id="ollama-url-input" class="api-key-input" type="url" autocomplete="off" placeholder="http://localhost:11434" />
+          </div>
+          <div class="ollama-field">
+            <label for="ollama-model-input">Ollama Text Model</label>
+            <input id="ollama-model-input" class="api-key-input" type="text" autocomplete="off" placeholder="qwen2.5:3b" />
+          </div>
+          <div class="ollama-field">
+            <label for="ollama-vision-model-input">Ollama Vision Model (Focus Guard)</label>
+            <input id="ollama-vision-model-input" class="api-key-input" type="text" autocomplete="off" placeholder="moondream" />
+          </div>
+        </div>
+
+        <div class="setup-meta-row">
+          <span>Uses <code>/api/chat</code> with native JSON schema format</span>
+          <span class="conn-badge" id="ollama-conn-badge" hidden>Connected</span>
+        </div>
+
+        <div class="setup-actions">
+          <button id="btn-ollama-test" class="pill-toggle pressable is-on" type="button">Test Connection</button>
+          <div class="setup-actions-right">
+            <button id="btn-ollama-cancel" class="pill-toggle pressable" type="button">Close</button>
+            <button id="btn-ollama-save" class="btn-add pressable" type="submit">Save Local Settings</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="setup-status" id="ai-setup-status" aria-live="polite" hidden></div>
   </div>
 
-  <!-- Interactive 5-Step Spotlight Walkthrough -->
+  <!-- Interactive 6-Step Spotlight Walkthrough -->
   <div class="tour-layer" id="tour-layer" role="dialog" aria-modal="true" aria-labelledby="tour-title" hidden>
     <div class="tour-spotlight" id="tour-spotlight" aria-hidden="true"></div>
     <div class="tour-card" id="tour-card">
       <div class="tour-card-head">
-        <span class="tour-step-pill" id="tour-step-pill">Step 1 of 5</span>
+        <span class="tour-step-pill" id="tour-step-pill">Step 1 of 6</span>
         <button id="btn-tour-skip" class="text-link-btn pressable" type="button">Skip tour</button>
       </div>
       <h3 class="tour-title" id="tour-title"></h3>
@@ -4375,6 +4781,9 @@
       const TOUR_SEEN_KEY = "hearth_tour_seen_v1";
       const GEMINI_MODEL = 'gemini-3.5-flash-lite';
       const GEMINI_KEY_STORAGE_KEYS = ["gemini_api_key", "GEMINI_API_KEY", "hearth_gemini_api_key"];
+      const DEFAULT_OLLAMA_URL = "http://localhost:11434";
+      const DEFAULT_OLLAMA_MODEL = "qwen2.5:3b";
+      const DEFAULT_OLLAMA_VISION_MODEL = "moondream";
       const RING_R = 112;
       const RING_CX = 140;
       const RING_CY = 140;
@@ -4439,6 +4848,17 @@
           },
           theme: "light",
           activeRightTab: "plan",
+          ai: {
+            provider: "gemini",
+            ollamaUrl: DEFAULT_OLLAMA_URL,
+            ollamaModel: DEFAULT_OLLAMA_MODEL,
+            ollamaVisionModel: DEFAULT_OLLAMA_VISION_MODEL
+          },
+          focusGuard: {
+            intervalSec: 30,
+            autoPause: true,
+            showPreview: true
+          },
           ambient: {
             focusOnly: true,
             muted: false,
@@ -4504,6 +4924,28 @@
 
           def.theme = parsed.theme === "dark" ? "dark" : "light";
           def.activeRightTab = ["plan", "rhythm", "sound"].includes(parsed.activeRightTab) ? parsed.activeRightTab : "plan";
+
+          const savedProvider = (parsed.ai && parsed.ai.provider) || localStorage.getItem("ai_provider");
+          def.ai.provider = savedProvider === "ollama" ? "ollama" : "gemini";
+          const savedOllamaUrl = (parsed.ai && parsed.ai.ollamaUrl) || localStorage.getItem("ollama_url");
+          if (typeof savedOllamaUrl === "string" && savedOllamaUrl.trim()) {
+            def.ai.ollamaUrl = savedOllamaUrl.trim().replace(/\/+$/, "");
+          }
+          const savedOllamaModel = (parsed.ai && parsed.ai.ollamaModel) || localStorage.getItem("ollama_model");
+          if (typeof savedOllamaModel === "string" && savedOllamaModel.trim()) {
+            def.ai.ollamaModel = savedOllamaModel.trim();
+          }
+          const savedOllamaVision = (parsed.ai && parsed.ai.ollamaVisionModel) || localStorage.getItem("ollama_vision_model");
+          if (typeof savedOllamaVision === "string" && savedOllamaVision.trim()) {
+            def.ai.ollamaVisionModel = savedOllamaVision.trim();
+          }
+
+          if (parsed.focusGuard && typeof parsed.focusGuard === "object") {
+            const iv = parseInt(parsed.focusGuard.intervalSec, 10);
+            if ([15, 30, 45, 60, 120].includes(iv)) def.focusGuard.intervalSec = iv;
+            def.focusGuard.autoPause = parsed.focusGuard.autoPause !== false;
+            def.focusGuard.showPreview = parsed.focusGuard.showPreview !== false;
+          }
 
           if (parsed.ambient && typeof parsed.ambient === "object") {
             def.ambient.focusOnly = parsed.ambient.focusOnly !== false;
@@ -4798,7 +5240,11 @@
         btnReplayTour: $("btn-replay-tour"),
 
         aiSetupModal: $("ai-setup-modal"),
+        aiSetupModeBadge: $("ai-setup-mode-badge"),
         btnCloseAiSetup: $("btn-close-ai-setup"),
+        providerBtns: Array.from(document.querySelectorAll("[data-ai-provider]")),
+        providerPanelGemini: $("provider-panel-gemini"),
+        providerPanelOllama: $("provider-panel-ollama"),
         aiSetupForm: $("ai-setup-form"),
         aiKeyInput: $("ai-key-input"),
         btnToggleKeyVis: $("btn-toggle-key-vis"),
@@ -4808,6 +5254,31 @@
         btnSaveKeyOnly: $("btn-save-key-only"),
         btnCancelAiSetup: $("btn-cancel-ai-setup"),
         btnTestSaveKey: $("btn-test-save-key"),
+        ollamaSetupForm: $("ollama-setup-form"),
+        ollamaUrlInput: $("ollama-url-input"),
+        ollamaModelInput: $("ollama-model-input"),
+        ollamaVisionModelInput: $("ollama-vision-model-input"),
+        ollamaConnBadge: $("ollama-conn-badge"),
+        btnOllamaTest: $("btn-ollama-test"),
+        btnOllamaCancel: $("btn-ollama-cancel"),
+        btnOllamaSave: $("btn-ollama-save"),
+
+        fgCard: $("fg-card"),
+        fgStatusBadge: $("fg-status-badge"),
+        fgToggle: $("fg-toggle"),
+        fgOffNote: $("fg-off-note"),
+        fgBody: $("fg-body"),
+        fgVideoWrap: $("fg-video-wrap"),
+        fgVideo: $("fg-video"),
+        fgVideoPlaceholder: $("fg-video-placeholder"),
+        fgInterval: $("fg-interval"),
+        btnFgCheckNow: $("btn-fg-check-now"),
+        btnFgPreviewToggle: $("btn-fg-preview-toggle"),
+        fgAutoPause: $("fg-autopause"),
+        fgNote: $("fg-note"),
+        fgNudgeBanner: $("fg-nudge-banner"),
+        fgNudgeText: $("fg-nudge-text"),
+        btnFgResume: $("btn-fg-resume"),
 
         tourLayer: $("tour-layer"),
         tourSpotlight: $("tour-spotlight"),
@@ -5435,7 +5906,7 @@
       }
 
       /* ============================================================
-         GEMINI AI CLIENT (Strict JSON Schema via GEMINI_MODEL)
+         UNIFIED AI CLIENT — callAI(prompt, jsonSchema) for Gemini & Ollama
          ============================================================ */
       function getGeminiApiKey() {
         try {
@@ -5460,14 +5931,112 @@
         } catch (_) {}
       }
 
-      async function callGeminiJson({ prompt, responseSchema, signal, apiKeyOverride = null }) {
+      function saveOllamaSettings(url, model, visionModel = state.ai.ollamaVisionModel) {
+        const cleanUrl = String(url || DEFAULT_OLLAMA_URL).trim().replace(/\/+$/, "") || DEFAULT_OLLAMA_URL;
+        const cleanModel = String(model || DEFAULT_OLLAMA_MODEL).trim() || DEFAULT_OLLAMA_MODEL;
+        const cleanVision = String(visionModel || DEFAULT_OLLAMA_VISION_MODEL).trim() || DEFAULT_OLLAMA_VISION_MODEL;
+        state.ai.ollamaUrl = cleanUrl;
+        state.ai.ollamaModel = cleanModel;
+        state.ai.ollamaVisionModel = cleanVision;
+        try {
+          localStorage.setItem("ai_provider", state.ai.provider);
+          localStorage.setItem("ollama_url", cleanUrl);
+          localStorage.setItem("ollama_model", cleanModel);
+          localStorage.setItem("ollama_vision_model", cleanVision);
+        } catch (_) {}
+        saveState();
+      }
+
+      function setAiProvider(provider) {
+        state.ai.provider = provider === "ollama" ? "ollama" : "gemini";
+        try { localStorage.setItem("ai_provider", state.ai.provider); } catch (_) {}
+        saveState();
+        renderHeaderButtons();
+        renderSettingsInputs();
+        renderAiSetupProviderUI();
+      }
+
+      function isAiConfigured() {
+        if (state.ai.provider === "ollama") {
+          return Boolean(state.ai.ollamaUrl && state.ai.ollamaModel);
+        }
+        return Boolean(getGeminiApiKey());
+      }
+
+      // Normalize schema types cleanly for each provider's native structured-output contract
+      function normalizeSchemaTypes(schema, toUpper) {
+        if (!schema || typeof schema !== "object") return schema;
+        if (Array.isArray(schema)) return schema.map(item => normalizeSchemaTypes(item, toUpper));
+        const out = {};
+        for (const [k, v] of Object.entries(schema)) {
+          if (k === "type" && typeof v === "string") {
+            out[k] = toUpper ? v.toUpperCase() : v.toLowerCase();
+          } else {
+            out[k] = normalizeSchemaTypes(v, toUpper);
+          }
+        }
+        return out;
+      }
+
+      function parseJsonLenient(rawText, providerLabel) {
+        const trimmed = String(rawText || "").trim();
+        if (!trimmed) throw new Error(`${providerLabel} returned an empty response.`);
+        const unfenced = trimmed.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+        try {
+          return JSON.parse(unfenced);
+        } catch (_) {
+          throw new Error(`${providerLabel} returned invalid JSON.`);
+        }
+      }
+
+      async function callAI(prompt, jsonSchema, { signal, providerOverride = null, apiKeyOverride = null } = {}) {
+        const provider = providerOverride || state.ai.provider;
+
+        if (provider === "ollama") {
+          const ollamaUrl = (state.ai.ollamaUrl || DEFAULT_OLLAMA_URL).replace(/\/+$/, "");
+          const ollamaModel = (state.ai.ollamaModel || DEFAULT_OLLAMA_MODEL).trim();
+          const ollamaSchema = normalizeSchemaTypes(jsonSchema, false);
+
+          let res;
+          try {
+            res = await fetch(`${ollamaUrl}/api/chat`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal,
+              body: JSON.stringify({
+                model: ollamaModel,
+                stream: false,
+                format: ollamaSchema,
+                messages: [{ role: "user", content: prompt }]
+              })
+            });
+          } catch (err) {
+            if (err && err.name === "AbortError") throw err;
+            throw new Error(`Couldn't reach Ollama at ${ollamaUrl}. Make sure Ollama is running and allows browser CORS (OLLAMA_ORIGINS=*).`);
+          }
+
+          let payload = null;
+          try { payload = await res.json(); } catch (_) {}
+          if (!res.ok) {
+            const errText = (payload && (payload.error || payload.message))
+              ? String(payload.error || payload.message)
+              : `Ollama error (${res.status})`;
+            throw new Error(errText);
+          }
+
+          const content = payload && payload.message && payload.message.content;
+          return parseJsonLenient(content, "Ollama");
+        }
+
+        // Default: Gemini (Cloud)
         const apiKey = apiKeyOverride !== null ? String(apiKeyOverride).trim() : getGeminiApiKey();
         if (!apiKey) {
-          openAiSetupModal("Connect your free Gemini API key to unlock AI Focus Coach features.");
-          throw new Error("Connect your Gemini API key to use this AI feature.");
+          openAiSetupModal("Connect your free Gemini API key — or switch to Ollama (Local) — to use AI Focus Coach features.");
+          throw new Error("Configure Gemini or Ollama in AI Settings first.");
         }
 
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const geminiSchema = normalizeSchemaTypes(jsonSchema, true);
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -5476,7 +6045,7 @@
             contents: [{ role: "user", parts: [{ text: prompt }] }],
             generationConfig: {
               responseMimeType: "application/json",
-              responseSchema,
+              responseSchema: geminiSchema,
               temperature: 0.4
             }
           })
@@ -5499,16 +6068,418 @@
           payload.candidates[0].content.parts[0] &&
           payload.candidates[0].content.parts[0].text;
 
-        if (!rawText) {
-          throw new Error("Gemini returned an empty response.");
+        return parseJsonLenient(rawText, "Gemini");
+      }
+
+      /* ============================================================
+         VISION AI HELPER (Gemini inlineData + Ollama Vision + Safe Fallback)
+         ============================================================ */
+      function parseVisionResult(rawText) {
+        const text = String(rawText || "").trim();
+        if (!text) throw new Error("Vision model returned an empty response.");
+
+        const validStatuses = ["focused", "distracted", "away"];
+        const clampNote = (s) => {
+          const words = String(s || "").replace(/[\r\n]+/g, " ").trim().split(/\s+/).filter(Boolean);
+          return words.slice(0, 10).join(" ");
+        };
+
+        // 1. Try direct JSON or embedded JSON object
+        const unfenced = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+        const jsonCandidate = unfenced.startsWith("{") ? unfenced : (unfenced.match(/\{[\s\S]*\}/) || [])[0];
+        if (jsonCandidate) {
+          try {
+            const obj = JSON.parse(jsonCandidate);
+            const st = String(obj.status || "").trim().toLowerCase();
+            if (validStatuses.includes(st)) {
+              return {
+                status: st,
+                note: clampNote(obj.note || (st === "focused" ? "At desk and focused" : st === "away" ? "Away from desk" : "Looks distracted"))
+              };
+            }
+          } catch (_) {}
         }
 
-        try {
-          return JSON.parse(rawText);
-        } catch (_) {
-          throw new Error("Gemini returned invalid JSON.");
+        // 2. Plain-text fallback parser for tiny local vision models (e.g. moondream)
+        const lower = text.toLowerCase();
+        let status = "focused";
+        if (/\b(away|no person|nobody|empty chair|empty desk|not at desk|absent|no one)\b/.test(lower)) {
+          status = "away";
+        } else if (/\b(distract|phone|smartphone|mobile|off-task|off task|looking away|scrolling|asleep|sleeping|texting)\b/.test(lower)) {
+          status = "distracted";
+        } else if (/\b(focus|focused|working|studying|at desk|looking at screen|reading|typing)\b/.test(lower)) {
+          status = "focused";
         }
+
+        const firstSentence = text.split(/[.!?\n]/).map(s => s.trim()).find(Boolean) || text;
+        return {
+          status,
+          note: clampNote(firstSentence)
+        };
       }
+
+      async function callVisionAI(prompt, base64Jpeg, jsonSchema) {
+        const provider = state.ai.provider;
+
+        if (provider === "ollama") {
+          const ollamaUrl = (state.ai.ollamaUrl || DEFAULT_OLLAMA_URL).replace(/\/+$/, "");
+          const visionModel = (state.ai.ollamaVisionModel || DEFAULT_OLLAMA_VISION_MODEL).trim();
+
+          let res;
+          try {
+            res = await fetch(`${ollamaUrl}/api/chat`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                model: visionModel,
+                stream: false,
+                messages: [{ role: "user", content: prompt, images: [base64Jpeg] }]
+              })
+            });
+          } catch (err) {
+            throw new Error(`Couldn't reach Ollama at ${ollamaUrl}. Check that Ollama is running with OLLAMA_ORIGINS=* and "${visionModel}" is pulled.`);
+          }
+
+          let payload = null;
+          try { payload = await res.json(); } catch (_) {}
+          if (!res.ok) {
+            const errText = (payload && (payload.error || payload.message))
+              ? String(payload.error || payload.message)
+              : `Ollama vision error (${res.status})`;
+            throw new Error(errText);
+          }
+
+          const content = payload && payload.message && payload.message.content;
+          return parseVisionResult(content);
+        }
+
+        // Gemini Cloud multimodal vision via inlineData
+        const apiKey = getGeminiApiKey();
+        if (!apiKey) {
+          openAiSetupModal("Connect your Gemini API key — or switch to Ollama (Local) — to run Focus Guard vision checks.");
+          throw new Error("Configure Gemini or Ollama in AI Settings first.");
+        }
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const geminiSchema = normalizeSchemaTypes(jsonSchema, true);
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              role: "user",
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType: "image/jpeg", data: base64Jpeg } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: geminiSchema,
+              temperature: 0.2
+            }
+          })
+        });
+
+        let payload = null;
+        try { payload = await res.json(); } catch (_) {}
+        if (!res.ok) {
+          const errText = payload && payload.error && payload.error.message
+            ? payload.error.message
+            : `Gemini Vision error (${res.status})`;
+          throw new Error(errText);
+        }
+
+        const rawText = payload &&
+          payload.candidates &&
+          payload.candidates[0] &&
+          payload.candidates[0].content &&
+          payload.candidates[0].content.parts &&
+          payload.candidates[0].content.parts[0] &&
+          payload.candidates[0].content.parts[0].text;
+
+        return parseVisionResult(rawText);
+      }
+
+      /* ============================================================
+         FOCUS GUARD (Webcam Accountability Hooked into TimerController)
+         ============================================================ */
+      const FocusGuard = (() => {
+        const VISION_PROMPT = "Look at this webcam frame of someone doing a focus session. Classify their status as 'focused' (at desk looking at screen/notes), 'distracted' (looking at phone or clearly off-task), or 'away' (no person at desk). Return strict JSON: { status: 'focused' | 'distracted' | 'away', note: string (max 10 words) }.";
+        const VISION_SCHEMA = {
+          type: "object",
+          properties: {
+            status: { type: "string", enum: ["focused", "distracted", "away"] },
+            note: { type: "string" }
+          },
+          required: ["status", "note"]
+        };
+
+        let enabled = false;
+        let stream = null;
+        let checking = false;
+        let status = "off"; // "off" | "standby" | "focused" | "distracted" | "away"
+        let lastNote = "Ready — checks run while Focus is active, or click Check Now.";
+        let isError = false;
+        let pausedByGuard = false;
+        let ticksSinceCheck = 0;
+
+        const offscreenCanvas = document.createElement("canvas");
+        offscreenCanvas.width = 384;
+        offscreenCanvas.height = 288;
+        const offscreenCtx = offscreenCanvas.getContext("2d");
+
+        async function startCameraStream() {
+          if (stream && stream.getVideoTracks().some(t => t.readyState === "live")) {
+            return stream;
+          }
+          if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+            throw new Error("Webcam API isn't available in this browser context.");
+          }
+          const media = await navigator.mediaDevices.getUserMedia({ video: true });
+          stream = media;
+          els.fgVideo.srcObject = media;
+          try { await els.fgVideo.play(); } catch (_) {}
+
+          // Wait briefly until video dimensions are ready so captured frame isn't blank
+          if (els.fgVideo.readyState < 2) {
+            await new Promise((resolve) => {
+              const done = () => {
+                els.fgVideo.removeEventListener("loadeddata", done);
+                resolve();
+              };
+              els.fgVideo.addEventListener("loadeddata", done, { once: true });
+              setTimeout(done, 1500);
+            });
+          }
+          render();
+          return stream;
+        }
+
+        function stopCameraStream() {
+          if (stream) {
+            stream.getTracks().forEach(track => {
+              try { track.stop(); } catch (_) {}
+            });
+            stream = null;
+          }
+          if (els.fgVideo && els.fgVideo.srcObject) {
+            els.fgVideo.srcObject = null;
+          }
+          render();
+        }
+
+        function captureFrameBase64() {
+          if (!offscreenCtx || !els.fgVideo || els.fgVideo.readyState < 2) {
+            throw new Error("Camera frame not ready yet.");
+          }
+          const vw = els.fgVideo.videoWidth || 384;
+          const vh = els.fgVideo.videoHeight || 288;
+          const targetW = 384;
+          const targetH = 288;
+
+          // Center-crop cover draw to crisp 384x288
+          const srcRatio = vw / vh;
+          const dstRatio = targetW / targetH;
+          let sx = 0, sy = 0, sw = vw, sh = vh;
+          if (srcRatio > dstRatio) {
+            sw = vh * dstRatio;
+            sx = (vw - sw) / 2;
+          } else {
+            sh = vw / dstRatio;
+            sy = (vh - sh) / 2;
+          }
+
+          offscreenCtx.drawImage(els.fgVideo, sx, sy, sw, sh, 0, 0, targetW, targetH);
+          const dataUrl = offscreenCanvas.toDataURL("image/jpeg", 0.7);
+          return dataUrl.replace(/^data:image\/jpeg;base64,/, "");
+        }
+
+        function flashVisualNudge() {
+          if (!els.fgCard || typeof els.fgCard.animate !== "function") return;
+          if (prefersReducedMotion()) {
+            els.fgCard.animate([{ opacity: 0.7 }, { opacity: 1 }], { duration: 360, easing: "ease" });
+          } else {
+            els.fgCard.animate(
+              [
+                { transform: "scale(1)" },
+                { transform: "scale(1.018)", offset: 0.35 },
+                { transform: "scale(1)" }
+              ],
+              { duration: 380, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+            );
+          }
+        }
+
+        async function runCheck({ manual = false } = {}) {
+          if (!enabled || checking) return;
+          checking = true;
+          isError = false;
+          ticksSinceCheck = 0;
+          const timerRunningFocus = state.timer.phase === "focus" && state.timer.status === "running";
+          const neededTemporaryStream = !stream;
+          render();
+
+          try {
+            await startCameraStream();
+            const base64 = captureFrameBase64();
+            const result = await callVisionAI(VISION_PROMPT, base64, VISION_SCHEMA);
+
+            status = result.status;
+            const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            lastNote = `${result.note || "Checked"} · ${timeStr}`;
+            isError = false;
+
+            if ((status === "distracted" || status === "away") && state.focusGuard.autoPause && timerRunningFocus) {
+              pausedByGuard = true;
+              const label = status === "away" ? "Away" : "Distracted";
+              els.fgNudgeText.textContent = `Paused (${label}): ${result.note || "Step back in when ready."}`;
+              TimerController.pause();
+              flashVisualNudge();
+              showToast(`Focus Guard paused the timer (${label}).`);
+            } else if (status === "focused") {
+              pausedByGuard = false;
+            }
+          } catch (err) {
+            isError = true;
+            lastNote = err && err.message ? err.message : "Vision check failed.";
+            if (manual) showToast(lastNote);
+          } finally {
+            checking = false;
+            // If timer isn't actively running Focus and we only opened camera for a manual check, stop tracks cleanly
+            const stillRunningFocus = state.timer.phase === "focus" && state.timer.status === "running";
+            if (neededTemporaryStream && !stillRunningFocus) {
+              stopCameraStream();
+            }
+            render();
+          }
+        }
+
+        async function setEnabled(nextEnabled) {
+          enabled = Boolean(nextEnabled);
+          ticksSinceCheck = 0;
+          pausedByGuard = false;
+          isError = false;
+
+          if (!enabled) {
+            status = "off";
+            lastNote = "Ready — checks run while Focus is active, or click Check Now.";
+            stopCameraStream();
+            render();
+            return;
+          }
+
+          status = "standby";
+          lastNote = "Starting camera…";
+          render();
+
+          try {
+            await startCameraStream();
+            lastNote = state.timer.phase === "focus" && state.timer.status === "running"
+              ? `Monitoring every ${state.focusGuard.intervalSec}s.`
+              : `Camera ready — checks auto-run during Focus, or click Check Now.`;
+            render();
+          } catch (err) {
+            enabled = false;
+            status = "off";
+            isError = true;
+            lastNote = err && err.message ? err.message : "Camera permission denied.";
+            stopCameraStream();
+            render();
+            showToast(`Focus Guard: ${lastNote}`, 4500);
+          }
+        }
+
+        function onTimerStarted() {
+          if (!enabled) return;
+          if (state.timer.phase !== "focus") {
+            stopCameraStream();
+            return;
+          }
+          pausedByGuard = false;
+          ticksSinceCheck = 0;
+          startCameraStream().catch((err) => {
+            isError = true;
+            lastNote = err && err.message ? err.message : "Could not restart camera.";
+            render();
+          });
+          render();
+        }
+
+        function onTimerStopped() {
+          ticksSinceCheck = 0;
+          stopCameraStream();
+          if (enabled && !pausedByGuard) {
+            lastNote = "Camera stopped while timer is paused/idle.";
+          }
+          render();
+        }
+
+        function onTimerTick(snap) {
+          if (!enabled || snap.phase !== "focus" || snap.status !== "running") return;
+          ticksSinceCheck += 1;
+          if (ticksSinceCheck >= state.focusGuard.intervalSec) {
+            ticksSinceCheck = 0;
+            runCheck({ manual: false });
+          }
+        }
+
+        function resumeFromNudge() {
+          pausedByGuard = false;
+          status = "focused";
+          isError = false;
+          lastNote = "Welcome back — resuming Focus session.";
+          render();
+          TimerController.start();
+        }
+
+        function render() {
+          els.fgToggle.checked = enabled;
+          els.fgOffNote.hidden = enabled;
+          els.fgBody.hidden = !enabled;
+          els.fgInterval.value = String(state.focusGuard.intervalSec);
+          els.fgAutoPause.checked = state.focusGuard.autoPause;
+
+          els.fgVideoWrap.hidden = !state.focusGuard.showPreview;
+          els.btnFgPreviewToggle.textContent = state.focusGuard.showPreview ? "Hide preview" : "Show preview";
+
+          const cameraLive = Boolean(stream && stream.getVideoTracks().some(t => t.readyState === "live"));
+          els.fgVideoPlaceholder.hidden = cameraLive;
+          els.fgVideoPlaceholder.textContent = enabled ? "Camera paused (off)" : "Camera off";
+
+          els.btnFgCheckNow.disabled = !enabled || checking;
+          els.btnFgCheckNow.textContent = checking ? "Checking…" : "Check Now";
+
+          // Status badge
+          const badgeMap = {
+            off: { text: "Off", cls: "" },
+            standby: { text: cameraLive ? "Ready" : "Standby", cls: "" },
+            focused: { text: "Focused", cls: "is-focused" },
+            distracted: { text: "Distracted", cls: "is-distracted" },
+            away: { text: "Away", cls: "is-away" }
+          };
+          const b = checking
+            ? { text: "Checking…", cls: "" }
+            : (badgeMap[status] || badgeMap.off);
+          els.fgStatusBadge.textContent = b.text;
+          els.fgStatusBadge.className = "fg-badge" + (b.cls ? ` ${b.cls}` : "");
+
+          els.fgNote.textContent = lastNote;
+          els.fgNote.classList.toggle("is-error", isError);
+          els.fgNudgeBanner.hidden = !pausedByGuard;
+        }
+
+        return {
+          setEnabled,
+          runCheck,
+          onTimerStarted,
+          onTimerStopped,
+          onTimerTick,
+          resumeFromNudge,
+          stopCameraStream,
+          render
+        };
+      })();
 
       /* ============================================================
          SOUNDFREELY FOCUS SOUNDTRACK (OpenAPI v1 + AI Vibe Matcher)
@@ -5810,22 +6781,22 @@
 
           try {
             const vibeSchema = {
-              type: "OBJECT",
+              type: "object",
               properties: {
-                q: { type: "STRING", description: "2-4 word music search query" },
-                type: { type: "STRING", enum: ["instrumental", "vocal"] },
-                energy: { type: "STRING", description: "Energy levels 1 (calm) to 5 (intense), e.g. '1,2' or '3'" },
-                tempo: { type: "STRING", enum: ["slow", "medium", "fast", "very-fast"] },
-                reason: { type: "STRING", description: "1-sentence explanation of why this vibe fits the task" }
+                q: { type: "string", description: "2-4 word music search query" },
+                type: { type: "string", enum: ["instrumental", "vocal"] },
+                energy: { type: "string", description: "Energy levels 1 (calm) to 5 (intense), e.g. '1,2' or '3'" },
+                tempo: { type: "string", enum: ["slow", "medium", "fast", "very-fast"] },
+                reason: { type: "string", description: "1-sentence explanation of why this vibe fits the task" }
               },
               required: ["q", "type", "energy", "tempo", "reason"]
             };
 
-            const vibe = await callGeminiJson({
-              prompt: `You are a focus music curator for the SoundFreely catalog. Pick the ideal music search parameters for a user working on: "${cleaned}". Return a 2-4 word search query (q), track type ("instrumental" or "vocal", strongly prefer "instrumental" for reading/writing/coding), energy ("1" to "5" or comma-separated like "1,2"), tempo ("slow", "medium", "fast", or "very-fast"), and a concise 1-sentence reason.`,
-              responseSchema: vibeSchema,
-              signal
-            });
+            const vibe = await callAI(
+              `You are a focus music curator for the SoundFreely catalog. Pick the ideal music search parameters for a user working on: "${cleaned}". Return a 2-4 word search query (q), track type ("instrumental" or "vocal", strongly prefer "instrumental" for reading/writing/coding), energy ("1" to "5" or comma-separated like "1,2"), tempo ("slow", "medium", "fast", or "very-fast"), and a concise 1-sentence reason.`,
+              vibeSchema,
+              { signal }
+            );
 
             const q = String(vibe.q || "calm focus").trim().slice(0, 80);
             const type = vibe.type === "vocal" ? "vocal" : "instrumental";
@@ -6051,16 +7022,16 @@
 
         try {
           const schema = {
-            type: "OBJECT",
+            type: "object",
             properties: {
               sprints: {
-                type: "ARRAY",
+                type: "array",
                 items: {
-                  type: "OBJECT",
+                  type: "object",
                   properties: {
-                    title: { type: "STRING" },
-                    minutes: { type: "INTEGER" },
-                    deliverable: { type: "STRING" }
+                    title: { type: "string" },
+                    minutes: { type: "integer" },
+                    deliverable: { type: "string" }
                   },
                   required: ["title", "minutes", "deliverable"]
                 }
@@ -6069,10 +7040,10 @@
             required: ["sprints"]
           };
 
-          const result = await callGeminiJson({
-            prompt: `Break this big goal into 3 to 5 concrete, sequential Pomodoro micro-sprints: "${cleaned}". Each sprint must have a short action-oriented title, realistic minutes (integer between 10 and 45), and a crisp 1-line tangible deliverable.`,
-            responseSchema: schema
-          });
+          const result = await callAI(
+            `Break this big goal into 3 to 5 concrete, sequential Pomodoro micro-sprints: "${cleaned}". Each sprint must have a short action-oriented title, realistic minutes (integer between 10 and 45), and a crisp 1-line tangible deliverable.`,
+            schema
+          );
 
           const list = Array.isArray(result && result.sprints) ? result.sprints : [];
           const goalTag = cleaned.slice(0, 60);
@@ -6127,7 +7098,7 @@
 
       async function triageDistractionsWithAI({ silentIfNoKey = false } = {}) {
         if (state.distractions.length === 0) return;
-        if (silentIfNoKey && !getGeminiApiKey()) return;
+        if (silentIfNoKey && !isAiConfigured()) return;
 
         els.btnTriageNow.disabled = true;
         els.btnTriageNow.textContent = "Triaging…";
@@ -6136,26 +7107,26 @@
 
         try {
           const schema = {
-            type: "OBJECT",
+            type: "object",
             properties: {
-              quickBreakTasks: { type: "ARRAY", items: { type: "STRING" } },
-              deferLater: { type: "ARRAY", items: { type: "STRING" } },
-              ignore: { type: "ARRAY", items: { type: "STRING" } }
+              quickBreakTasks: { type: "array", items: { type: "string" } },
+              deferLater: { type: "array", items: { type: "string" } },
+              ignore: { type: "array", items: { type: "string" } }
             },
             required: ["quickBreakTasks", "deferLater", "ignore"]
           };
 
           const itemsText = state.distractions.map((d, i) => `${i + 1}. ${d.text}`).join("\n");
-          const result = await callGeminiJson({
-            prompt: `Sort these distractions captured during a Pomodoro focus session into three buckets:
+          const result = await callAI(
+            `Sort these distractions captured during a Pomodoro focus session into three buckets:
 - quickBreakTasks: tiny <5-minute items safe to knock out during a short break
 - deferLater: real tasks that deserve dedicated time later today/this week
 - ignore: low-value impulses, rabbit holes, or non-actionable noise to drop
 
 Distractions:
 ${itemsText}`,
-            responseSchema: schema
-          });
+            schema
+          );
 
           const existing = state.triage || { quickBreakTasks: [], deferLater: [], ignore: [] };
           const newQuick = (Array.isArray(result.quickBreakTasks) ? result.quickBreakTasks : [])
@@ -6238,11 +7209,11 @@ ${itemsText}`,
 
         try {
           const schema = {
-            type: "OBJECT",
+            type: "object",
             properties: {
-              focusScore: { type: "INTEGER" },
-              feedback: { type: "STRING" },
-              nextSprintGoal: { type: "STRING" }
+              focusScore: { type: "integer" },
+              feedback: { type: "string" },
+              nextSprintGoal: { type: "string" }
             },
             required: ["focusScore", "feedback", "nextSprintGoal"]
           };
@@ -6255,8 +7226,8 @@ ${itemsText}`,
             ? state.triage.quickBreakTasks.length + state.triage.deferLater.length
             : 0);
 
-          const result = await callGeminiJson({
-            prompt: `Review this completed Pomodoro session.
+          const result = await callAI(
+            `Review this completed Pomodoro session.
 Planned goal: "${debriefTargetContext.title}"${debriefTargetContext.deliverable ? ` (Deliverable: ${debriefTargetContext.deliverable})` : ""}
 What the user actually got done: "${doneText}"
 Parked distractions captured: ${parkedCount}
@@ -6266,8 +7237,8 @@ Return:
 - focusScore: integer 1 to 10 (honest, encouraging calibration)
 - feedback: exactly 1 concise, constructive sentence
 - nextSprintGoal: a concrete, actionable follow-up micro-sprint (don't duplicate the already-queued next task unless bridging unfinished work)`,
-            responseSchema: schema
-          });
+            schema
+          );
 
           const score = clamp(parseInt(result.focusScore, 10) || 7, 1, 10);
           const feedback = String(result.feedback || "Solid progress — keep the momentum going.").trim();
@@ -6408,6 +7379,7 @@ Return:
         saveState();
         AudioEngine.syncAmbient(true);
         Soundtrack.onTimerStarted();
+        FocusGuard.onTimerStarted();
         renderTimer();
         renderAmbient();
       }
@@ -6424,6 +7396,7 @@ Return:
         saveState();
         AudioEngine.syncAmbient(false);
         Soundtrack.onTimerPausedOrFinished();
+        FocusGuard.onTimerStopped();
         renderTimer();
         renderAmbient();
       }
@@ -6448,6 +7421,7 @@ Return:
         saveState();
         AudioEngine.syncAmbient(false);
         Soundtrack.onTimerPausedOrFinished();
+        FocusGuard.onTimerStopped();
         renderTimer({ skipRingPaint: !instant && !prefersReducedMotion() });
         if (!instant && !prefersReducedMotion()) {
           glideRingTo(prevDeg, 360);
@@ -6495,6 +7469,7 @@ Return:
         } else {
           saveState();
           AudioEngine.syncAmbient(false);
+          FocusGuard.onTimerStopped();
           const shouldGlide = !instant && !prefersReducedMotion() && Math.abs(prevDeg - 360) > 1;
           renderHeaderButtons();
           renderTimer({ skipRingPaint: shouldGlide });
@@ -6589,6 +7564,9 @@ Return:
         AudioEngine.syncAmbient(false);
         if (!shouldAutoStart) {
           Soundtrack.onTimerPausedOrFinished();
+          FocusGuard.onTimerStopped();
+        } else {
+          FocusGuard.onTimerStarted();
         }
         renderAll();
 
@@ -6971,12 +7949,15 @@ Return:
           setIconSwap(els.themeIconMoon, els.themeIconSun);
         }
 
-        const hasKey = Boolean(getGeminiApiKey());
-        els.btnAiSetup.classList.toggle("icon-btn--ai-ready", hasKey);
-        els.aiSetupLabel.textContent = hasKey ? "AI Ready" : "AI Setup";
-        els.btnAiSetup.title = hasKey
-          ? `Gemini AI connected (${GEMINI_MODEL}) — click to manage key`
-          : "Set up free Gemini API key for AI Focus Coach";
+        const isOllama = state.ai.provider === "ollama";
+        const aiReady = isAiConfigured();
+        els.btnAiSetup.classList.toggle("icon-btn--ai-ready", aiReady);
+        els.aiSetupLabel.textContent = isOllama ? "AI: Ollama" : (aiReady ? "AI Ready" : "AI Setup");
+        els.btnAiSetup.title = isOllama
+          ? `Ollama (Local): ${state.ai.ollamaModel} at ${state.ai.ollamaUrl} — click to configure`
+          : (aiReady
+            ? `Gemini AI connected (${GEMINI_MODEL}) — click to manage key or switch to Ollama`
+            : "Set up Gemini (Cloud) or Ollama (Local) AI Focus Coach");
 
         const notifyOn = state.settings.notificationsEnabled && notificationsSupported() && Notification.permission === "granted";
         els.btnNotify.classList.toggle("is-active", notifyOn);
@@ -7484,7 +8465,9 @@ Return:
           els.setGeminiKey.value = getGeminiApiKey();
         }
         if (els.geminiModelCaption) {
-          els.geminiModelCaption.textContent = `Model: ${GEMINI_MODEL} · Powers Sprint Breakdown, Parking Lot Triage, Debrief & Vibe Matcher`;
+          els.geminiModelCaption.textContent = state.ai.provider === "ollama"
+            ? `Provider: Ollama Local (${state.ai.ollamaModel})`
+            : `Provider: Gemini Cloud (${GEMINI_MODEL})`;
         }
       }
 
@@ -7682,6 +8665,7 @@ Return:
         renderParkingLot();
         renderTasks();
         renderSettingsInputs();
+        FocusGuard.render();
       }
 
       function escapeHtml(str) {
@@ -7717,7 +8701,7 @@ Return:
       }
 
       /* ============================================================
-         AI SETUP MODAL (Guided Gemini Key Instructions + Test & Save)
+         AI SETTINGS MODAL (Gemini Cloud + Ollama Local + Test Connection)
          ============================================================ */
       function setAiSetupStatus(message, variant = "") {
         if (!message) {
@@ -7729,6 +8713,18 @@ Return:
         els.aiSetupStatus.hidden = false;
         els.aiSetupStatus.textContent = message;
         els.aiSetupStatus.className = "setup-status" + (variant ? ` is-${variant}` : "");
+      }
+
+      function renderAiSetupProviderUI() {
+        const isOllama = state.ai.provider === "ollama";
+        els.providerBtns.forEach(btn => {
+          const active = btn.dataset.aiProvider === state.ai.provider;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        els.providerPanelGemini.hidden = isOllama;
+        els.providerPanelOllama.hidden = !isOllama;
+        els.aiSetupModeBadge.textContent = isOllama ? "Ollama · Local" : "Gemini · Cloud";
       }
 
       function openAiSetupModal(optionalNote = "") {
@@ -7743,8 +8739,19 @@ Return:
         els.btnTestSaveKey.disabled = false;
         els.btnTestSaveKey.textContent = "Test & Save Key";
 
+        els.ollamaUrlInput.value = state.ai.ollamaUrl || DEFAULT_OLLAMA_URL;
+        els.ollamaModelInput.value = state.ai.ollamaModel || DEFAULT_OLLAMA_MODEL;
+        els.ollamaVisionModelInput.value = state.ai.ollamaVisionModel || DEFAULT_OLLAMA_VISION_MODEL;
+        els.ollamaConnBadge.hidden = true;
+        els.btnOllamaTest.disabled = false;
+        els.btnOllamaTest.textContent = "Test Connection";
+
+        renderAiSetupProviderUI();
+
         if (optionalNote) {
           setAiSetupStatus(optionalNote);
+        } else if (state.ai.provider === "ollama") {
+          setAiSetupStatus(`Using local Ollama (${state.ai.ollamaModel}). Click Test Connection to verify.`);
         } else if (existing) {
           setAiSetupStatus("A Gemini API key is saved in this browser. Click Test & Save to verify it.", "ok");
         } else {
@@ -7754,7 +8761,13 @@ Return:
         els.backdrop.classList.add("is-open");
         els.aiSetupModal.classList.add("is-open");
         els.aiSetupModal.setAttribute("aria-hidden", "false");
-        setTimeout(() => els.aiKeyInput.focus(), 60);
+        setTimeout(() => {
+          if (state.ai.provider === "ollama") {
+            els.ollamaUrlInput.focus();
+          } else {
+            els.aiKeyInput.focus();
+          }
+        }, 60);
       }
 
       async function testAndSaveGeminiKey() {
@@ -7771,19 +8784,17 @@ Return:
 
         try {
           const pingSchema = {
-            type: "OBJECT",
-            properties: { ok: { type: "BOOLEAN" } },
+            type: "object",
+            properties: { ok: { type: "boolean" } },
             required: ["ok"]
           };
-          await callGeminiJson({
-            prompt: 'Return JSON {"ok": true}.',
-            responseSchema: pingSchema,
+          await callAI('Return JSON {"ok": true}.', pingSchema, {
+            providerOverride: "gemini",
             apiKeyOverride: candidate
           });
 
           setGeminiApiKey(candidate);
-          renderHeaderButtons();
-          renderSettingsInputs();
+          setAiProvider("gemini");
           els.btnClearAiKey.hidden = false;
           setAiSetupStatus(`Connected! ${GEMINI_MODEL} is ready to use.`, "ok");
           showToast("Gemini API key verified and saved!");
@@ -7796,8 +8807,62 @@ Return:
         }
       }
 
+      async function testOllamaConnection() {
+        const rawUrl = els.ollamaUrlInput.value.trim() || DEFAULT_OLLAMA_URL;
+        const cleanUrl = rawUrl.replace(/\/+$/, "");
+        const model = els.ollamaModelInput.value.trim() || DEFAULT_OLLAMA_MODEL;
+        const visionModel = els.ollamaVisionModelInput.value.trim() || DEFAULT_OLLAMA_VISION_MODEL;
+
+        saveOllamaSettings(cleanUrl, model, visionModel);
+        els.ollamaUrlInput.value = state.ai.ollamaUrl;
+        els.ollamaModelInput.value = state.ai.ollamaModel;
+        els.ollamaVisionModelInput.value = state.ai.ollamaVisionModel;
+
+        els.btnOllamaTest.disabled = true;
+        els.btnOllamaTest.textContent = "Testing…";
+        els.ollamaConnBadge.hidden = true;
+        setAiSetupStatus(`Pinging ${cleanUrl}/api/tags…`);
+
+        try {
+          const res = await fetch(`${cleanUrl}/api/tags`, {
+            method: "GET",
+            headers: { Accept: "application/json" }
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status} from ${cleanUrl}/api/tags`);
+          }
+          const data = await res.json();
+          const models = Array.isArray(data && data.models) ? data.models : [];
+          const names = models.map(m => m && (m.name || m.model)).filter(Boolean);
+          const exactOrPrefix = names.some(n => n === model || n.startsWith(model + ":"));
+
+          els.ollamaConnBadge.hidden = false;
+          renderHeaderButtons();
+          renderSettingsInputs();
+
+          if (exactOrPrefix) {
+            setAiSetupStatus(`Connected! Found "${model}" on Ollama (${names.length} model${names.length === 1 ? "" : "s"} available).`, "ok");
+          } else if (names.length > 0) {
+            const sample = names.slice(0, 3).join(", ");
+            setAiSetupStatus(`Connected to Ollama, but "${model}" wasn't found. Run "ollama pull ${model}" or pick an installed model (${sample}).`, "ok");
+          } else {
+            setAiSetupStatus(`Connected to Ollama, but no models are installed yet. Run "ollama pull ${model}".`, "ok");
+          }
+        } catch (err) {
+          els.ollamaConnBadge.hidden = true;
+          const isFetchErr = err && (err.name === "TypeError" || /failed to fetch|networkerror/i.test(String(err.message)));
+          const hint = isFetchErr
+            ? `Couldn't reach ${cleanUrl}/api/tags. Make sure Ollama is running (ollama serve) and allows browser CORS: launch with OLLAMA_ORIGINS=* (especially when opening index.html locally).`
+            : `Connection failed: ${err && err.message ? err.message : "Unknown error"}`;
+          setAiSetupStatus(hint, "error");
+        } finally {
+          els.btnOllamaTest.disabled = false;
+          els.btnOllamaTest.textContent = "Test Connection";
+        }
+      }
+
       /* ============================================================
-         INTERACTIVE 5-STEP SPOTLIGHT WALKTHROUGH TOUR
+         INTERACTIVE 6-STEP SPOTLIGHT WALKTHROUGH TOUR
          ============================================================ */
       const Tour = (() => {
         const STEPS = [
@@ -7820,6 +8885,12 @@ Return:
             body: "Dump random thoughts with Enter mid-sprint without stopping the timer. At 00:00 (or via Triage Now), AI sorts them into a Quick Break checklist, 1-click Defer Later tasks for your Plan, or Ignore."
           },
           {
+            target: () => els.fgCard,
+            tab: null,
+            title: "Focus Guard (Optional Webcam)",
+            body: "Turn on optional AI accountability check-ins during Focus sessions. Your camera stays off until enabled and stops automatically when the timer pauses. If you get distracted or step away, it gently pauses with a 1-click \"I'm back — Resume\" nudge."
+          },
+          {
             target: () => els.rightPanelCard,
             tab: "sound",
             title: "Focus Soundtrack & Active-Task Vibe",
@@ -7828,8 +8899,8 @@ Return:
           {
             target: () => els.btnAiSetup,
             tab: "plan",
-            title: "Optional Free AI Setup",
-            body: "The timer, manual tasks, parking lot, music presets, and ambient mixer work with zero setup. Add a free Gemini key in 30 seconds to unlock Sprint Breakdown, Parking Triage, non-destructive Session Debrief, and Active-Task Vibe Matching.",
+            title: "Optional AI Setup (Gemini or Local Ollama)",
+            body: "The timer, manual tasks, parking lot, music presets, and ambient mixer work with zero setup. To unlock AI Sprints, Triage, Debrief, Vibe Match, and Focus Guard, add a free Gemini key or switch to local Ollama (no API key needed) right here.",
             showSetupBtn: true
           }
         ];
@@ -8015,7 +9086,17 @@ Return:
         els.btnOpenAiGuide.addEventListener("click", () => openAiSetupModal());
         els.btnReplayTour.addEventListener("click", () => Tour.start(0));
 
-        // AI Setup Modal controls
+        // AI Settings Modal — Provider Toggle, Gemini & Ollama controls
+        els.providerBtns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = btn.dataset.aiProvider;
+            if (next === state.ai.provider) return;
+            setAiProvider(next);
+            els.ollamaConnBadge.hidden = true;
+            setAiSetupStatus("");
+          });
+        });
+
         els.btnToggleKeyVis.addEventListener("click", () => {
           const show = els.aiKeyInput.type === "password";
           els.aiKeyInput.type = show ? "text" : "password";
@@ -8040,8 +9121,7 @@ Return:
             return;
           }
           setGeminiApiKey(val);
-          renderHeaderButtons();
-          renderSettingsInputs();
+          setAiProvider("gemini");
           els.btnClearAiKey.hidden = false;
           closeModals();
           showToast("Gemini API key saved locally.");
@@ -8051,6 +9131,52 @@ Return:
           e.preventDefault();
           testAndSaveGeminiKey();
         });
+
+        els.btnOllamaTest.addEventListener("click", () => testOllamaConnection());
+        els.btnOllamaCancel.addEventListener("click", closeModals);
+        els.ollamaSetupForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          saveOllamaSettings(els.ollamaUrlInput.value, els.ollamaModelInput.value, els.ollamaVisionModelInput.value);
+          setAiProvider("ollama");
+          closeModals();
+          showToast(`Switched to Ollama Local (${state.ai.ollamaModel} · vision: ${state.ai.ollamaVisionModel}).`);
+        });
+
+        // Focus Guard (Webcam Accountability) controls
+        els.fgToggle.addEventListener("change", () => {
+          FocusGuard.setEnabled(els.fgToggle.checked);
+        });
+
+        els.fgInterval.addEventListener("change", () => {
+          const val = parseInt(els.fgInterval.value, 10);
+          if ([15, 30, 45, 60, 120].includes(val)) {
+            state.focusGuard.intervalSec = val;
+            saveState();
+            FocusGuard.render();
+          }
+        });
+
+        els.fgAutoPause.addEventListener("change", () => {
+          state.focusGuard.autoPause = els.fgAutoPause.checked;
+          saveState();
+        });
+
+        els.btnFgPreviewToggle.addEventListener("click", () => {
+          state.focusGuard.showPreview = !state.focusGuard.showPreview;
+          saveState();
+          FocusGuard.render();
+        });
+
+        els.btnFgCheckNow.addEventListener("click", () => {
+          FocusGuard.runCheck({ manual: true });
+        });
+
+        els.btnFgResume.addEventListener("click", () => {
+          FocusGuard.resumeFromNudge();
+        });
+
+        window.addEventListener("pagehide", () => FocusGuard.stopCameraStream());
+        window.addEventListener("beforeunload", () => FocusGuard.stopCameraStream());
 
         // Spotlight Tour controls
         els.btnTourSkip.addEventListener("click", () => Tour.stop());
@@ -8510,6 +9636,9 @@ Return:
         })
       };
       window.HearthTimer = TimerController;
+
+      // Subscribe Focus Guard cleanly to TimerController ticks
+      TimerController.onTick((snap) => FocusGuard.onTimerTick(snap));
 
       /* ============================================================
          BOOT (Skip state icon animations on first mount)
