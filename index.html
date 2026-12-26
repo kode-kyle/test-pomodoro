@@ -483,13 +483,435 @@
       flex-shrink: 0;
     }
 
-    /* Two-Column Workspace — Hero Left, Calm Utility Right */
+    .icon-btn--ai-ready {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .ai-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .icon-btn--ai-ready .ai-status-dot {
+      background: var(--success);
+    }
+
+    /* Two-Column Workspace — Hero Left, Calm Tabbed Utility Right */
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 22px;
       align-items: start;
+    }
+
+    /* ============================================================
+       TABBED RIGHT PANEL (Plan / Rhythm / Sound)
+       ============================================================ */
+    .right-panel-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.05);
+      width: 100%;
+    }
+
+    .panel-tab {
+      padding: 8px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition-property: color, background-color;
+      transition-duration: 140ms;
+      transition-timing-function: ease;
+    }
+
+    .panel-tabs-active {
+      position: absolute;
+      inset: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      pointer-events: none;
+      background: var(--surface-hero);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-border);
+      clip-path: inset(0 66.667% 0 0 round 999px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .panel-tabs-active {
+        transition-property: clip-path, background-color;
+        transition-duration: 250ms, 250ms;
+        transition-timing-function: var(--ease-in-out), ease;
+      }
+    }
+
+    .panel-tab-copy {
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      font-weight: 680;
+      color: var(--accent);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transition-property: opacity;
+      transition-duration: 160ms;
+      transition-timing-function: ease;
+    }
+
+    .tab-badge-dot.is-on {
+      opacity: 1;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .panel-subsection {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ============================================================
+       SLIM NOW-PLAYING MINI-BAR (Inside Timer Hero when audio active)
+       ============================================================ */
+    .now-playing-bar {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px 10px 8px 12px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .now-playing-bar[hidden] {
+      display: none;
+    }
+
+    .np-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition-property: background-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .np-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .np-btn--ghost {
+      background: var(--surface-hero);
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-border);
+    }
+
+    .np-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .np-title {
+      font-size: 0.79rem;
+      font-weight: 660;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .np-sub {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Unified Soundtrack input actions inside Sound tab */
+    .soundtrack-unified-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .soundtrack-unified-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-find--secondary {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border: 1px solid var(--border-input);
+      box-shadow: none;
+    }
+
+    /* ============================================================
+       AI SETUP MODAL (Step-by-step Gemini API Key Guide)
+       ============================================================ */
+    .modal--setup {
+      width: min(480px, calc(100vw - 28px));
+    }
+
+    .setup-steps {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .setup-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .setup-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 760;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .setup-step a {
+      color: var(--accent);
+      font-weight: 680;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .setup-privacy-note {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-subtle);
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .key-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .setup-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .setup-status {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .setup-status.is-ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .setup-status.is-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .setup-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .setup-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       INTERACTIVE SPOTLIGHT WALKTHROUGH TOUR
+       ============================================================ */
+    .tour-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: auto;
+    }
+
+    .tour-layer[hidden] {
+      display: none;
+    }
+
+    .tour-spotlight {
+      position: fixed;
+      border-radius: 22px;
+      box-shadow: 0 0 0 9999px oklch(0.12 0.015 40 / 0.56);
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      z-index: 71;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .tour-spotlight {
+        transition-property: transform, opacity;
+        transition-duration: 240ms;
+        transition-timing-function: var(--ease-out);
+      }
+    }
+
+    .tour-card {
+      position: fixed;
+      z-index: 72;
+      width: min(350px, calc(100vw - 24px));
+      background: var(--surface-hero);
+      border: 1px solid transparent;
+      border-radius: 20px;
+      box-shadow: var(--shadow-overlay);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tour-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tour-step-pill {
+      font-size: 0.71rem;
+      font-weight: 740;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .tour-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .tour-body {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .tour-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .tour-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tour-replay-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
     }
 
     .col-left, .col-right {
@@ -2798,6 +3220,30 @@
         background: var(--danger-soft);
         color: var(--danger);
       }
+
+      .panel-tab:hover:not(.is-active) {
+        color: var(--ink);
+        background: var(--surface-hover);
+      }
+
+      .np-btn:hover {
+        background: var(--accent-hover);
+      }
+
+      .np-btn--ghost:hover {
+        background: var(--surface-hover);
+        color: var(--ink);
+      }
+
+      .btn-find--secondary:hover:not(:disabled) {
+        background: var(--surface-hover);
+      }
+
+      .icon-btn--ai-ready:hover {
+        background: var(--success-soft);
+        color: var(--success);
+        box-shadow: var(--shadow-border);
+      }
     }
 
     /* ============================================================
@@ -2889,22 +3335,9 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="btn-notify" class="icon-btn pressable" type="button" title="Toggle desktop notifications" aria-pressed="false">
-          <span class="icon-swap" aria-hidden="true">
-            <span class="icon-swap-layer is-shown" id="notify-icon-off">
-              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-              </svg>
-            </span>
-            <span class="icon-swap-layer is-hidden" id="notify-icon-on">
-              <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none"></path>
-              </svg>
-            </span>
-          </span>
-          <span class="btn-label" id="notify-label">Alerts</span>
+        <button id="btn-ai-setup" class="icon-btn pressable" type="button" title="Set up free Gemini API key for AI Focus Coach">
+          <span class="ai-status-dot" aria-hidden="true"></span>
+          <span class="btn-label" id="ai-setup-label">AI Setup</span>
         </button>
 
         <button id="btn-theme" class="icon-btn pressable" type="button" title="Toggle Cozy Dark mode" aria-pressed="false">
@@ -2931,7 +3364,24 @@
           <span class="btn-label" id="theme-label">Cozy Dark</span>
         </button>
 
-        <button id="btn-shortcuts" class="icon-btn icon-btn--square pressable" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+        <button id="btn-notify" class="icon-btn icon-btn--square pressable" type="button" title="Toggle desktop notifications" aria-label="Toggle desktop notifications" aria-pressed="false">
+          <span class="icon-swap" aria-hidden="true">
+            <span class="icon-swap-layer is-shown" id="notify-icon-off">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </span>
+            <span class="icon-swap-layer is-hidden" id="notify-icon-on">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <button id="btn-shortcuts" class="icon-btn icon-btn--square pressable" type="button" title="Help, Shortcuts &amp; Guided Tour (?)" aria-label="Help, shortcuts, and guided tour">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -2939,7 +3389,7 @@
           </svg>
         </button>
 
-        <button id="btn-settings" class="icon-btn pressable" type="button" title="Timer & audio settings">
+        <button id="btn-settings" class="icon-btn pressable" type="button" title="Timer &amp; audio settings">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="21" x2="4" y2="14"></line>
             <line x1="4" y1="10" x2="4" y2="3"></line>
@@ -2958,9 +3408,9 @@
 
     <!-- Main 2-Column Workspace -->
     <main class="workspace">
-      <!-- LEFT COLUMN (Stagger 2): Timer Hero + Ambient Mini-Mixer -->
+      <!-- LEFT COLUMN (Stagger 2): Timer Hero + Compact Distraction Parking Lot -->
       <div class="col-left stagger-in stagger-2">
-        <section class="card card--hero timer-card" aria-label="Pomodoro timer">
+        <section class="card card--hero timer-card" id="timer-hero-card" aria-label="Pomodoro timer">
           <div class="phase-tabs" id="phase-tabs" role="tablist" aria-label="Timer phases">
             <button class="phase-tab is-active" role="tab" aria-selected="true" data-phase-btn="focus" type="button">Focus</button>
             <button class="phase-tab" role="tab" aria-selected="false" data-phase-btn="short" type="button">Short Break</button>
@@ -2996,7 +3446,7 @@
 
           <button class="active-task-pill is-empty pressable" id="active-task-pill" type="button" title="Jump to focus tasks">
             <span class="active-task-dot" aria-hidden="true"></span>
-            <span class="active-task-name" id="active-task-label">Pick a task to focus on</span>
+            <span class="active-task-name" id="active-task-label">Pick a sprint or task to focus on</span>
           </button>
 
           <div class="timer-controls">
@@ -3031,10 +3481,30 @@
               </svg>
             </button>
           </div>
+
+          <!-- Slim Now Playing Mini-Bar (only shown when soundtrack or ambience is active) -->
+          <div class="now-playing-bar" id="now-playing-bar" hidden>
+            <button id="btn-np-play" class="np-btn pressable" type="button" aria-label="Play or pause audio">
+              <svg id="np-play-svg" class="play-triangle-nudge" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </button>
+            <button id="btn-np-next" class="np-btn np-btn--ghost pressable" type="button" aria-label="Next track" hidden>
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+            </button>
+            <div class="np-info">
+              <span class="np-title" id="np-title">Soundtrack</span>
+              <span class="np-sub" id="np-sub">Playing</span>
+            </div>
+            <button id="btn-np-open-sound" class="text-link-btn pressable" type="button">Sound</button>
+          </div>
         </section>
 
         <!-- Distraction Parking Lot (AI Triage) -->
-        <section class="card parking-card" aria-label="Distraction Parking Lot">
+        <section class="card parking-card" id="parking-card" aria-label="Distraction Parking Lot">
           <div class="section-head">
             <div class="section-title">
               <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3074,229 +3544,253 @@
             </div>
           </div>
         </section>
-
-        <!-- Ambient Mini-Mixer -->
-        <section class="card ambient-card" aria-label="Ambient sound mixer">
-          <div class="section-head">
-            <div class="section-title">
-              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18V5l12-2v13"></path>
-                <circle cx="6" cy="18" r="3"></circle>
-                <circle cx="18" cy="16" r="3"></circle>
-              </svg>
-              <span>Ambient Mixer</span>
-            </div>
-            <div class="ambient-head-actions">
-              <button id="btn-focus-only" class="pill-toggle pressable is-on" type="button" title="Automatically fade ambient sound in during Focus and out during breaks or pauses" aria-pressed="true">
-                <span class="dot" aria-hidden="true"></span>
-                <span>Focus only</span>
-              </button>
-              <button id="btn-mute-ambient" class="pill-toggle pressable" type="button" title="Mute/unmute all ambient layers (M)" aria-pressed="false">
-                <span id="mute-label">Sound On</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="mixer-grid" id="mixer-grid"></div>
-
-          <div class="ambient-footnote">
-            <span id="ambient-status">Toggle any layers to blend your cozy study backdrop.</span>
-          </div>
-        </section>
       </div>
 
-      <!-- RIGHT COLUMN (Stagger 3): Daily Stats + Task List -->
+      <!-- RIGHT COLUMN (Stagger 3): Calm Tabbed Workspace (Plan / Rhythm / Sound) -->
       <div class="col-right stagger-in stagger-3">
-        <section class="card stats-card" aria-label="Daily progress">
-          <div class="section-head">
-            <div class="section-title">
-              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20V10"></path>
-                <path d="M18 20V4"></path>
-                <path d="M6 20v-4"></path>
-              </svg>
-              <span>Today's Rhythm</span>
-            </div>
-            <span class="stats-date" id="today-date-label"></span>
-          </div>
-
-          <div class="stats-metrics">
-            <div class="metric-box">
-              <span class="metric-value" id="stat-pomos">0</span>
-              <span class="metric-label">Pomodoros</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-value" id="stat-minutes">0m</span>
-              <span class="metric-label">Focused</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-value" id="stat-goal-pct">0%</span>
-              <span class="metric-label">Daily Goal</span>
+        <section class="card right-panel-card" id="right-panel-card" aria-label="Workspace tools">
+          <div class="panel-tabs" id="panel-tabs" role="tablist" aria-label="Workspace views">
+            <button class="panel-tab is-active" role="tab" aria-selected="true" aria-controls="panel-plan" data-panel-tab="plan" type="button">Plan</button>
+            <button class="panel-tab" role="tab" aria-selected="false" aria-controls="panel-rhythm" data-panel-tab="rhythm" type="button">Rhythm</button>
+            <button class="panel-tab" role="tab" aria-selected="false" aria-controls="panel-sound" data-panel-tab="sound" type="button">
+              <span>Sound</span>
+              <span class="tab-badge-dot" id="sound-tab-dot" aria-hidden="true"></span>
+            </button>
+            <div class="panel-tabs-active" id="panel-tabs-active" aria-hidden="true">
+              <span class="panel-tab-copy">Plan</span>
+              <span class="panel-tab-copy">Rhythm</span>
+              <span class="panel-tab-copy">
+                <span>Sound</span>
+                <span class="tab-badge-dot" id="sound-tab-dot-copy"></span>
+              </span>
             </div>
           </div>
 
-          <div class="progress-rows">
-            <div class="cycle-row">
-              <span id="cycle-label">Cycle 0 of 4 toward Long Break</span>
-              <div class="cycle-dots" id="cycle-dots" aria-hidden="true"></div>
-            </div>
-
-            <div class="goal-bar-wrap">
-              <div class="goal-bar-head">
-                <span>Daily target</span>
-                <span id="goal-fraction">0 / 8 sessions</span>
+          <!-- TAB 1: Plan & Tasks (AI Sprint Breakdown + Focus Tasks) -->
+          <div class="tab-panel" id="panel-plan" role="tabpanel">
+            <div class="panel-subsection">
+              <div class="section-head">
+                <div class="section-title">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span>AI Sprint Breakdown</span>
+                </div>
+                <button id="btn-clear-sprints" class="text-link-btn pressable" type="button" hidden>Clear sprints</button>
               </div>
-              <div class="goal-track" role="progressbar" id="goal-progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
-                <div class="goal-fill" id="goal-fill"></div>
+
+              <form class="sprint-form" id="sprint-form">
+                <input id="sprint-goal-input" class="task-input" type="text" maxlength="160" placeholder="Break down a big goal (e.g., finish lab report)" autocomplete="off" aria-label="Big goal to break into sprints" />
+                <button id="btn-sprint-go" class="btn-add pressable" type="submit">Break Down</button>
+              </form>
+
+              <div class="sprint-status" id="sprint-status" aria-live="polite" hidden></div>
+              <ul class="sprint-queue" id="sprint-queue" aria-label="Sprint queue" hidden></ul>
+            </div>
+
+            <div class="sprint-divider" aria-hidden="true"></div>
+
+            <div class="panel-subsection">
+              <div class="section-head">
+                <div class="section-title">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  <span>Focus Tasks</span>
+                </div>
+                <div class="ambient-head-actions">
+                  <button id="btn-open-debrief" class="text-link-btn pressable" type="button" title="Open Focus Debrief">Debrief</button>
+                  <button id="btn-clear-completed" class="text-link-btn pressable" type="button" hidden>Clear completed</button>
+                </div>
+              </div>
+
+              <form class="task-form" id="task-form">
+                <input id="task-title-input" class="task-input" type="text" maxlength="120" placeholder="Add a cozy task..." autocomplete="off" aria-label="New task title" />
+                <div class="est-stepper" title="Estimated Pomodoros">
+                  <button class="est-btn pressable" id="est-dec" type="button" aria-label="Decrease estimated Pomodoros">−</button>
+                  <span class="est-val" id="est-val">1</span>
+                  <button class="est-btn pressable" id="est-inc" type="button" aria-label="Increase estimated Pomodoros">+</button>
+                </div>
+                <button class="btn-add pressable" type="submit">Add</button>
+              </form>
+
+              <ul class="task-list" id="task-list" aria-label="Task list"></ul>
+
+              <div class="tasks-footer">
+                <span id="tasks-summary">No tasks yet</span>
+                <span>Click a task to focus on it</span>
               </div>
             </div>
           </div>
-        </section>
 
-        <!-- Task List & AI Sprint Queue Card -->
-        <section class="card tasks-card" aria-label="Focus tasks and AI sprint queue">
-          <div class="section-head">
-            <div class="section-title">
-              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-              <span>AI Sprint Breakdown</span>
+          <!-- TAB 2: Today's Rhythm -->
+          <div class="tab-panel" id="panel-rhythm" role="tabpanel" hidden>
+            <div class="panel-subsection">
+              <div class="section-head">
+                <div class="section-title">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20V10"></path>
+                    <path d="M18 20V4"></path>
+                    <path d="M6 20v-4"></path>
+                  </svg>
+                  <span>Today's Rhythm</span>
+                </div>
+                <span class="stats-date" id="today-date-label"></span>
+              </div>
+
+              <div class="stats-metrics">
+                <div class="metric-box">
+                  <span class="metric-value" id="stat-pomos">0</span>
+                  <span class="metric-label">Pomodoros</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-value" id="stat-minutes">0m</span>
+                  <span class="metric-label">Focused</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-value" id="stat-goal-pct">0%</span>
+                  <span class="metric-label">Daily Goal</span>
+                </div>
+              </div>
+
+              <div class="progress-rows">
+                <div class="cycle-row">
+                  <span id="cycle-label">Cycle 0 of 4 toward Long Break</span>
+                  <div class="cycle-dots" id="cycle-dots" aria-hidden="true"></div>
+                </div>
+
+                <div class="goal-bar-wrap">
+                  <div class="goal-bar-head">
+                    <span>Daily target</span>
+                    <span id="goal-fraction">0 / 8 sessions</span>
+                  </div>
+                  <div class="goal-track" role="progressbar" id="goal-progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+                    <div class="goal-fill" id="goal-fill"></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <button id="btn-clear-sprints" class="text-link-btn pressable" type="button" hidden>Clear sprints</button>
           </div>
 
-          <form class="sprint-form" id="sprint-form">
-            <input id="sprint-goal-input" class="task-input" type="text" maxlength="160" placeholder="Break down a big goal (e.g., finish lab report)" autocomplete="off" aria-label="Big goal to break into sprints" />
-            <button id="btn-sprint-go" class="btn-add pressable" type="submit">Break Down</button>
-          </form>
+          <!-- TAB 3: Sound (Unified Focus Soundtrack + Ambient Mixer) -->
+          <div class="tab-panel" id="panel-sound" role="tabpanel" hidden>
+            <!-- Focus Soundtrack (Unified Smart Input + Presets + Player) -->
+            <div class="panel-subsection">
+              <div class="section-head">
+                <div class="section-title">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+                    <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                  </svg>
+                  <span>Focus Soundtrack</span>
+                </div>
+                <button type="button" id="btn-st-autopause" class="pill-toggle pressable is-on" title="Automatically pause soundtrack when the timer pauses or finishes" aria-pressed="true">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>Auto-pause</span>
+                </button>
+              </div>
 
-          <div class="sprint-status" id="sprint-status" aria-live="polite" hidden></div>
-          <ul class="sprint-queue" id="sprint-queue" aria-label="Sprint queue" hidden></ul>
+              <div class="soundtrack-presets" role="group" aria-label="Quick soundtrack presets">
+                <button type="button" class="preset-pill pressable" data-st-preset="deep-focus">Deep Focus</button>
+                <button type="button" class="preset-pill pressable" data-st-preset="lofi-chill">Lo-Fi Chill</button>
+                <button type="button" class="preset-pill pressable" data-st-preset="energetic">Energetic</button>
+              </div>
 
-          <div class="sprint-divider" aria-hidden="true"></div>
+              <form class="soundtrack-unified-form" id="st-unified-form">
+                <input id="st-unified-input" class="soundtrack-input" type="text" maxlength="200" placeholder="Describe your task or vibe (e.g., studying calculus, calm lo-fi)..." autocomplete="off" aria-label="Describe your task or music vibe" />
+                <div class="soundtrack-unified-actions">
+                  <button id="btn-match-vibe" class="btn-find pressable" type="button" style="flex:1;">Match Vibe (AI)</button>
+                  <button id="btn-st-find" class="btn-find btn-find--secondary pressable" type="submit" style="flex:1;">Direct Search</button>
+                </div>
+              </form>
 
-          <div class="section-head">
-            <div class="section-title">
-              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 11l3 3L22 4"></path>
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-              </svg>
-              <span>Focus Tasks</span>
+              <div class="vibe-banner" id="vibe-banner" hidden>
+                <span class="vibe-reason" id="vibe-reason"></span>
+                <div class="vibe-pills" id="vibe-pills"></div>
+              </div>
+
+              <div class="soundtrack-player" aria-live="polite">
+                <button id="btn-st-play" class="st-play-btn pressable" type="button" title="Play or pause soundtrack" aria-label="Play soundtrack">
+                  <span class="icon-swap" aria-hidden="true">
+                    <span class="icon-swap-layer is-shown" id="st-icon-play">
+                      <svg class="play-triangle-nudge" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                      </svg>
+                    </span>
+                    <span class="icon-swap-layer is-hidden" id="st-icon-pause">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
+                        <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+
+                <button id="btn-st-next" class="st-next-btn pressable" type="button" title="Next track" aria-label="Next track" disabled>
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                    <line x1="19" y1="5" x2="19" y2="19"></line>
+                  </svg>
+                </button>
+
+                <div class="st-track-info">
+                  <div class="st-track-row">
+                    <span class="st-track-title" id="st-track-title">Pick a preset or search a vibe</span>
+                    <span class="st-track-meta" id="st-track-meta">Instrumental</span>
+                  </div>
+                  <div class="st-progress-track" id="st-progress-track" title="Seek track">
+                    <div class="st-progress-fill" id="st-progress-fill"></div>
+                  </div>
+                </div>
+
+                <div class="st-volume-wrap" title="Soundtrack volume">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <input id="st-volume" class="cozy-range" type="range" min="0" max="100" value="65" aria-label="Focus soundtrack volume" />
+                </div>
+              </div>
+
+              <audio id="soundtrack-audio" preload="none"></audio>
             </div>
-            <div class="ambient-head-actions">
-              <button id="btn-open-debrief" class="text-link-btn pressable" type="button" title="Open Focus Debrief">Debrief</button>
-              <button id="btn-clear-completed" class="text-link-btn pressable" type="button" hidden>Clear completed</button>
+
+            <div class="sprint-divider" aria-hidden="true"></div>
+
+            <!-- Ambient Mini-Mixer -->
+            <div class="panel-subsection">
+              <div class="section-head">
+                <div class="section-title">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                  <span>Ambient Mixer</span>
+                </div>
+                <div class="ambient-head-actions">
+                  <button id="btn-focus-only" class="pill-toggle pressable is-on" type="button" title="Automatically fade ambient sound in during Focus and out during breaks or pauses" aria-pressed="true">
+                    <span class="dot" aria-hidden="true"></span>
+                    <span>Focus only</span>
+                  </button>
+                  <button id="btn-mute-ambient" class="pill-toggle pressable" type="button" title="Mute/unmute all ambient layers (M)" aria-pressed="false">
+                    <span id="mute-label">Sound On</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mixer-grid" id="mixer-grid"></div>
+
+              <div class="ambient-footnote">
+                <span id="ambient-status">Toggle any layers to blend your cozy study backdrop.</span>
+              </div>
             </div>
-          </div>
-
-          <form class="task-form" id="task-form">
-            <input id="task-title-input" class="task-input" type="text" maxlength="120" placeholder="Add a cozy task..." autocomplete="off" aria-label="New task title" />
-            <div class="est-stepper" title="Estimated Pomodoros">
-              <button class="est-btn pressable" id="est-dec" type="button" aria-label="Decrease estimated Pomodoros">−</button>
-              <span class="est-val" id="est-val">1</span>
-              <button class="est-btn pressable" id="est-inc" type="button" aria-label="Increase estimated Pomodoros">+</button>
-            </div>
-            <button class="btn-add pressable" type="submit">Add</button>
-          </form>
-
-          <ul class="task-list" id="task-list" aria-label="Task list"></ul>
-
-          <div class="tasks-footer">
-            <span id="tasks-summary">No tasks yet</span>
-            <span>Click a task to focus on it</span>
           </div>
         </section>
       </div>
     </main>
-
-    <!-- Focus Soundtrack Bar (SoundFreely API) -->
-    <section class="card soundtrack-card stagger-in stagger-3" aria-label="Focus Soundtrack">
-      <div class="soundtrack-top">
-        <div class="section-title">
-          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
-            <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-          </svg>
-          <span>Focus Soundtrack</span>
-        </div>
-
-        <div class="soundtrack-presets" role="group" aria-label="Quick soundtrack presets">
-          <button type="button" class="preset-pill pressable" data-st-preset="deep-focus">Deep Focus</button>
-          <button type="button" class="preset-pill pressable" data-st-preset="lofi-chill">Lo-Fi Chill</button>
-          <button type="button" class="preset-pill pressable" data-st-preset="energetic">Energetic</button>
-          <button type="button" id="btn-st-autopause" class="pill-toggle pressable is-on" title="Automatically pause soundtrack when the timer pauses or finishes" aria-pressed="true">
-            <span class="dot" aria-hidden="true"></span>
-            <span>Auto-pause</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="soundtrack-main">
-        <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
-          <form class="vibe-checker-row" id="vibe-form">
-            <input id="vibe-task-input" class="soundtrack-input" type="text" maxlength="160" placeholder="What are you working on?" autocomplete="off" aria-label="What are you working on for AI vibe matching" />
-            <button id="btn-match-vibe" class="btn-find pressable" type="submit">Match Vibe</button>
-          </form>
-          <form class="soundtrack-form" id="st-form">
-            <input id="st-brief-input" class="soundtrack-input" type="text" maxlength="200" placeholder="Or type a vibe (e.g., calm lo-fi no vocals)" autocomplete="off" aria-label="Describe a focus music vibe" />
-            <button id="btn-st-find" class="btn-find pressable" type="submit">Find</button>
-          </form>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
-          <div class="vibe-banner" id="vibe-banner" hidden>
-            <span class="vibe-reason" id="vibe-reason"></span>
-            <div class="vibe-pills" id="vibe-pills"></div>
-          </div>
-
-          <div class="soundtrack-player" aria-live="polite">
-          <button id="btn-st-play" class="st-play-btn pressable" type="button" title="Play or pause soundtrack" aria-label="Play soundtrack">
-            <span class="icon-swap" aria-hidden="true">
-              <span class="icon-swap-layer is-shown" id="st-icon-play">
-                <svg class="play-triangle-nudge" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                </svg>
-              </span>
-              <span class="icon-swap-layer is-hidden" id="st-icon-pause">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
-                  <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
-                </svg>
-              </span>
-            </span>
-          </button>
-
-          <button id="btn-st-next" class="st-next-btn pressable" type="button" title="Next track" aria-label="Next track" disabled>
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="5 4 15 12 5 20 5 4"></polygon>
-              <line x1="19" y1="5" x2="19" y2="19"></line>
-            </svg>
-          </button>
-
-          <div class="st-track-info">
-            <div class="st-track-row">
-              <span class="st-track-title" id="st-track-title">Pick a preset or type a vibe</span>
-              <span class="st-track-meta" id="st-track-meta">Instrumental</span>
-            </div>
-            <div class="st-progress-track" id="st-progress-track" title="Seek track">
-              <div class="st-progress-fill" id="st-progress-fill"></div>
-            </div>
-          </div>
-
-          <div class="st-volume-wrap" title="Soundtrack volume">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
-            <input id="st-volume" class="cozy-range" type="range" min="0" max="100" value="65" aria-label="Focus soundtrack volume" />
-          </div>
-        </div>
-        </div>
-      </div>
-
-      <audio id="soundtrack-audio" preload="none"></audio>
-    </section>
 
     <footer class="app-footer">
       <span>Music by SoundFreely — <a href="https://soundfreely.com" target="_blank" rel="noopener noreferrer">soundfreely.com</a></span>
@@ -3414,7 +3908,10 @@
           <label for="set-gemini-key">Gemini API Key (saved locally in browser)</label>
           <input id="set-gemini-key" class="api-key-input" type="password" autocomplete="off" placeholder="AIza..." />
         </div>
-        <span class="setting-row-desc" id="gemini-model-caption">Model: gemini-3.5-flash-lite · Powers Sprint Breakdown, Parking Lot Triage, Debrief &amp; Vibe Matcher</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="setting-row-desc" id="gemini-model-caption">Model: gemini-3.5-flash-lite</span>
+          <button id="btn-open-ai-guide" class="text-link-btn pressable" type="button">Setup Guide &amp; Test Key</button>
+        </div>
       </div>
 
       <!-- Stats Reset -->
@@ -3445,6 +3942,87 @@
       <div class="shortcut-row"><span>Adjust dial handle (focused)</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
       <div class="shortcut-row"><span>Toggle this help</span><kbd>?</kbd></div>
       <div class="shortcut-row"><span>Close drawers or edits</span><kbd>Esc</kbd></div>
+    </div>
+    <div class="tour-replay-row">
+      <span>Want a quick walkthrough?</span>
+      <button id="btn-replay-tour" class="pill-toggle pressable is-on" type="button">Replay Guided Tour</button>
+    </div>
+  </div>
+
+  <!-- Guided Gemini API Key Setup Modal -->
+  <div class="modal modal--setup" id="ai-setup-modal" role="dialog" aria-modal="true" aria-labelledby="ai-setup-title" aria-hidden="true">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <h2 class="drawer-title" id="ai-setup-title" style="margin:0;">Connect Gemini AI</h2>
+        <span class="ai-badge">Optional · Free Tier</span>
+      </div>
+      <button id="btn-close-ai-setup" class="icon-btn icon-btn--square pressable" type="button" aria-label="Close AI setup">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <ol class="setup-steps">
+      <li class="setup-step">
+        <span class="setup-step-num" aria-hidden="true">1</span>
+        <span>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and sign in with a Google account.</span>
+      </li>
+      <li class="setup-step">
+        <span class="setup-step-num" aria-hidden="true">2</span>
+        <span>Click <strong>Create API key</strong> (free tier available for personal use).</span>
+      </li>
+      <li class="setup-step">
+        <span class="setup-step-num" aria-hidden="true">3</span>
+        <span>Paste your key below and click <strong>Test &amp; Save Key</strong>.</span>
+      </li>
+    </ol>
+
+    <div class="setup-privacy-note">
+      <strong>Privacy:</strong> Your key is stored only in this browser's <code>localStorage</code> and sent directly to Google's Gemini API. Without a key, the timer, manual tasks, parking lot, SoundFreely presets, and ambient mixer still work 100%.
+    </div>
+
+    <form id="ai-setup-form">
+      <div class="key-input-wrap">
+        <input id="ai-key-input" class="api-key-input" type="password" autocomplete="off" placeholder="Paste Gemini API key (AIza...)" aria-label="Gemini API key" />
+        <button id="btn-toggle-key-vis" class="pill-toggle pressable" type="button" aria-pressed="false">Show</button>
+      </div>
+
+      <div class="setup-meta-row">
+        <span id="ai-setup-model-label">Model: gemini-3.5-flash-lite</span>
+        <button id="btn-clear-ai-key" class="text-link-btn pressable" type="button" hidden>Remove saved key</button>
+      </div>
+
+      <div class="setup-status" id="ai-setup-status" aria-live="polite" hidden></div>
+
+      <div class="setup-actions">
+        <button id="btn-save-key-only" class="text-link-btn pressable" type="button">Save without testing</button>
+        <div class="setup-actions-right">
+          <button id="btn-cancel-ai-setup" class="pill-toggle pressable" type="button">Not now</button>
+          <button id="btn-test-save-key" class="btn-add pressable" type="submit">Test &amp; Save Key</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Interactive 5-Step Spotlight Walkthrough -->
+  <div class="tour-layer" id="tour-layer" role="dialog" aria-modal="true" aria-labelledby="tour-title" hidden>
+    <div class="tour-spotlight" id="tour-spotlight" aria-hidden="true"></div>
+    <div class="tour-card" id="tour-card">
+      <div class="tour-card-head">
+        <span class="tour-step-pill" id="tour-step-pill">Step 1 of 5</span>
+        <button id="btn-tour-skip" class="text-link-btn pressable" type="button">Skip tour</button>
+      </div>
+      <h3 class="tour-title" id="tour-title"></h3>
+      <p class="tour-body" id="tour-body"></p>
+      <div class="tour-footer">
+        <button id="btn-tour-setup-key" class="pill-toggle pressable is-on" type="button" hidden>Set Up Key Now</button>
+        <div class="tour-nav" style="margin-left:auto;">
+          <button id="btn-tour-back" class="pill-toggle pressable" type="button">Back</button>
+          <button id="btn-tour-next" class="btn-add pressable" type="button">Next</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3506,6 +4084,7 @@
          CONSTANTS & DEFAULT STATE
          ============================================================ */
       const STORAGE_KEY = "hearth_pomodoro_v1";
+      const TOUR_SEEN_KEY = "hearth_tour_seen_v1";
       const GEMINI_MODEL = 'gemini-3.5-flash-lite';
       const GEMINI_KEY_STORAGE_KEYS = ["gemini_api_key", "GEMINI_API_KEY", "hearth_gemini_api_key"];
       const RING_R = 112;
@@ -3571,6 +4150,7 @@
             notificationsEnabled: false
           },
           theme: "light",
+          activeRightTab: "plan",
           ambient: {
             focusOnly: true,
             muted: false,
@@ -3637,6 +4217,7 @@
           def.settings.notificationsEnabled = Boolean(s.notificationsEnabled);
 
           def.theme = parsed.theme === "dark" ? "dark" : "light";
+          def.activeRightTab = ["plan", "rhythm", "sound"].includes(parsed.activeRightTab) ? parsed.activeRightTab : "plan";
 
           if (parsed.ambient && typeof parsed.ambient === "object") {
             def.ambient.focusOnly = parsed.ambient.focusOnly !== false;
@@ -3770,16 +4351,37 @@
 
       const els = {
         favicon: $("dynamic-favicon"),
+        btnAiSetup: $("btn-ai-setup"),
+        aiSetupLabel: $("ai-setup-label"),
         btnNotify: $("btn-notify"),
         notifyIconOff: $("notify-icon-off"),
         notifyIconOn: $("notify-icon-on"),
-        notifyLabel: $("notify-label"),
         btnTheme: $("btn-theme"),
         themeIconMoon: $("theme-icon-moon"),
         themeIconSun: $("theme-icon-sun"),
         themeLabel: $("theme-label"),
         btnShortcuts: $("btn-shortcuts"),
         btnSettings: $("btn-settings"),
+
+        timerHeroCard: $("timer-hero-card"),
+        parkingCard: $("parking-card"),
+        rightPanelCard: $("right-panel-card"),
+        panelTabs: $("panel-tabs"),
+        panelTabsActive: $("panel-tabs-active"),
+        panelTabBtns: Array.from(document.querySelectorAll("[data-panel-tab]")),
+        panelPlan: $("panel-plan"),
+        panelRhythm: $("panel-rhythm"),
+        panelSound: $("panel-sound"),
+        soundTabDot: $("sound-tab-dot"),
+        soundTabDotCopy: $("sound-tab-dot-copy"),
+
+        nowPlayingBar: $("now-playing-bar"),
+        btnNpPlay: $("btn-np-play"),
+        npPlaySvg: $("np-play-svg"),
+        btnNpNext: $("btn-np-next"),
+        npTitle: $("np-title"),
+        npSub: $("np-sub"),
+        btnNpOpenSound: $("btn-np-open-sound"),
 
         phaseTabs: $("phase-tabs"),
         phaseTabsActive: $("phase-tabs-active"),
@@ -3814,11 +4416,9 @@
         mixerGrid: $("mixer-grid"),
         ambientStatus: $("ambient-status"),
 
-        stForm: $("st-form"),
-        stBriefInput: $("st-brief-input"),
+        stUnifiedForm: $("st-unified-form"),
+        stUnifiedInput: $("st-unified-input"),
         btnStFind: $("btn-st-find"),
-        vibeForm: $("vibe-form"),
-        vibeTaskInput: $("vibe-task-input"),
         btnMatchVibe: $("btn-match-vibe"),
         vibeBanner: $("vibe-banner"),
         vibeReason: $("vibe-reason"),
@@ -3871,6 +4471,31 @@
 
         setGeminiKey: $("set-gemini-key"),
         geminiModelCaption: $("gemini-model-caption"),
+        btnOpenAiGuide: $("btn-open-ai-guide"),
+        btnReplayTour: $("btn-replay-tour"),
+
+        aiSetupModal: $("ai-setup-modal"),
+        btnCloseAiSetup: $("btn-close-ai-setup"),
+        aiSetupForm: $("ai-setup-form"),
+        aiKeyInput: $("ai-key-input"),
+        btnToggleKeyVis: $("btn-toggle-key-vis"),
+        aiSetupModelLabel: $("ai-setup-model-label"),
+        btnClearAiKey: $("btn-clear-ai-key"),
+        aiSetupStatus: $("ai-setup-status"),
+        btnSaveKeyOnly: $("btn-save-key-only"),
+        btnCancelAiSetup: $("btn-cancel-ai-setup"),
+        btnTestSaveKey: $("btn-test-save-key"),
+
+        tourLayer: $("tour-layer"),
+        tourSpotlight: $("tour-spotlight"),
+        tourCard: $("tour-card"),
+        tourStepPill: $("tour-step-pill"),
+        btnTourSkip: $("btn-tour-skip"),
+        tourTitle: $("tour-title"),
+        tourBody: $("tour-body"),
+        btnTourSetupKey: $("btn-tour-setup-key"),
+        btnTourBack: $("btn-tour-back"),
+        btnTourNext: $("btn-tour-next"),
 
         todayDateLabel: $("today-date-label"),
         statPomos: $("stat-pomos"),
@@ -4512,12 +5137,11 @@
         } catch (_) {}
       }
 
-      async function callGeminiJson({ prompt, responseSchema, signal }) {
-        const apiKey = getGeminiApiKey();
+      async function callGeminiJson({ prompt, responseSchema, signal, apiKeyOverride = null }) {
+        const apiKey = apiKeyOverride !== null ? String(apiKeyOverride).trim() : getGeminiApiKey();
         if (!apiKey) {
-          openSettings();
-          setTimeout(() => els.setGeminiKey.focus(), 60);
-          throw new Error("Add your Gemini API key in Settings first.");
+          openAiSetupModal("Connect your free Gemini API key to unlock AI Focus Coach features.");
+          throw new Error("Connect your Gemini API key to use this AI feature.");
         }
 
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -4731,7 +5355,7 @@
         function togglePlay() {
           if (loading) return;
           if (tracks.length === 0) {
-            fetchTracks(els.stBriefInput.value || state.soundtrack.brief, { autoPlay: true });
+            fetchTracks(els.stUnifiedInput.value || state.soundtrack.brief, { autoPlay: true });
             return;
           }
           pausedByTimer = false;
@@ -4839,8 +5463,8 @@
         async function matchVibeWithAI(taskText) {
           const cleaned = String(taskText || "").trim();
           if (!cleaned) {
-            showToast("Tell me what you're working on to match a vibe.");
-            els.vibeTaskInput.focus();
+            showToast("Describe your task or vibe first.");
+            els.stUnifiedInput.focus();
             return;
           }
 
@@ -4936,7 +5560,7 @@
 
             loading = false;
             els.btnMatchVibe.disabled = false;
-            els.btnMatchVibe.textContent = "Match Vibe";
+            els.btnMatchVibe.textContent = "Match Vibe (AI)";
 
             if (resolved.length === 0) {
               errorMsg = lastError ? lastError.message : "No matching tracks found for this vibe.";
@@ -4954,7 +5578,7 @@
             if (err && err.name === "AbortError") return;
             loading = false;
             els.btnMatchVibe.disabled = false;
-            els.btnMatchVibe.textContent = "Match Vibe";
+            els.btnMatchVibe.textContent = "Match Vibe (AI)";
             errorMsg = err && err.message ? err.message : "Could not match vibe.";
             renderSoundtrack();
             showToast(errorMsg);
@@ -5919,14 +6543,85 @@ Return:
           setIconSwap(els.themeIconMoon, els.themeIconSun);
         }
 
+        const hasKey = Boolean(getGeminiApiKey());
+        els.btnAiSetup.classList.toggle("icon-btn--ai-ready", hasKey);
+        els.aiSetupLabel.textContent = hasKey ? "AI Ready" : "AI Setup";
+        els.btnAiSetup.title = hasKey
+          ? `Gemini AI connected (${GEMINI_MODEL}) — click to manage key`
+          : "Set up free Gemini API key for AI Focus Coach";
+
         const notifyOn = state.settings.notificationsEnabled && notificationsSupported() && Notification.permission === "granted";
         els.btnNotify.classList.toggle("is-active", notifyOn);
         els.btnNotify.setAttribute("aria-pressed", String(notifyOn));
-        els.notifyLabel.textContent = notifyOn ? "Alerts On" : "Alerts";
+        els.btnNotify.title = notifyOn ? "Desktop alerts enabled (click to turn off)" : "Toggle desktop notifications";
         if (notifyOn) {
           setIconSwap(els.notifyIconOn, els.notifyIconOff);
         } else {
           setIconSwap(els.notifyIconOff, els.notifyIconOn);
+        }
+      }
+
+      function switchRightTab(tab) {
+        if (!["plan", "rhythm", "sound"].includes(tab)) return;
+        state.activeRightTab = tab;
+        saveState();
+        renderRightTabs();
+      }
+
+      function renderRightTabs() {
+        const order = ["plan", "rhythm", "sound"];
+        const idx = Math.max(0, order.indexOf(state.activeRightTab));
+        const leftPct = (idx * 33.3333).toFixed(4);
+        const rightPct = ((2 - idx) * 33.3333).toFixed(4);
+        els.panelTabsActive.style.clipPath = `inset(0 ${rightPct}% 0 ${leftPct}% round 999px)`;
+
+        els.panelTabBtns.forEach(btn => {
+          const active = btn.dataset.panelTab === state.activeRightTab;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        els.panelPlan.hidden = state.activeRightTab !== "plan";
+        els.panelRhythm.hidden = state.activeRightTab !== "rhythm";
+        els.panelSound.hidden = state.activeRightTab !== "sound";
+      }
+
+      function renderNowPlayingBar() {
+        const snap = Soundtrack.getSnapshot();
+        const enabledAmbient = AMBIENT_DEFS.filter(d => state.ambient.layers[d.id].enabled).map(d => d.name);
+        const ambientActive = enabledAmbient.length > 0 && !state.ambient.muted;
+        const audioActive = Boolean(snap.track) || ambientActive;
+
+        els.soundTabDot.classList.toggle("is-on", snap.playing || ambientActive);
+        els.soundTabDotCopy.classList.toggle("is-on", snap.playing || ambientActive);
+
+        if (!audioActive) {
+          els.nowPlayingBar.hidden = true;
+          return;
+        }
+
+        els.nowPlayingBar.hidden = false;
+        if (snap.track) {
+          els.npTitle.textContent = snap.track.title;
+          els.npSub.textContent = snap.playing
+            ? (enabledAmbient.length > 0 ? `Playing · + ${enabledAmbient.join(", ")}` : `Playing · ${snap.track.category}`)
+            : `Paused · ${snap.track.category}`;
+          els.btnNpNext.hidden = snap.tracks.length <= 1;
+          els.btnNpPlay.setAttribute("aria-label", snap.playing ? "Pause soundtrack" : "Play soundtrack");
+          els.npPlaySvg.classList.toggle("play-triangle-nudge", !snap.playing);
+          els.npPlaySvg.innerHTML = snap.playing
+            ? `<rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>`
+            : `<polygon points="6 4 20 12 6 20 6 4"></polygon>`;
+        } else {
+          // Ambient layers active without soundtrack
+          els.npTitle.textContent = enabledAmbient.join(" + ");
+          els.npSub.textContent = state.ambient.focusOnly && !(state.timer.phase === "focus" && state.timer.status === "running")
+            ? "Ambient armed for Focus"
+            : "Ambient playing";
+          els.btnNpNext.hidden = true;
+          els.btnNpPlay.setAttribute("aria-label", "Mute ambient");
+          els.npPlaySvg.classList.remove("play-triangle-nudge");
+          els.npPlaySvg.innerHTML = `<rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>`;
         }
       }
 
@@ -6053,6 +6748,7 @@ Return:
         } else {
           els.ambientStatus.textContent = `Playing: ${enabledNames.join(" + ")}`;
         }
+        renderNowPlayingBar();
       }
 
       function buildAmbientTiles() {
@@ -6329,13 +7025,13 @@ Return:
           btn.classList.toggle("is-active", btn.dataset.stPreset === state.soundtrack.preset);
         });
 
-        if (document.activeElement !== els.stBriefInput && els.stBriefInput.value !== state.soundtrack.brief) {
-          els.stBriefInput.value = state.soundtrack.brief;
+        if (document.activeElement !== els.stUnifiedInput && els.stUnifiedInput.value !== state.soundtrack.brief) {
+          els.stUnifiedInput.value = state.soundtrack.brief;
         }
 
         els.stVolume.value = String(Math.round(state.soundtrack.volume * 100));
         els.btnStFind.disabled = snap.loading;
-        els.btnStFind.textContent = snap.loading ? "Finding…" : "Find";
+        els.btnStFind.textContent = snap.loading ? "Searching…" : "Direct Search";
         els.btnStNext.disabled = snap.loading || snap.tracks.length <= 1;
 
         if (snap.playing) {
@@ -6384,9 +7080,10 @@ Return:
             ? `${tagStr}${formatTime(cur)} / ${formatTime(dur)}${countStr}`
             : `${snap.track.category}${countStr}`;
         } else {
-          els.stTrackTitle.textContent = "Pick a preset or type a vibe";
+          els.stTrackTitle.textContent = "Pick a preset or search a vibe";
           els.stTrackMeta.textContent = "Instrumental";
         }
+        renderNowPlayingBar();
       }
 
       function renderSprints() {
@@ -6466,6 +7163,7 @@ Return:
 
       function renderAll() {
         renderHeaderButtons();
+        renderRightTabs();
         renderTimer();
         renderStats();
         renderAmbient();
@@ -6508,6 +7206,237 @@ Return:
         els.btnCloseShortcuts.focus();
       }
 
+      /* ============================================================
+         AI SETUP MODAL (Guided Gemini Key Instructions + Test & Save)
+         ============================================================ */
+      function setAiSetupStatus(message, variant = "") {
+        if (!message) {
+          els.aiSetupStatus.hidden = true;
+          els.aiSetupStatus.textContent = "";
+          els.aiSetupStatus.className = "setup-status";
+          return;
+        }
+        els.aiSetupStatus.hidden = false;
+        els.aiSetupStatus.textContent = message;
+        els.aiSetupStatus.className = "setup-status" + (variant ? ` is-${variant}` : "");
+      }
+
+      function openAiSetupModal(optionalNote = "") {
+        closeModals();
+        const existing = getGeminiApiKey();
+        els.aiKeyInput.value = existing;
+        els.aiKeyInput.type = "password";
+        els.btnToggleKeyVis.textContent = "Show";
+        els.btnToggleKeyVis.setAttribute("aria-pressed", "false");
+        els.btnClearAiKey.hidden = !existing;
+        els.aiSetupModelLabel.textContent = `Model: ${GEMINI_MODEL}`;
+        els.btnTestSaveKey.disabled = false;
+        els.btnTestSaveKey.textContent = "Test & Save Key";
+
+        if (optionalNote) {
+          setAiSetupStatus(optionalNote);
+        } else if (existing) {
+          setAiSetupStatus("A Gemini API key is saved in this browser. Click Test & Save to verify it.", "ok");
+        } else {
+          setAiSetupStatus("");
+        }
+
+        els.backdrop.classList.add("is-open");
+        els.aiSetupModal.classList.add("is-open");
+        els.aiSetupModal.setAttribute("aria-hidden", "false");
+        setTimeout(() => els.aiKeyInput.focus(), 60);
+      }
+
+      async function testAndSaveGeminiKey() {
+        const candidate = els.aiKeyInput.value.trim();
+        if (!candidate) {
+          setAiSetupStatus("Paste your Gemini API key from Google AI Studio first.", "error");
+          els.aiKeyInput.focus();
+          return;
+        }
+
+        els.btnTestSaveKey.disabled = true;
+        els.btnTestSaveKey.textContent = "Testing…";
+        setAiSetupStatus(`Testing connection with ${GEMINI_MODEL}…`);
+
+        try {
+          const pingSchema = {
+            type: "OBJECT",
+            properties: { ok: { type: "BOOLEAN" } },
+            required: ["ok"]
+          };
+          await callGeminiJson({
+            prompt: 'Return JSON {"ok": true}.',
+            responseSchema: pingSchema,
+            apiKeyOverride: candidate
+          });
+
+          setGeminiApiKey(candidate);
+          renderHeaderButtons();
+          renderSettingsInputs();
+          els.btnClearAiKey.hidden = false;
+          setAiSetupStatus(`Connected! ${GEMINI_MODEL} is ready to use.`, "ok");
+          showToast("Gemini API key verified and saved!");
+        } catch (err) {
+          const msg = err && err.message ? err.message : "Could not verify key.";
+          setAiSetupStatus(`Connection failed: ${msg}`, "error");
+        } finally {
+          els.btnTestSaveKey.disabled = false;
+          els.btnTestSaveKey.textContent = "Test & Save Key";
+        }
+      }
+
+      /* ============================================================
+         INTERACTIVE 5-STEP SPOTLIGHT WALKTHROUGH TOUR
+         ============================================================ */
+      const Tour = (() => {
+        const STEPS = [
+          {
+            target: () => els.timerHeroCard,
+            tab: null,
+            title: "Your Focus Dial",
+            body: "Press Start (or Space) to begin. Switch between Focus and Breaks up top, or drag the circular handle directly to adjust this session from 1–60 minutes without changing your saved defaults."
+          },
+          {
+            target: () => els.rightPanelCard,
+            tab: "plan",
+            title: "Plan & AI Sprint Breakdown",
+            body: "Add manual tasks below, or type a big goal into AI Sprint Breakdown to split it into clickable micro-sprints that automatically set your timer."
+          },
+          {
+            target: () => els.parkingCard,
+            tab: null,
+            title: "Park Distractions Mid-Sprint",
+            body: "Random thought while focusing? Type it here and press Enter without stopping the timer. When your session hits 00:00 (or when you click Triage Now), AI sorts them into Quick Break, Defer, or Ignore."
+          },
+          {
+            target: () => els.rightPanelCard,
+            tab: "sound",
+            title: "Focus Soundtrack & Ambience",
+            body: "Pick an instant SoundFreely preset, match music to your task with AI, or layer Brown Noise, Rain, and Soft Tick. Once playing, a slim mini-bar stays tucked inside your timer."
+          },
+          {
+            target: () => els.btnAiSetup,
+            tab: "plan",
+            title: "Optional Free AI Setup",
+            body: "The timer, tasks, parking lot, music presets, and ambient mixer all work with zero setup. To unlock AI Sprints, Triage, Debrief, and Vibe Match, add a free Gemini key in 30 seconds.",
+            showSetupBtn: true
+          }
+        ];
+
+        let active = false;
+        let stepIdx = 0;
+
+        function markSeen() {
+          try { localStorage.setItem(TOUR_SEEN_KEY, "1"); } catch (_) {}
+        }
+
+        function isSeen() {
+          try { return localStorage.getItem(TOUR_SEEN_KEY) === "1"; } catch (_) { return false; }
+        }
+
+        function positionCurrentStep() {
+          if (!active) return;
+          const step = STEPS[stepIdx];
+          const el = step.target();
+          if (!el) return;
+
+          const rect = el.getBoundingClientRect();
+          const pad = 6;
+          const left = Math.max(6, rect.left - pad);
+          const top = Math.max(6, rect.top - pad);
+          const width = Math.min(window.innerWidth - 12, rect.width + pad * 2);
+          const height = Math.min(window.innerHeight - 12, rect.height + pad * 2);
+
+          els.tourSpotlight.style.left = `${left}px`;
+          els.tourSpotlight.style.top = `${top}px`;
+          els.tourSpotlight.style.width = `${width}px`;
+          els.tourSpotlight.style.height = `${height}px`;
+
+          // Measure card and position smartly below, above, or beside target inside viewport
+          const cardRect = els.tourCard.getBoundingClientRect();
+          const cardW = cardRect.width || 340;
+          const cardH = cardRect.height || 190;
+          const margin = 14;
+
+          let cardTop = top + height + margin;
+          if (cardTop + cardH > window.innerHeight - margin) {
+            cardTop = top - cardH - margin;
+          }
+          if (cardTop < margin) {
+            cardTop = Math.max(margin, window.innerHeight - cardH - margin);
+          }
+
+          let cardLeft = left + width / 2 - cardW / 2;
+          cardLeft = clamp(cardLeft, margin, Math.max(margin, window.innerWidth - cardW - margin));
+
+          els.tourCard.style.left = `${cardLeft}px`;
+          els.tourCard.style.top = `${cardTop}px`;
+        }
+
+        function renderStep() {
+          const step = STEPS[stepIdx];
+          if (step.tab && state.activeRightTab !== step.tab) {
+            switchRightTab(step.tab);
+          }
+
+          els.tourStepPill.textContent = `Step ${stepIdx + 1} of ${STEPS.length}`;
+          els.tourTitle.textContent = step.title;
+          els.tourBody.textContent = step.body;
+          els.btnTourBack.hidden = stepIdx === 0;
+          els.btnTourNext.textContent = stepIdx === STEPS.length - 1 ? "Done" : "Next";
+          els.btnTourSetupKey.hidden = !step.showSetupBtn;
+
+          const targetEl = step.target();
+          if (targetEl && typeof targetEl.scrollIntoView === "function") {
+            targetEl.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+          }
+
+          requestAnimationFrame(() => {
+            positionCurrentStep();
+            setTimeout(positionCurrentStep, 220);
+          });
+        }
+
+        function start(fromIndex = 0) {
+          closeModals();
+          active = true;
+          stepIdx = clamp(fromIndex, 0, STEPS.length - 1);
+          els.tourLayer.hidden = false;
+          renderStep();
+          els.btnTourNext.focus();
+        }
+
+        function stop() {
+          if (!active) return;
+          active = false;
+          markSeen();
+          els.tourLayer.hidden = true;
+        }
+
+        function next() {
+          if (stepIdx < STEPS.length - 1) {
+            stepIdx += 1;
+            renderStep();
+          } else {
+            stop();
+          }
+        }
+
+        function back() {
+          if (stepIdx > 0) {
+            stepIdx -= 1;
+            renderStep();
+          }
+        }
+
+        function isActive() {
+          return active;
+        }
+
+        return { start, stop, next, back, isActive, isSeen, positionCurrentStep };
+      })();
+
       function closeModals() {
         els.backdrop.classList.remove("is-open");
         els.settingsDrawer.classList.remove("is-open");
@@ -6516,12 +7445,16 @@ Return:
         els.shortcutsModal.setAttribute("aria-hidden", "true");
         els.debriefModal.classList.remove("is-open");
         els.debriefModal.setAttribute("aria-hidden", "true");
+        els.aiSetupModal.classList.remove("is-open");
+        els.aiSetupModal.setAttribute("aria-hidden", "true");
       }
 
       function isAnyModalOpen() {
-        return els.settingsDrawer.classList.contains("is-open") ||
+        return Tour.isActive() ||
+          els.settingsDrawer.classList.contains("is-open") ||
           els.shortcutsModal.classList.contains("is-open") ||
-          els.debriefModal.classList.contains("is-open");
+          els.debriefModal.classList.contains("is-open") ||
+          els.aiSetupModal.classList.contains("is-open");
       }
 
       /* ============================================================
@@ -6538,15 +7471,94 @@ Return:
           });
         });
 
+        els.btnAiSetup.addEventListener("click", () => openAiSetupModal());
         els.btnNotify.addEventListener("click", toggleNotifications);
         els.btnSettings.addEventListener("click", openSettings);
         els.btnShortcuts.addEventListener("click", openShortcuts);
         els.btnCloseSettings.addEventListener("click", closeModals);
         els.btnCloseShortcuts.addEventListener("click", closeModals);
+        els.btnCloseAiSetup.addEventListener("click", closeModals);
+        els.btnCancelAiSetup.addEventListener("click", closeModals);
         els.backdrop.addEventListener("click", closeModals);
 
-        // Clicking the active task pill scrolls/focuses the task input cleanly
+        // Right-panel tab switcher (Plan / Rhythm / Sound)
+        els.panelTabBtns.forEach(btn => {
+          btn.addEventListener("click", () => switchRightTab(btn.dataset.panelTab));
+        });
+
+        // Slim Now Playing mini-bar controls
+        els.btnNpPlay.addEventListener("click", () => {
+          const snap = Soundtrack.getSnapshot();
+          if (snap.track) {
+            Soundtrack.togglePlay();
+          } else {
+            state.ambient.muted = !state.ambient.muted;
+            saveState();
+            AudioEngine.syncAmbient(true);
+            renderAmbient();
+          }
+        });
+        els.btnNpNext.addEventListener("click", () => Soundtrack.nextTrack({ autoPlay: true }));
+        els.btnNpOpenSound.addEventListener("click", () => switchRightTab("sound"));
+
+        // Settings -> AI Setup guide & Help -> Replay Tour
+        els.btnOpenAiGuide.addEventListener("click", () => openAiSetupModal());
+        els.btnReplayTour.addEventListener("click", () => Tour.start(0));
+
+        // AI Setup Modal controls
+        els.btnToggleKeyVis.addEventListener("click", () => {
+          const show = els.aiKeyInput.type === "password";
+          els.aiKeyInput.type = show ? "text" : "password";
+          els.btnToggleKeyVis.textContent = show ? "Hide" : "Show";
+          els.btnToggleKeyVis.setAttribute("aria-pressed", String(show));
+        });
+
+        els.btnClearAiKey.addEventListener("click", () => {
+          setGeminiApiKey("");
+          els.aiKeyInput.value = "";
+          els.btnClearAiKey.hidden = true;
+          renderHeaderButtons();
+          renderSettingsInputs();
+          setAiSetupStatus("Removed saved Gemini API key.");
+        });
+
+        els.btnSaveKeyOnly.addEventListener("click", () => {
+          const val = els.aiKeyInput.value.trim();
+          if (!val) {
+            setAiSetupStatus("Paste a Gemini API key first.", "error");
+            els.aiKeyInput.focus();
+            return;
+          }
+          setGeminiApiKey(val);
+          renderHeaderButtons();
+          renderSettingsInputs();
+          els.btnClearAiKey.hidden = false;
+          closeModals();
+          showToast("Gemini API key saved locally.");
+        });
+
+        els.aiSetupForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          testAndSaveGeminiKey();
+        });
+
+        // Spotlight Tour controls
+        els.btnTourSkip.addEventListener("click", () => Tour.stop());
+        els.btnTourBack.addEventListener("click", () => Tour.back());
+        els.btnTourNext.addEventListener("click", () => Tour.next());
+        els.btnTourSetupKey.addEventListener("click", () => {
+          Tour.stop();
+          openAiSetupModal();
+        });
+        els.tourLayer.addEventListener("click", (e) => {
+          if (e.target === els.tourLayer) Tour.stop();
+        });
+        window.addEventListener("resize", () => Tour.positionCurrentStep(), { passive: true });
+        window.addEventListener("scroll", () => Tour.positionCurrentStep(), { passive: true });
+
+        // Clicking the active task pill switches to Plan tab and focuses task input
         els.activeTaskPill.addEventListener("click", () => {
+          switchRightTab("plan");
           els.taskTitleInput.focus();
           els.taskTitleInput.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
@@ -6600,19 +7612,17 @@ Return:
           renderAmbient();
         });
 
-        // AI Vibe Checker (Gemini + SoundFreely)
-        els.vibeForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          Soundtrack.matchVibeWithAI(els.vibeTaskInput.value);
-        });
-
-        // Focus Soundtrack controls
-        els.stForm.addEventListener("submit", (e) => {
+        // Unified Focus Soundtrack: Direct Search (form submit) & AI Match Vibe (button)
+        els.stUnifiedForm.addEventListener("submit", (e) => {
           e.preventDefault();
           state.soundtrack.preset = "";
           state.vibeMatch = null;
           saveState();
-          Soundtrack.fetchTracks(els.stBriefInput.value, { autoPlay: true });
+          Soundtrack.fetchTracks(els.stUnifiedInput.value, { autoPlay: true });
+        });
+
+        els.btnMatchVibe.addEventListener("click", () => {
+          Soundtrack.matchVibeWithAI(els.stUnifiedInput.value);
         });
 
         els.stPresetBtns.forEach(btn => {
@@ -6623,7 +7633,7 @@ Return:
             state.soundtrack.preset = key;
             state.soundtrack.brief = preset.brief;
             state.vibeMatch = null;
-            els.stBriefInput.value = preset.brief;
+            els.stUnifiedInput.value = preset.brief;
             saveState();
             Soundtrack.fetchTracks(preset.brief, { autoPlay: true });
           });
@@ -6677,9 +7687,10 @@ Return:
         });
         els.btnLoadNextSprint.addEventListener("click", loadNextSprintFromDebrief);
 
-        // Gemini API Key setting
+        // Gemini API Key setting in Settings Drawer
         els.setGeminiKey.addEventListener("change", () => {
           setGeminiApiKey(els.setGeminiKey.value);
+          renderHeaderButtons();
           showToast(els.setGeminiKey.value.trim() ? "Gemini API key saved locally." : "Gemini API key cleared.");
         });
 
@@ -6822,6 +7833,20 @@ Return:
 
         // Global Keyboard Shortcuts
         document.addEventListener("keydown", (e) => {
+          if (Tour.isActive()) {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              Tour.stop();
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              Tour.next();
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              Tour.back();
+            }
+            return;
+          }
+
           if (e.key === "Escape") {
             if (isAnyModalOpen()) {
               closeModals();
@@ -6955,6 +7980,15 @@ Return:
         renderAll();
       });
       startTickLoop();
+
+      // Auto-launch the 5-step guided tour once for brand-new users
+      if (!Tour.isSeen()) {
+        setTimeout(() => {
+          if (!isAnyModalOpen()) {
+            Tour.start(0);
+          }
+        }, 450);
+      }
     })();
   </script>
 </body>
