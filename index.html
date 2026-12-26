@@ -1997,6 +1997,665 @@
       }
     }
 
+    /* ============================================================
+       FOCUS SOUNDTRACK BAR & FOOTER CREDIT
+       ============================================================ */
+    .soundtrack-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .soundtrack-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .soundtrack-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-pill {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      font-size: 0.77rem;
+      font-weight: 620;
+      color: var(--ink-muted);
+      transition-property: background-color, color, border-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .preset-pill.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-soft-2);
+    }
+
+    .soundtrack-main {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.35fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .soundtrack-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .soundtrack-input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
+      background: var(--surface-hero);
+      border: 1px solid var(--border-input);
+      font-size: 0.85rem;
+      color: var(--ink);
+      transition-property: border-color, box-shadow;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
+    }
+
+    .soundtrack-input::placeholder {
+      color: var(--ink-faint);
+    }
+
+    .soundtrack-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-find {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.18);
+      transition-property: background-color, opacity, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .btn-find:disabled {
+      opacity: 0.6;
+    }
+
+    .soundtrack-player {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 12px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      min-width: 0;
+    }
+
+    .st-play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.2);
+      transition-property: background-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .st-play-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .st-next-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-hero);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
+      transition-property: background-color, color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .st-next-btn:disabled {
+      opacity: 0.38;
+    }
+
+    .st-next-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .st-track-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .st-track-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .st-track-title {
+      font-size: 0.85rem;
+      font-weight: 660;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .st-track-title.is-error {
+      color: var(--danger);
+    }
+
+    .st-track-meta {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .st-progress-track {
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--border-strong);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .st-progress-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .st-volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 106px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+    }
+
+    .st-volume-wrap svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 2px 0 4px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .app-footer a {
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-strong);
+      transition-property: color, text-decoration-color;
+      transition-duration: 140ms;
+      transition-timing-function: ease;
+    }
+
+    /* ============================================================
+       AI FOCUS FEATURES — Sprint Queue, Parking Lot, Debrief, Vibe Checker
+       ============================================================ */
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 720;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* 1. Goal-to-Sprint Breakdown & Sprint Queue */
+    .sprint-divider {
+      height: 1px;
+      background: var(--divider);
+      margin: 2px 0;
+    }
+
+    .sprint-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sprint-queue {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sprint-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-subtle);
+      border: 1.5px solid transparent;
+      transition-property: background-color, border-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .sprint-item.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .sprint-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sprint-item-title {
+      font-size: 0.86rem;
+      font-weight: 660;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .sprint-item-deliverable {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .sprint-min-pill {
+      font-size: 0.73rem;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-hero);
+      color: var(--accent);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
+      flex-shrink: 0;
+    }
+
+    .sprint-status {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      min-height: 1.2em;
+    }
+
+    .sprint-status.is-error {
+      color: var(--danger);
+    }
+
+    /* 2. Distraction Parking Lot */
+    .parking-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .parking-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .parking-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .parking-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 5px 8px 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      font-size: 0.79rem;
+      color: var(--ink);
+    }
+
+    .parking-chip-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 240px;
+    }
+
+    .parking-chip-rm {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      line-height: 1;
+      transition-property: background-color, color;
+      transition-duration: 120ms;
+      transition-timing-function: ease;
+    }
+
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .triage-bucket {
+      padding: 9px 10px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .triage-bucket-title {
+      font-size: 0.7rem;
+      font-weight: 740;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .triage-bucket--quick .triage-bucket-title { color: var(--success); }
+    .triage-bucket--defer .triage-bucket-title { color: var(--accent); }
+    .triage-bucket--ignore .triage-bucket-title { color: var(--ink-muted); }
+
+    .triage-bucket ul {
+      margin: 0;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.76rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .triage-empty {
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+
+    /* 3. Focus Debrief Modal */
+    .modal--debrief {
+      width: min(460px, calc(100vw - 28px));
+    }
+
+    .debrief-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .debrief-goal-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .debrief-goal-label {
+      font-size: 0.7rem;
+      font-weight: 720;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .debrief-goal-text {
+      font-size: 0.9rem;
+      font-weight: 660;
+      color: var(--ink);
+    }
+
+    .debrief-textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border-radius: var(--radius-control);
+      background: var(--surface);
+      border: 1px solid var(--border-input);
+      font-family: inherit;
+      font-size: 0.87rem;
+      color: var(--ink);
+      resize: vertical;
+      line-height: 1.45;
+      transition-property: border-color, box-shadow;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
+    }
+
+    .debrief-textarea::placeholder {
+      color: var(--ink-faint);
+    }
+
+    .debrief-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .debrief-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .debrief-result {
+      padding: 12px 14px;
+      border-radius: var(--radius-inner);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .debrief-score-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .debrief-score-badge {
+      min-width: 58px;
+      height: 44px;
+      padding: 0 10px;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 780;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .debrief-score-badge span {
+      font-size: 0.76rem;
+      font-weight: 650;
+      opacity: 0.85;
+    }
+
+    .debrief-feedback {
+      font-size: 0.85rem;
+      color: var(--ink);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .debrief-next-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-hero);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .debrief-next-text {
+      font-size: 0.82rem;
+      font-weight: 620;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    /* 4. AI Vibe Checker inside Focus Soundtrack */
+    .vibe-checker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vibe-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: var(--radius-inner);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-2);
+    }
+
+    .vibe-reason {
+      font-size: 0.8rem;
+      color: var(--ink);
+      font-weight: 560;
+      line-height: 1.35;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .vibe-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vibe-pill {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-hero);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
+    }
+
+    /* Gemini API Key field in Settings */
+    .api-key-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-input);
+      background: var(--surface);
+      font-size: 0.84rem;
+      color: var(--ink);
+      transition-property: border-color, box-shadow;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
+    }
+
+    .api-key-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
     /* Celebration Canvas */
     #celebration-canvas {
       position: fixed;
@@ -2110,6 +2769,35 @@
         background: var(--danger);
         color: var(--surface-hero);
       }
+
+      .preset-pill:hover:not(.is-active) {
+        background: var(--surface-hover);
+        color: var(--ink);
+      }
+
+      .btn-find:hover:not(:disabled),
+      .st-play-btn:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+
+      .st-next-btn:hover:not(:disabled) {
+        background: var(--surface-hover);
+        color: var(--ink);
+      }
+
+      .app-footer a:hover {
+        color: var(--accent);
+        text-decoration-color: var(--accent);
+      }
+
+      .sprint-item:hover:not(.is-active) {
+        background: var(--surface-hover);
+      }
+
+      .parking-chip-rm:hover {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
     }
 
     /* ============================================================
@@ -2141,9 +2829,19 @@
         width: 36px;
         padding-inline: 0;
       }
+      .soundtrack-main {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .triage-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 460px) {
+      .st-volume-wrap {
+        width: 82px;
+      }
       .brand-sub {
         display: none;
       }
@@ -2335,6 +3033,48 @@
           </div>
         </section>
 
+        <!-- Distraction Parking Lot (AI Triage) -->
+        <section class="card parking-card" aria-label="Distraction Parking Lot">
+          <div class="section-head">
+            <div class="section-title">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+              <span>Distraction Parking Lot</span>
+            </div>
+            <div class="ambient-head-actions">
+              <button id="btn-triage-now" class="pill-toggle pressable is-on" type="button" disabled>Triage Now</button>
+              <button id="btn-clear-parking" class="text-link-btn pressable" type="button" hidden>Clear</button>
+            </div>
+          </div>
+
+          <form class="parking-form" id="parking-form">
+            <input id="parking-input" class="task-input" type="text" maxlength="140" placeholder="Park a distraction (press Enter without stopping timer)..." autocomplete="off" aria-label="Park a distraction" />
+          </form>
+
+          <ul class="parking-chips" id="parking-list" aria-label="Parked distractions"></ul>
+
+          <div class="sprint-status" id="parking-status" aria-live="polite"></div>
+
+          <div class="triage-grid" id="triage-grid" hidden>
+            <div class="triage-bucket triage-bucket--quick">
+              <span class="triage-bucket-title">Quick Break</span>
+              <ul id="triage-quick"></ul>
+            </div>
+            <div class="triage-bucket triage-bucket--defer">
+              <span class="triage-bucket-title">Defer Later</span>
+              <ul id="triage-defer"></ul>
+            </div>
+            <div class="triage-bucket triage-bucket--ignore">
+              <span class="triage-bucket-title">Ignore</span>
+              <ul id="triage-ignore"></ul>
+            </div>
+          </div>
+        </section>
+
         <!-- Ambient Mini-Mixer -->
         <section class="card ambient-card" aria-label="Ambient sound mixer">
           <div class="section-head">
@@ -2413,8 +3153,28 @@
           </div>
         </section>
 
-        <!-- Task List Card -->
-        <section class="card tasks-card" aria-label="Focus tasks">
+        <!-- Task List & AI Sprint Queue Card -->
+        <section class="card tasks-card" aria-label="Focus tasks and AI sprint queue">
+          <div class="section-head">
+            <div class="section-title">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>AI Sprint Breakdown</span>
+            </div>
+            <button id="btn-clear-sprints" class="text-link-btn pressable" type="button" hidden>Clear sprints</button>
+          </div>
+
+          <form class="sprint-form" id="sprint-form">
+            <input id="sprint-goal-input" class="task-input" type="text" maxlength="160" placeholder="Break down a big goal (e.g., finish lab report)" autocomplete="off" aria-label="Big goal to break into sprints" />
+            <button id="btn-sprint-go" class="btn-add pressable" type="submit">Break Down</button>
+          </form>
+
+          <div class="sprint-status" id="sprint-status" aria-live="polite" hidden></div>
+          <ul class="sprint-queue" id="sprint-queue" aria-label="Sprint queue" hidden></ul>
+
+          <div class="sprint-divider" aria-hidden="true"></div>
+
           <div class="section-head">
             <div class="section-title">
               <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2423,7 +3183,10 @@
               </svg>
               <span>Focus Tasks</span>
             </div>
-            <button id="btn-clear-completed" class="text-link-btn pressable" type="button" hidden>Clear completed</button>
+            <div class="ambient-head-actions">
+              <button id="btn-open-debrief" class="text-link-btn pressable" type="button" title="Open Focus Debrief">Debrief</button>
+              <button id="btn-clear-completed" class="text-link-btn pressable" type="button" hidden>Clear completed</button>
+            </div>
           </div>
 
           <form class="task-form" id="task-form">
@@ -2445,6 +3208,99 @@
         </section>
       </div>
     </main>
+
+    <!-- Focus Soundtrack Bar (SoundFreely API) -->
+    <section class="card soundtrack-card stagger-in stagger-3" aria-label="Focus Soundtrack">
+      <div class="soundtrack-top">
+        <div class="section-title">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+            <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+          <span>Focus Soundtrack</span>
+        </div>
+
+        <div class="soundtrack-presets" role="group" aria-label="Quick soundtrack presets">
+          <button type="button" class="preset-pill pressable" data-st-preset="deep-focus">Deep Focus</button>
+          <button type="button" class="preset-pill pressable" data-st-preset="lofi-chill">Lo-Fi Chill</button>
+          <button type="button" class="preset-pill pressable" data-st-preset="energetic">Energetic</button>
+          <button type="button" id="btn-st-autopause" class="pill-toggle pressable is-on" title="Automatically pause soundtrack when the timer pauses or finishes" aria-pressed="true">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Auto-pause</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="soundtrack-main">
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+          <form class="vibe-checker-row" id="vibe-form">
+            <input id="vibe-task-input" class="soundtrack-input" type="text" maxlength="160" placeholder="What are you working on?" autocomplete="off" aria-label="What are you working on for AI vibe matching" />
+            <button id="btn-match-vibe" class="btn-find pressable" type="submit">Match Vibe</button>
+          </form>
+          <form class="soundtrack-form" id="st-form">
+            <input id="st-brief-input" class="soundtrack-input" type="text" maxlength="200" placeholder="Or type a vibe (e.g., calm lo-fi no vocals)" autocomplete="off" aria-label="Describe a focus music vibe" />
+            <button id="btn-st-find" class="btn-find pressable" type="submit">Find</button>
+          </form>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+          <div class="vibe-banner" id="vibe-banner" hidden>
+            <span class="vibe-reason" id="vibe-reason"></span>
+            <div class="vibe-pills" id="vibe-pills"></div>
+          </div>
+
+          <div class="soundtrack-player" aria-live="polite">
+          <button id="btn-st-play" class="st-play-btn pressable" type="button" title="Play or pause soundtrack" aria-label="Play soundtrack">
+            <span class="icon-swap" aria-hidden="true">
+              <span class="icon-swap-layer is-shown" id="st-icon-play">
+                <svg class="play-triangle-nudge" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </span>
+              <span class="icon-swap-layer is-hidden" id="st-icon-pause">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
+                  <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
+                </svg>
+              </span>
+            </span>
+          </button>
+
+          <button id="btn-st-next" class="st-next-btn pressable" type="button" title="Next track" aria-label="Next track" disabled>
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+
+          <div class="st-track-info">
+            <div class="st-track-row">
+              <span class="st-track-title" id="st-track-title">Pick a preset or type a vibe</span>
+              <span class="st-track-meta" id="st-track-meta">Instrumental</span>
+            </div>
+            <div class="st-progress-track" id="st-progress-track" title="Seek track">
+              <div class="st-progress-fill" id="st-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="st-volume-wrap" title="Soundtrack volume">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <input id="st-volume" class="cozy-range" type="range" min="0" max="100" value="65" aria-label="Focus soundtrack volume" />
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <audio id="soundtrack-audio" preload="none"></audio>
+    </section>
+
+    <footer class="app-footer">
+      <span>Music by SoundFreely — <a href="https://soundfreely.com" target="_blank" rel="noopener noreferrer">soundfreely.com</a></span>
+    </footer>
   </div>
 
   <!-- Backdrop -->
@@ -2551,6 +3407,16 @@
         </div>
       </div>
 
+      <!-- Gemini AI API Key -->
+      <div class="setting-group">
+        <span class="setting-group-label">Gemini AI Focus Coach</span>
+        <div class="field-card">
+          <label for="set-gemini-key">Gemini API Key (saved locally in browser)</label>
+          <input id="set-gemini-key" class="api-key-input" type="password" autocomplete="off" placeholder="AIza..." />
+        </div>
+        <span class="setting-row-desc" id="gemini-model-caption">Model: gemini-3.5-flash-lite · Powers Sprint Breakdown, Parking Lot Triage, Debrief &amp; Vibe Matcher</span>
+      </div>
+
       <!-- Stats Reset -->
       <div class="setting-group">
         <span class="setting-group-label">Data & Reset</span>
@@ -2582,6 +3448,53 @@
     </div>
   </div>
 
+  <!-- Focus Debrief Modal -->
+  <div class="modal modal--debrief" id="debrief-modal" role="dialog" aria-modal="true" aria-labelledby="debrief-title" aria-hidden="true">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <h2 class="drawer-title" id="debrief-title" style="margin:0;">Session Debrief</h2>
+        <span class="ai-badge">AI Coach</span>
+      </div>
+      <button id="btn-close-debrief" class="icon-btn icon-btn--square pressable" type="button" aria-label="Close debrief">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="debrief-body">
+      <div class="debrief-goal-box">
+        <span class="debrief-goal-label">Active Sprint / Goal</span>
+        <span class="debrief-goal-text" id="debrief-goal-text">General Focus Session</span>
+      </div>
+
+      <form id="debrief-form" style="display:flex;flex-direction:column;gap:10px;">
+        <label for="debrief-input" class="setting-row-title" style="font-size:0.84rem;">What did you actually get done?</label>
+        <textarea id="debrief-input" class="debrief-textarea" maxlength="600" placeholder="e.g., Finished intro and methods section, still need to format citations..."></textarea>
+        <div class="sprint-status" id="debrief-status" aria-live="polite" hidden></div>
+        <div class="debrief-actions">
+          <button id="btn-debrief-skip" class="pill-toggle pressable" type="button">Skip</button>
+          <button id="btn-debrief-submit" class="btn-add pressable" type="submit">Review Session</button>
+        </div>
+      </form>
+
+      <div class="debrief-result" id="debrief-result" hidden>
+        <div class="debrief-score-row">
+          <div class="debrief-score-badge" id="debrief-score-badge">8<span>/10</span></div>
+          <p class="debrief-feedback" id="debrief-feedback"></p>
+        </div>
+        <div class="debrief-next-box">
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+            <span class="debrief-goal-label">Suggested Next Sprint</span>
+            <span class="debrief-next-text" id="debrief-next-goal"></span>
+          </div>
+          <button id="btn-load-next-sprint" class="btn-add pressable" type="button">Load Next Sprint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notifications -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
@@ -2593,10 +3506,19 @@
          CONSTANTS & DEFAULT STATE
          ============================================================ */
       const STORAGE_KEY = "hearth_pomodoro_v1";
+      const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+      const GEMINI_KEY_STORAGE_KEYS = ["gemini_api_key", "GEMINI_API_KEY", "hearth_gemini_api_key"];
       const RING_R = 112;
       const RING_CX = 140;
       const RING_CY = 140;
       const RING_CIRC = 2 * Math.PI * RING_R;
+
+      const SOUNDFREELY_API = "https://soundfreely.com/api/v1";
+      const SOUNDTRACK_PRESETS = {
+        "deep-focus": { label: "Deep Focus", brief: "deep focus ambient minimal no vocals" },
+        "lofi-chill": { label: "Lo-Fi Chill", brief: "calm lo-fi chill no vocals" },
+        "energetic":  { label: "Energetic", brief: "upbeat energetic electronic focus no vocals" }
+      };
 
       const PHASE_META = {
         focus: { label: "Focus", kicker: "Time to Focus" },
@@ -2659,6 +3581,12 @@
               tick:  { enabled: false, volume: 0.32 }
             }
           },
+          soundtrack: {
+            brief: "calm lo-fi no vocals",
+            preset: "",
+            volume: 0.65,
+            autoPause: true
+          },
           stats: {
             dateKey: getLocalDateKey(),
             todayPomodoros: 0,
@@ -2667,6 +3595,11 @@
           },
           tasks: [],
           activeTaskId: null,
+          sprints: [],
+          activeSprintId: null,
+          distractions: [],
+          triage: null,
+          vibeMatch: null,
           timer: {
             phase: "focus",
             status: "idle",
@@ -2720,6 +3653,14 @@
             }
           }
 
+          if (parsed.soundtrack && typeof parsed.soundtrack === "object") {
+            const st = parsed.soundtrack;
+            if (typeof st.brief === "string") def.soundtrack.brief = st.brief.slice(0, 200);
+            if (typeof st.preset === "string") def.soundtrack.preset = st.preset;
+            if (typeof st.volume === "number") def.soundtrack.volume = clamp(st.volume, 0, 1);
+            def.soundtrack.autoPause = st.autoPause !== false;
+          }
+
           if (parsed.stats && typeof parsed.stats === "object") {
             def.stats.dateKey = typeof parsed.stats.dateKey === "string" ? parsed.stats.dateKey : getLocalDateKey();
             def.stats.todayPomodoros = Math.max(0, parseInt(parsed.stats.todayPomodoros, 10) || 0);
@@ -2740,6 +3681,36 @@
           }
 
           def.activeTaskId = def.tasks.some(t => t.id === parsed.activeTaskId) ? parsed.activeTaskId : null;
+
+          if (Array.isArray(parsed.sprints)) {
+            def.sprints = parsed.sprints
+              .filter(sp => sp && typeof sp.title === "string" && sp.title.trim())
+              .map(sp => ({
+                id: String(sp.id || cryptoId()),
+                title: sp.title.trim().slice(0, 140),
+                minutes: clamp(parseInt(sp.minutes, 10) || 25, 1, 60),
+                deliverable: typeof sp.deliverable === "string" ? sp.deliverable.trim().slice(0, 200) : ""
+              }));
+          }
+          def.activeSprintId = def.sprints.some(sp => sp.id === parsed.activeSprintId) ? parsed.activeSprintId : null;
+
+          if (Array.isArray(parsed.distractions)) {
+            def.distractions = parsed.distractions
+              .filter(d => d && typeof d.text === "string" && d.text.trim())
+              .map(d => ({ id: String(d.id || cryptoId()), text: d.text.trim().slice(0, 140) }));
+          }
+
+          if (parsed.triage && typeof parsed.triage === "object") {
+            def.triage = {
+              quickBreakTasks: Array.isArray(parsed.triage.quickBreakTasks) ? parsed.triage.quickBreakTasks.map(String) : [],
+              deferLater: Array.isArray(parsed.triage.deferLater) ? parsed.triage.deferLater.map(String) : [],
+              ignore: Array.isArray(parsed.triage.ignore) ? parsed.triage.ignore.map(String) : []
+            };
+          }
+
+          if (parsed.vibeMatch && typeof parsed.vibeMatch === "object" && typeof parsed.vibeMatch.reason === "string") {
+            def.vibeMatch = parsed.vibeMatch;
+          }
 
           if (parsed.timer && typeof parsed.timer === "object") {
             const t = parsed.timer;
@@ -2842,6 +3813,64 @@
         muteLabel: $("mute-label"),
         mixerGrid: $("mixer-grid"),
         ambientStatus: $("ambient-status"),
+
+        stForm: $("st-form"),
+        stBriefInput: $("st-brief-input"),
+        btnStFind: $("btn-st-find"),
+        vibeForm: $("vibe-form"),
+        vibeTaskInput: $("vibe-task-input"),
+        btnMatchVibe: $("btn-match-vibe"),
+        vibeBanner: $("vibe-banner"),
+        vibeReason: $("vibe-reason"),
+        vibePills: $("vibe-pills"),
+        stPresetBtns: Array.from(document.querySelectorAll("[data-st-preset]")),
+        btnStAutoPause: $("btn-st-autopause"),
+        btnStPlay: $("btn-st-play"),
+        stIconPlay: $("st-icon-play"),
+        stIconPause: $("st-icon-pause"),
+        btnStNext: $("btn-st-next"),
+        stTrackTitle: $("st-track-title"),
+        stTrackMeta: $("st-track-meta"),
+        stProgressTrack: $("st-progress-track"),
+        stProgressFill: $("st-progress-fill"),
+        stVolume: $("st-volume"),
+        stAudio: $("soundtrack-audio"),
+
+        sprintForm: $("sprint-form"),
+        sprintGoalInput: $("sprint-goal-input"),
+        btnSprintGo: $("btn-sprint-go"),
+        btnClearSprints: $("btn-clear-sprints"),
+        sprintStatus: $("sprint-status"),
+        sprintQueue: $("sprint-queue"),
+        btnOpenDebrief: $("btn-open-debrief"),
+
+        parkingForm: $("parking-form"),
+        parkingInput: $("parking-input"),
+        parkingList: $("parking-list"),
+        parkingStatus: $("parking-status"),
+        btnTriageNow: $("btn-triage-now"),
+        btnClearParking: $("btn-clear-parking"),
+        triageGrid: $("triage-grid"),
+        triageQuick: $("triage-quick"),
+        triageDefer: $("triage-defer"),
+        triageIgnore: $("triage-ignore"),
+
+        debriefModal: $("debrief-modal"),
+        btnCloseDebrief: $("btn-close-debrief"),
+        debriefGoalText: $("debrief-goal-text"),
+        debriefForm: $("debrief-form"),
+        debriefInput: $("debrief-input"),
+        debriefStatus: $("debrief-status"),
+        btnDebriefSkip: $("btn-debrief-skip"),
+        btnDebriefSubmit: $("btn-debrief-submit"),
+        debriefResult: $("debrief-result"),
+        debriefScoreBadge: $("debrief-score-badge"),
+        debriefFeedback: $("debrief-feedback"),
+        debriefNextGoal: $("debrief-next-goal"),
+        btnLoadNextSprint: $("btn-load-next-sprint"),
+
+        setGeminiKey: $("set-gemini-key"),
+        geminiModelCaption: $("gemini-model-caption"),
 
         todayDateLabel: $("today-date-label"),
         statPomos: $("stat-pomos"),
@@ -3458,6 +4487,839 @@
       }
 
       /* ============================================================
+         GEMINI AI CLIENT (Strict JSON Schema via GEMINI_MODEL)
+         ============================================================ */
+      function getGeminiApiKey() {
+        try {
+          for (const k of GEMINI_KEY_STORAGE_KEYS) {
+            const v = localStorage.getItem(k);
+            if (v && v.trim()) return v.trim();
+          }
+        } catch (_) {}
+        return "";
+      }
+
+      function setGeminiApiKey(key) {
+        try {
+          const cleaned = String(key || "").trim();
+          if (cleaned) {
+            localStorage.setItem("gemini_api_key", cleaned);
+          } else {
+            for (const k of GEMINI_KEY_STORAGE_KEYS) {
+              localStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      async function callGeminiJson({ prompt, responseSchema, signal }) {
+        const apiKey = getGeminiApiKey();
+        if (!apiKey) {
+          openSettings();
+          setTimeout(() => els.setGeminiKey.focus(), 60);
+          throw new Error("Add your Gemini API key in Settings first.");
+        }
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal,
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema,
+              temperature: 0.4
+            }
+          })
+        });
+
+        let payload = null;
+        try { payload = await res.json(); } catch (_) {}
+        if (!res.ok) {
+          const errText = payload && payload.error && payload.error.message
+            ? payload.error.message
+            : `Gemini API error (${res.status})`;
+          throw new Error(errText);
+        }
+
+        const rawText = payload &&
+          payload.candidates &&
+          payload.candidates[0] &&
+          payload.candidates[0].content &&
+          payload.candidates[0].content.parts &&
+          payload.candidates[0].content.parts[0] &&
+          payload.candidates[0].content.parts[0].text;
+
+        if (!rawText) {
+          throw new Error("Gemini returned an empty response.");
+        }
+
+        try {
+          return JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Gemini returned invalid JSON.");
+        }
+      }
+
+      /* ============================================================
+         SOUNDFREELY FOCUS SOUNDTRACK (OpenAPI v1 + AI Vibe Matcher)
+         ============================================================ */
+      const Soundtrack = (() => {
+        let tracks = [];
+        let index = 0;
+        let loading = false;
+        let errorMsg = "";
+        let sourceLabel = "";
+        let fetchAbort = null;
+        let pausedByTimer = false;
+        let consecutiveAudioErrors = 0;
+
+        function normalizeFromRecommend(item) {
+          const t = item && item.track ? item.track : item;
+          if (!t || typeof t.streamUrl !== "string" || !t.streamUrl) return null;
+          return {
+            id: t.id || t.slug || "",
+            slug: t.slug || "",
+            title: t.title || "Untitled Track",
+            category: t.category && t.category.name ? t.category.name : "Instrumental",
+            durationSec: Number(t.durationSec) || Number(item && item.versionDurationSec) || 0,
+            streamUrl: t.streamUrl,
+            url: t.url || "https://soundfreely.com",
+            credit: (item && item.credit) || t.credit || "Music by SoundFreely — soundfreely.com",
+            fit: item && item.fit ? item.fit : ""
+          };
+        }
+
+        async function fetchJson(url, signal) {
+          const res = await fetch(url, {
+            method: "GET",
+            headers: { Accept: "application/json" },
+            signal
+          });
+          let body = null;
+          try { body = await res.json(); } catch (_) {}
+          if (!res.ok) {
+            if (res.status === 429) {
+              const retry = res.headers.get("Retry-After");
+              throw new Error(retry ? `Rate limited — try again in ${retry}s` : "Rate limited — try again shortly");
+            }
+            const msg = body && body.error && body.error.message ? body.error.message : `Request failed (${res.status})`;
+            throw new Error(msg);
+          }
+          return body;
+        }
+
+        async function fetchTracks(briefText, { autoPlay = true } = {}) {
+          const cleaned = String(briefText || "").trim().slice(0, 200);
+          const effectiveBrief = cleaned || "calm lo-fi no vocals";
+          state.soundtrack.brief = effectiveBrief;
+          saveState();
+
+          if (fetchAbort) fetchAbort.abort();
+          fetchAbort = new AbortController();
+          const { signal } = fetchAbort;
+
+          loading = true;
+          errorMsg = "";
+          sourceLabel = "";
+          renderSoundtrack();
+
+          const timerDurationSec = clamp(
+            Math.round(state.timer.remainingSeconds || state.timer.sessionTotalSeconds || 1500),
+            5,
+            3600
+          );
+
+          let resolved = [];
+          let lastError = null;
+
+          // 1. Primary: GET /api/v1/recommend (brief, duration, type="instrumental", limit=5)
+          if (effectiveBrief.length >= 2) {
+            try {
+              const params = new URLSearchParams({
+                brief: effectiveBrief,
+                duration: String(timerDurationSec),
+                type: "instrumental",
+                limit: "5"
+              });
+              const payload = await fetchJson(`${SOUNDFREELY_API}/recommend?${params}`, signal);
+              if (payload && Array.isArray(payload.data)) {
+                resolved = payload.data.map(normalizeFromRecommend).filter(Boolean);
+              }
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+              lastError = err;
+            }
+          }
+
+          // 2. Fallback A: GET /api/v1/tracks?q=...&type=instrumental&limit=5
+          if (resolved.length === 0) {
+            try {
+              const params = new URLSearchParams({
+                q: effectiveBrief.slice(0, 80),
+                type: "instrumental",
+                limit: "5"
+              });
+              const payload = await fetchJson(`${SOUNDFREELY_API}/tracks?${params}`, signal);
+              if (payload && Array.isArray(payload.data)) {
+                resolved = payload.data.map(normalizeFromRecommend).filter(Boolean);
+                if (resolved.length > 0) sourceLabel = "Catalog match";
+              }
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+              lastError = err;
+            }
+          }
+
+          // 3. Fallback B: GET /api/v1/tracks?type=instrumental&sort=popular&limit=5
+          if (resolved.length === 0) {
+            try {
+              const params = new URLSearchParams({
+                type: "instrumental",
+                sort: "popular",
+                limit: "5"
+              });
+              const payload = await fetchJson(`${SOUNDFREELY_API}/tracks?${params}`, signal);
+              if (payload && Array.isArray(payload.data)) {
+                resolved = payload.data.map(normalizeFromRecommend).filter(Boolean);
+                if (resolved.length > 0) sourceLabel = "Popular instrumental";
+              }
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+              lastError = err;
+            }
+          }
+
+          loading = false;
+          if (resolved.length === 0) {
+            errorMsg = lastError ? lastError.message : "No matching instrumental tracks found.";
+            renderSoundtrack();
+            showToast(`Soundtrack error: ${errorMsg}`);
+            return;
+          }
+
+          tracks = resolved;
+          index = 0;
+          consecutiveAudioErrors = 0;
+          pausedByTimer = false;
+          loadCurrentTrack({ autoPlay });
+        }
+
+        function loadCurrentTrack({ autoPlay = false } = {}) {
+          const track = tracks[index];
+          if (!track) {
+            renderSoundtrack();
+            return;
+          }
+          els.stAudio.src = track.streamUrl;
+          els.stAudio.volume = state.soundtrack.volume;
+          els.stProgressFill.style.transform = "scaleX(0)";
+          errorMsg = "";
+          if (autoPlay) {
+            const p = els.stAudio.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => {
+                renderSoundtrack();
+              });
+            }
+          }
+          renderSoundtrack();
+        }
+
+        function togglePlay() {
+          if (loading) return;
+          if (tracks.length === 0) {
+            fetchTracks(els.stBriefInput.value || state.soundtrack.brief, { autoPlay: true });
+            return;
+          }
+          pausedByTimer = false;
+          if (els.stAudio.paused) {
+            if (!els.stAudio.src) {
+              loadCurrentTrack({ autoPlay: true });
+            } else {
+              const p = els.stAudio.play();
+              if (p && typeof p.catch === "function") {
+                p.catch(() => {
+                  errorMsg = "Tap Play again to allow audio playback.";
+                  renderSoundtrack();
+                });
+              }
+            }
+          } else {
+            els.stAudio.pause();
+          }
+          renderSoundtrack();
+        }
+
+        function nextTrack({ autoPlay = true } = {}) {
+          if (tracks.length === 0) return;
+          index = (index + 1) % tracks.length;
+          pausedByTimer = false;
+          loadCurrentTrack({ autoPlay });
+        }
+
+        function onTimerPausedOrFinished() {
+          if (!state.soundtrack.autoPause) return;
+          if (!els.stAudio.paused) {
+            pausedByTimer = true;
+            els.stAudio.pause();
+            renderSoundtrack();
+          }
+        }
+
+        function onTimerStarted() {
+          if (!state.soundtrack.autoPause || !pausedByTimer) return;
+          if (tracks.length > 0 && els.stAudio.paused) {
+            pausedByTimer = false;
+            const p = els.stAudio.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+            renderSoundtrack();
+          }
+        }
+
+        function bindAudioEvents() {
+          els.stAudio.volume = state.soundtrack.volume;
+
+          els.stAudio.addEventListener("play", () => {
+            consecutiveAudioErrors = 0;
+            renderSoundtrack();
+          });
+          els.stAudio.addEventListener("pause", () => renderSoundtrack());
+          els.stAudio.addEventListener("timeupdate", () => {
+            const dur = els.stAudio.duration || (tracks[index] ? tracks[index].durationSec : 0);
+            const cur = els.stAudio.currentTime || 0;
+            if (dur > 0) {
+              els.stProgressFill.style.transform = `scaleX(${clamp(cur / dur, 0, 1)})`;
+              const track = tracks[index];
+              if (track) {
+                const countStr = tracks.length > 1 ? ` · ${index + 1}/${tracks.length}` : "";
+                els.stTrackMeta.textContent = `${formatTime(cur)} / ${formatTime(dur)}${countStr}`;
+              }
+            }
+          });
+          els.stAudio.addEventListener("ended", () => {
+            if (tracks.length > 1) {
+              nextTrack({ autoPlay: true });
+            } else if (tracks.length === 1) {
+              els.stAudio.currentTime = 0;
+              const p = els.stAudio.play();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+          });
+          els.stAudio.addEventListener("error", () => {
+            if (tracks.length === 0) return;
+            consecutiveAudioErrors += 1;
+            if (consecutiveAudioErrors < tracks.length) {
+              nextTrack({ autoPlay: true });
+            } else {
+              errorMsg = "Couldn't stream track — check your connection and retry.";
+              renderSoundtrack();
+            }
+          });
+        }
+
+        function normalizeEnergyFilter(rawEnergy) {
+          const str = String(rawEnergy || "").trim();
+          const rangeMatch = str.match(/^([1-5])\s*[-–]\s*([1-5])$/);
+          if (rangeMatch) {
+            const a = parseInt(rangeMatch[1], 10);
+            const b = parseInt(rangeMatch[2], 10);
+            const lo = Math.min(a, b);
+            const hi = Math.max(a, b);
+            const nums = [];
+            for (let n = lo; n <= hi; n++) nums.push(n);
+            return nums.join(",");
+          }
+          const digits = [...new Set((str.match(/[1-5]/g) || []).map(Number))].sort((a, b) => a - b);
+          return digits.length ? digits.join(",") : "1,2";
+        }
+
+        async function matchVibeWithAI(taskText) {
+          const cleaned = String(taskText || "").trim();
+          if (!cleaned) {
+            showToast("Tell me what you're working on to match a vibe.");
+            els.vibeTaskInput.focus();
+            return;
+          }
+
+          if (fetchAbort) fetchAbort.abort();
+          fetchAbort = new AbortController();
+          const { signal } = fetchAbort;
+
+          loading = true;
+          errorMsg = "";
+          sourceLabel = "";
+          els.btnMatchVibe.disabled = true;
+          els.btnMatchVibe.textContent = "Matching…";
+          renderSoundtrack();
+
+          try {
+            const vibeSchema = {
+              type: "OBJECT",
+              properties: {
+                q: { type: "STRING", description: "2-4 word music search query" },
+                type: { type: "STRING", enum: ["instrumental", "vocal"] },
+                energy: { type: "STRING", description: "Energy levels 1 (calm) to 5 (intense), e.g. '1,2' or '3'" },
+                tempo: { type: "STRING", enum: ["slow", "medium", "fast", "very-fast"] },
+                reason: { type: "STRING", description: "1-sentence explanation of why this vibe fits the task" }
+              },
+              required: ["q", "type", "energy", "tempo", "reason"]
+            };
+
+            const vibe = await callGeminiJson({
+              prompt: `You are a focus music curator for the SoundFreely catalog. Pick the ideal music search parameters for a user working on: "${cleaned}". Return a 2-4 word search query (q), track type ("instrumental" or "vocal", strongly prefer "instrumental" for reading/writing/coding), energy ("1" to "5" or comma-separated like "1,2"), tempo ("slow", "medium", "fast", or "very-fast"), and a concise 1-sentence reason.`,
+              responseSchema: vibeSchema,
+              signal
+            });
+
+            const q = String(vibe.q || "calm focus").trim().slice(0, 80);
+            const type = vibe.type === "vocal" ? "vocal" : "instrumental";
+            const energy = normalizeEnergyFilter(vibe.energy);
+            const tempo = ["slow", "medium", "fast", "very-fast"].includes(vibe.tempo) ? vibe.tempo : "slow";
+            const reason = String(vibe.reason || "Matched to support steady focus.").trim();
+
+            state.vibeMatch = { q, type, energy, tempo, reason };
+            state.soundtrack.preset = "";
+            state.soundtrack.brief = q;
+            saveState();
+
+            // 1. Primary: GET /api/v1/tracks with AI filters (limit=5)
+            let resolved = [];
+            let lastError = null;
+            try {
+              const params = new URLSearchParams({ q, type, energy, tempo, limit: "5" });
+              const payload = await fetchJson(`${SOUNDFREELY_API}/tracks?${params}`, signal);
+              if (payload && Array.isArray(payload.data)) {
+                resolved = payload.data.map(normalizeFromRecommend).filter(Boolean);
+                if (resolved.length > 0) sourceLabel = "AI Vibe Match";
+              }
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+              lastError = err;
+            }
+
+            // 2. Fallback: GET /api/v1/recommend?brief=<q>&type=<type>&limit=5
+            if (resolved.length === 0) {
+              try {
+                const params = new URLSearchParams({
+                  brief: q.length >= 2 ? q : "calm focus",
+                  type,
+                  limit: "5"
+                });
+                const payload = await fetchJson(`${SOUNDFREELY_API}/recommend?${params}`, signal);
+                if (payload && Array.isArray(payload.data)) {
+                  resolved = payload.data.map(normalizeFromRecommend).filter(Boolean);
+                  if (resolved.length > 0) sourceLabel = "AI Recommend";
+                }
+              } catch (err) {
+                if (err && err.name === "AbortError") return;
+                lastError = err;
+              }
+            }
+
+            // 3. Final safety fallback: popular tracks of matched type
+            if (resolved.length === 0) {
+              try {
+                const params = new URLSearchParams({ type, sort: "popular", limit: "5" });
+                const payload = await fetchJson(`${SOUNDFREELY_API}/tracks?${params}`, signal);
+                if (payload && Array.isArray(payload.data)) {
+                  resolved = payload.data.map(normalizeFromRecommend).filter(Boolean);
+                  if (resolved.length > 0) sourceLabel = "Popular fallback";
+                }
+              } catch (err) {
+                if (err && err.name === "AbortError") return;
+                lastError = err;
+              }
+            }
+
+            loading = false;
+            els.btnMatchVibe.disabled = false;
+            els.btnMatchVibe.textContent = "Match Vibe";
+
+            if (resolved.length === 0) {
+              errorMsg = lastError ? lastError.message : "No matching tracks found for this vibe.";
+              renderSoundtrack();
+              showToast(`Vibe match error: ${errorMsg}`);
+              return;
+            }
+
+            tracks = resolved;
+            index = 0;
+            consecutiveAudioErrors = 0;
+            pausedByTimer = false;
+            loadCurrentTrack({ autoPlay: true });
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+            loading = false;
+            els.btnMatchVibe.disabled = false;
+            els.btnMatchVibe.textContent = "Match Vibe";
+            errorMsg = err && err.message ? err.message : "Could not match vibe.";
+            renderSoundtrack();
+            showToast(errorMsg);
+          }
+        }
+
+        function getSnapshot() {
+          return {
+            tracks,
+            index,
+            track: tracks[index] || null,
+            loading,
+            errorMsg,
+            sourceLabel,
+            playing: !els.stAudio.paused && !els.stAudio.ended && Boolean(els.stAudio.src)
+          };
+        }
+
+        return {
+          fetchTracks,
+          matchVibeWithAI,
+          togglePlay,
+          nextTrack,
+          onTimerPausedOrFinished,
+          onTimerStarted,
+          bindAudioEvents,
+          getSnapshot
+        };
+      })();
+
+      /* ============================================================
+         AI FOCUS FEATURES — Sprint Breakdown, Parking Lot Triage, Debrief
+         ============================================================ */
+      let lastDebriefResult = null;
+      let debriefTargetContext = { title: "General Focus Session", deliverable: "" };
+
+      function getCurrentFocusGoal() {
+        const sprint = state.sprints.find(sp => sp.id === state.activeSprintId);
+        if (sprint) {
+          return {
+            kind: "sprint",
+            id: sprint.id,
+            title: sprint.title,
+            deliverable: sprint.deliverable || "",
+            minutes: sprint.minutes
+          };
+        }
+        const task = state.tasks.find(t => t.id === state.activeTaskId && !t.completed);
+        if (task) {
+          return {
+            kind: "task",
+            id: task.id,
+            title: task.title,
+            deliverable: `${task.done}/${task.est} Pomodoros`,
+            minutes: state.settings.focusMin
+          };
+        }
+        return { kind: "none", id: null, title: "General Focus Session", deliverable: "", minutes: state.settings.focusMin };
+      }
+
+      async function breakDownGoalWithAI(goalText) {
+        const cleaned = String(goalText || "").trim();
+        if (!cleaned) return;
+
+        els.btnSprintGo.disabled = true;
+        els.btnSprintGo.textContent = "Breaking…";
+        els.sprintStatus.hidden = false;
+        els.sprintStatus.classList.remove("is-error");
+        els.sprintStatus.textContent = "Generating 3–5 concrete micro-sprints…";
+
+        try {
+          const schema = {
+            type: "OBJECT",
+            properties: {
+              sprints: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    title: { type: "STRING" },
+                    minutes: { type: "INTEGER" },
+                    deliverable: { type: "STRING" }
+                  },
+                  required: ["title", "minutes", "deliverable"]
+                }
+              }
+            },
+            required: ["sprints"]
+          };
+
+          const result = await callGeminiJson({
+            prompt: `Break this big goal into 3 to 5 concrete, sequential Pomodoro micro-sprints: "${cleaned}". Each sprint must have a short action-oriented title, realistic minutes (integer between 10 and 45), and a crisp 1-line tangible deliverable.`,
+            responseSchema: schema
+          });
+
+          const list = Array.isArray(result && result.sprints) ? result.sprints : [];
+          const normalized = list
+            .filter(sp => sp && typeof sp.title === "string" && sp.title.trim())
+            .slice(0, 5)
+            .map(sp => ({
+              id: cryptoId(),
+              title: sp.title.trim().slice(0, 140),
+              minutes: clamp(parseInt(sp.minutes, 10) || 25, 1, 60),
+              deliverable: typeof sp.deliverable === "string" ? sp.deliverable.trim().slice(0, 200) : ""
+            }));
+
+          if (normalized.length === 0) {
+            throw new Error("No sprints returned — try phrasing your goal more specifically.");
+          }
+
+          state.sprints = normalized;
+          state.activeSprintId = normalized[0].id;
+          state.activeTaskId = null;
+          els.sprintGoalInput.value = "";
+
+          // Load first sprint duration cleanly
+          selectSprint(normalized[0].id, { announce: false });
+          els.sprintStatus.hidden = true;
+          showToast(`Created ${normalized.length} sprints — loaded "${normalized[0].title}" (${normalized[0].minutes}m).`);
+        } catch (err) {
+          els.sprintStatus.hidden = false;
+          els.sprintStatus.classList.add("is-error");
+          els.sprintStatus.textContent = err && err.message ? err.message : "Could not generate sprints.";
+        } finally {
+          els.btnSprintGo.disabled = false;
+          els.btnSprintGo.textContent = "Break Down";
+        }
+      }
+
+      function selectSprint(sprintId, { announce = true } = {}) {
+        const sprint = state.sprints.find(sp => sp.id === sprintId);
+        if (!sprint) return;
+
+        state.activeSprintId = sprint.id;
+        state.activeTaskId = null;
+
+        if (state.timer.phase !== "focus") {
+          state.timer.phase = "focus";
+          state.timer.status = "idle";
+          state.timer.endTime = null;
+          state.timer.lastTickTime = null;
+          state.timer.focusedSecondsThisSession = 0;
+        }
+
+        const newSec = clamp(sprint.minutes, 1, 60) * 60;
+        state.timer.sessionTotalSeconds = newSec;
+        state.timer.remainingSeconds = newSec;
+        if (state.timer.status === "running") {
+          const now = Date.now();
+          state.timer.endTime = now + newSec * 1000;
+          state.timer.lastTickTime = now;
+        }
+
+        saveState();
+        renderSprints();
+        renderTasks();
+        renderTimer();
+        if (announce) {
+          showToast(`Active sprint: "${sprint.title}" (${sprint.minutes}m).`);
+        }
+      }
+
+      async function triageDistractionsWithAI({ silentIfNoKey = false } = {}) {
+        if (state.distractions.length === 0) return;
+        if (silentIfNoKey && !getGeminiApiKey()) return;
+
+        els.btnTriageNow.disabled = true;
+        els.btnTriageNow.textContent = "Triaging…";
+        els.parkingStatus.classList.remove("is-error");
+        els.parkingStatus.textContent = "Sorting parked distractions…";
+
+        try {
+          const schema = {
+            type: "OBJECT",
+            properties: {
+              quickBreakTasks: { type: "ARRAY", items: { type: "STRING" } },
+              deferLater: { type: "ARRAY", items: { type: "STRING" } },
+              ignore: { type: "ARRAY", items: { type: "STRING" } }
+            },
+            required: ["quickBreakTasks", "deferLater", "ignore"]
+          };
+
+          const itemsText = state.distractions.map((d, i) => `${i + 1}. ${d.text}`).join("\n");
+          const result = await callGeminiJson({
+            prompt: `Sort these distractions captured during a Pomodoro focus session into three buckets:
+- quickBreakTasks: tiny <5-minute items safe to knock out during a short break
+- deferLater: real tasks that deserve dedicated time later today/this week
+- ignore: low-value impulses, rabbit holes, or non-actionable noise to drop
+
+Distractions:
+${itemsText}`,
+            responseSchema: schema
+          });
+
+          state.triage = {
+            quickBreakTasks: Array.isArray(result.quickBreakTasks) ? result.quickBreakTasks.map(String) : [],
+            deferLater: Array.isArray(result.deferLater) ? result.deferLater.map(String) : [],
+            ignore: Array.isArray(result.ignore) ? result.ignore.map(String) : []
+          };
+          saveState();
+          els.parkingStatus.textContent = "Sorted into Quick Break, Defer Later, and Ignore.";
+          renderParkingLot();
+        } catch (err) {
+          els.parkingStatus.classList.add("is-error");
+          els.parkingStatus.textContent = err && err.message ? err.message : "Could not triage distractions.";
+        } finally {
+          els.btnTriageNow.disabled = state.distractions.length === 0;
+          els.btnTriageNow.textContent = "Triage Now";
+        }
+      }
+
+      function openDebriefModal() {
+        closeModals();
+        const goal = getCurrentFocusGoal();
+        debriefTargetContext = { title: goal.title, deliverable: goal.deliverable };
+        lastDebriefResult = null;
+
+        els.debriefGoalText.textContent = goal.deliverable
+          ? `${goal.title} — ${goal.deliverable}`
+          : goal.title;
+        els.debriefInput.value = "";
+        els.debriefStatus.hidden = true;
+        els.debriefStatus.classList.remove("is-error");
+        els.debriefResult.hidden = true;
+        els.btnDebriefSubmit.disabled = false;
+        els.btnDebriefSubmit.textContent = "Review Session";
+
+        els.backdrop.classList.add("is-open");
+        els.debriefModal.classList.add("is-open");
+        els.debriefModal.setAttribute("aria-hidden", "false");
+        setTimeout(() => els.debriefInput.focus(), 60);
+      }
+
+      async function submitDebriefWithAI(accomplishedText) {
+        const doneText = String(accomplishedText || "").trim();
+        if (!doneText) {
+          els.debriefStatus.hidden = false;
+          els.debriefStatus.classList.add("is-error");
+          els.debriefStatus.textContent = "Jot down a quick sentence about what you got done.";
+          els.debriefInput.focus();
+          return;
+        }
+
+        els.btnDebriefSubmit.disabled = true;
+        els.btnDebriefSubmit.textContent = "Reviewing…";
+        els.debriefStatus.hidden = false;
+        els.debriefStatus.classList.remove("is-error");
+        els.debriefStatus.textContent = "Comparing against your sprint goal…";
+
+        try {
+          const schema = {
+            type: "OBJECT",
+            properties: {
+              focusScore: { type: "INTEGER" },
+              feedback: { type: "STRING" },
+              nextSprintGoal: { type: "STRING" }
+            },
+            required: ["focusScore", "feedback", "nextSprintGoal"]
+          };
+
+          const result = await callGeminiJson({
+            prompt: `Review this completed Pomodoro session.
+Planned goal: "${debriefTargetContext.title}"${debriefTargetContext.deliverable ? ` (Deliverable: ${debriefTargetContext.deliverable})` : ""}
+What the user actually got done: "${doneText}"
+
+Return:
+- focusScore: integer 1 to 10 (honest, encouraging calibration)
+- feedback: exactly 1 concise, constructive sentence
+- nextSprintGoal: a concrete, actionable micro-goal for the very next sprint`,
+            responseSchema: schema
+          });
+
+          const score = clamp(parseInt(result.focusScore, 10) || 7, 1, 10);
+          const feedback = String(result.feedback || "Solid progress — keep the momentum going.").trim();
+          const nextSprintGoal = String(result.nextSprintGoal || "Continue from where you left off.").trim().slice(0, 140);
+
+          lastDebriefResult = { focusScore: score, feedback, nextSprintGoal };
+          els.debriefScoreBadge.innerHTML = `${score}<span>/10</span>`;
+          els.debriefFeedback.textContent = feedback;
+          els.debriefNextGoal.textContent = nextSprintGoal;
+          els.debriefResult.hidden = false;
+          els.debriefStatus.hidden = true;
+        } catch (err) {
+          els.debriefStatus.hidden = false;
+          els.debriefStatus.classList.add("is-error");
+          els.debriefStatus.textContent = err && err.message ? err.message : "Could not generate debrief.";
+        } finally {
+          els.btnDebriefSubmit.disabled = false;
+          els.btnDebriefSubmit.textContent = "Review Session";
+        }
+      }
+
+      function loadNextSprintFromDebrief() {
+        if (!lastDebriefResult || !lastDebriefResult.nextSprintGoal) return;
+        const goalTitle = lastDebriefResult.nextSprintGoal;
+
+        if (state.sprints.length > 0) {
+          const curIdx = state.sprints.findIndex(sp => sp.id === state.activeSprintId);
+          const nextIdx = curIdx >= 0 && curIdx + 1 < state.sprints.length ? curIdx + 1 : -1;
+          if (nextIdx !== -1) {
+            state.sprints[nextIdx].title = goalTitle;
+            state.sprints[nextIdx].deliverable = "Updated from AI Focus Debrief";
+            state.activeSprintId = state.sprints[nextIdx].id;
+          } else {
+            const added = {
+              id: cryptoId(),
+              title: goalTitle,
+              minutes: state.settings.focusMin,
+              deliverable: "Next sprint from AI Focus Debrief"
+            };
+            state.sprints.push(added);
+            state.activeSprintId = added.id;
+          }
+          state.activeTaskId = null;
+          saveState();
+          renderSprints();
+          renderTasks();
+          renderTimer();
+        } else {
+          // Replace next incomplete task in queue, or add one
+          const curTaskIdx = state.tasks.findIndex(t => t.id === state.activeTaskId);
+          const nextTask = state.tasks.find((t, i) => !t.completed && i > curTaskIdx);
+          if (nextTask) {
+            nextTask.title = goalTitle;
+            state.activeTaskId = nextTask.id;
+          } else {
+            const added = { id: cryptoId(), title: goalTitle, est: 1, done: 0, completed: false };
+            state.tasks.push(added);
+            state.activeTaskId = added.id;
+          }
+          saveState();
+          renderTasks();
+          renderTimer();
+        }
+
+        closeModals();
+        showToast(`Loaded next sprint: "${goalTitle}"`);
+      }
+
+      /* ============================================================
+         CLEAN TIMER CONTROLLER (Hooks ready for Webcam Monitor)
+         ============================================================ */
+      const tickListeners = new Set();
+      const phaseCompleteListeners = new Set();
+
+      function emitTick() {
+        const snapshot = {
+          phase: state.timer.phase,
+          status: state.timer.status,
+          remainingSeconds: state.timer.remainingSeconds,
+          sessionTotalSeconds: state.timer.sessionTotalSeconds,
+          progress: 1 - clamp(state.timer.remainingSeconds / Math.max(1, state.timer.sessionTotalSeconds), 0, 1)
+        };
+        tickListeners.forEach(fn => {
+          try { fn(snapshot); } catch (err) { console.warn("onTick listener error:", err); }
+        });
+      }
+
+      function emitPhaseComplete(info) {
+        phaseCompleteListeners.forEach(fn => {
+          try { fn(info); } catch (err) { console.warn("onPhaseComplete listener error:", err); }
+        });
+      }
+
+      /* ============================================================
          MIDNIGHT ROLLOVER & TIMER ENGINE
          ============================================================ */
       function checkMidnightRollover() {
@@ -3499,6 +5361,7 @@
         state.timer.lastTickTime = now;
         saveState();
         AudioEngine.syncAmbient(true);
+        Soundtrack.onTimerStarted();
         renderTimer();
         renderAmbient();
       }
@@ -3514,6 +5377,7 @@
         state.timer.status = "paused";
         saveState();
         AudioEngine.syncAmbient(false);
+        Soundtrack.onTimerPausedOrFinished();
         renderTimer();
         renderAmbient();
       }
@@ -3537,6 +5401,7 @@
         state.timer.focusedSecondsThisSession = 0;
         saveState();
         AudioEngine.syncAmbient(false);
+        Soundtrack.onTimerPausedOrFinished();
         renderTimer({ skipRingPaint: !instant && !prefersReducedMotion() });
         if (!instant && !prefersReducedMotion()) {
           glideRingTo(prevDeg, 360);
@@ -3670,6 +5535,9 @@
 
         saveState();
         AudioEngine.syncAmbient(false);
+        if (!shouldAutoStart) {
+          Soundtrack.onTimerPausedOrFinished();
+        }
         renderAll();
 
         if (awayMode) {
@@ -3684,7 +5552,16 @@
           const body = `Next up: ${PHASE_META[nextPhase].label}.${taskReachedMsg}`;
           showToast(`${title} ${body}`, 4500);
           sendDesktopNotification(title, body);
+
+          if (finishedPhase === "focus") {
+            openDebriefModal();
+            if (state.distractions.length > 0) {
+              triageDistractionsWithAI({ silentIfNoKey: true });
+            }
+          }
         }
+
+        emitPhaseComplete({ finishedPhase, nextPhase, awayMode });
       }
 
       function reconcilePersistedTimerOnLoad() {
@@ -3746,6 +5623,7 @@
               state.timer.remainingSeconds = secLeft;
               saveState();
               renderTimer({ skipRingPaint: !document.hidden });
+              emitTick();
             }
           }
         }, 250);
@@ -4092,13 +5970,17 @@
 
         syncSmoothRingLoop();
 
+        const activeSprint = state.sprints.find(sp => sp.id === state.activeSprintId);
         const activeTask = state.tasks.find(t => t.id === state.activeTaskId && !t.completed);
-        if (activeTask) {
+        if (activeSprint) {
+          els.activeTaskPill.classList.remove("is-empty");
+          els.activeTaskLabel.textContent = `${activeSprint.title} (${activeSprint.minutes}m)`;
+        } else if (activeTask) {
           els.activeTaskPill.classList.remove("is-empty");
           els.activeTaskLabel.textContent = `${activeTask.title} (${activeTask.done}/${activeTask.est})`;
         } else {
           els.activeTaskPill.classList.add("is-empty");
-          els.activeTaskLabel.textContent = "Pick a task to focus on";
+          els.activeTaskLabel.textContent = "Pick a sprint or task to focus on";
         }
 
         updateBrowserTabMeta();
@@ -4336,7 +6218,9 @@
           const selectTask = () => {
             if (task.completed) return;
             state.activeTaskId = state.activeTaskId === task.id ? null : task.id;
+            if (state.activeTaskId) state.activeSprintId = null;
             saveState();
+            renderSprints();
             renderTasks();
           };
           bodyEl.addEventListener("click", selectTask);
@@ -4427,6 +6311,157 @@
         els.chimePills.forEach(p => {
           p.classList.toggle("is-active", p.dataset.chime === state.settings.chimeType);
         });
+
+        if (els.setGeminiKey && document.activeElement !== els.setGeminiKey) {
+          els.setGeminiKey.value = getGeminiApiKey();
+        }
+        if (els.geminiModelCaption) {
+          els.geminiModelCaption.textContent = `Model: ${GEMINI_MODEL} · Powers Sprint Breakdown, Parking Lot Triage, Debrief & Vibe Matcher`;
+        }
+      }
+
+      function renderSoundtrack() {
+        const snap = Soundtrack.getSnapshot();
+        els.btnStAutoPause.classList.toggle("is-on", state.soundtrack.autoPause);
+        els.btnStAutoPause.setAttribute("aria-pressed", String(state.soundtrack.autoPause));
+
+        els.stPresetBtns.forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.stPreset === state.soundtrack.preset);
+        });
+
+        if (document.activeElement !== els.stBriefInput && els.stBriefInput.value !== state.soundtrack.brief) {
+          els.stBriefInput.value = state.soundtrack.brief;
+        }
+
+        els.stVolume.value = String(Math.round(state.soundtrack.volume * 100));
+        els.btnStFind.disabled = snap.loading;
+        els.btnStFind.textContent = snap.loading ? "Finding…" : "Find";
+        els.btnStNext.disabled = snap.loading || snap.tracks.length <= 1;
+
+        if (snap.playing) {
+          setIconSwap(els.stIconPause, els.stIconPlay);
+          els.btnStPlay.setAttribute("aria-label", "Pause soundtrack");
+        } else {
+          setIconSwap(els.stIconPlay, els.stIconPause);
+          els.btnStPlay.setAttribute("aria-label", "Play soundtrack");
+        }
+
+        els.stTrackTitle.classList.toggle("is-error", Boolean(snap.errorMsg));
+
+        // Render AI Vibe Match banner (1-sentence reason + small filter pills)
+        if (state.vibeMatch && state.vibeMatch.reason) {
+          els.vibeBanner.hidden = false;
+          els.vibeReason.textContent = state.vibeMatch.reason;
+          const typeLabel = state.vibeMatch.type === "vocal" ? "Vocal" : "Instrumental";
+          const tempoMap = { slow: "Slow", medium: "Medium", fast: "Fast", "very-fast": "Very Fast" };
+          const tempoLabel = tempoMap[state.vibeMatch.tempo] || "Slow";
+          const energyParts = String(state.vibeMatch.energy || "1,2").split(",");
+          const energyLabel = energyParts.length > 1
+            ? `Energy ${energyParts[0]}-${energyParts[energyParts.length - 1]}`
+            : `Energy ${energyParts[0]}`;
+          els.vibePills.innerHTML = `
+            <span class="vibe-pill">${escapeHtml(typeLabel)}</span>
+            <span class="vibe-pill">${escapeHtml(tempoLabel)}</span>
+            <span class="vibe-pill">${escapeHtml(energyLabel)}</span>
+          `;
+        } else {
+          els.vibeBanner.hidden = true;
+        }
+
+        if (snap.loading) {
+          els.stTrackTitle.textContent = "Finding instrumental tracks…";
+          els.stTrackMeta.textContent = "SoundFreely";
+        } else if (snap.errorMsg) {
+          els.stTrackTitle.textContent = snap.errorMsg;
+          els.stTrackMeta.textContent = "Retry";
+        } else if (snap.track) {
+          els.stTrackTitle.textContent = snap.track.title;
+          const dur = els.stAudio.duration || snap.track.durationSec;
+          const cur = els.stAudio.currentTime || 0;
+          const countStr = snap.tracks.length > 1 ? ` · ${snap.index + 1}/${snap.tracks.length}` : "";
+          const tagStr = snap.sourceLabel ? `${snap.sourceLabel} · ` : `${snap.track.category} · `;
+          els.stTrackMeta.textContent = dur > 0
+            ? `${tagStr}${formatTime(cur)} / ${formatTime(dur)}${countStr}`
+            : `${snap.track.category}${countStr}`;
+        } else {
+          els.stTrackTitle.textContent = "Pick a preset or type a vibe";
+          els.stTrackMeta.textContent = "Instrumental";
+        }
+      }
+
+      function renderSprints() {
+        const hasSprints = state.sprints.length > 0;
+        els.btnClearSprints.hidden = !hasSprints;
+        els.sprintQueue.hidden = !hasSprints;
+        els.sprintQueue.innerHTML = "";
+
+        state.sprints.forEach((sp) => {
+          const li = document.createElement("li");
+          const isActive = sp.id === state.activeSprintId;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sprint-item pressable" + (isActive ? " is-active" : "");
+          btn.setAttribute("aria-pressed", String(isActive));
+          btn.innerHTML = `
+            <div class="sprint-item-main">
+              <span class="sprint-item-title">${escapeHtml(sp.title)}</span>
+              ${sp.deliverable ? `<span class="sprint-item-deliverable">${escapeHtml(sp.deliverable)}</span>` : ""}
+            </div>
+            <span class="sprint-min-pill">${sp.minutes}m</span>
+          `;
+          btn.addEventListener("click", () => selectSprint(sp.id));
+          li.appendChild(btn);
+          els.sprintQueue.appendChild(li);
+        });
+      }
+
+      function renderParkingLot() {
+        const count = state.distractions.length;
+        els.btnTriageNow.disabled = count === 0;
+        els.btnClearParking.hidden = count === 0 && !state.triage;
+        els.parkingList.innerHTML = "";
+
+        state.distractions.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "parking-chip";
+          li.innerHTML = `
+            <span class="parking-chip-text" title="${escapeAttr(item.text)}">${escapeHtml(item.text)}</span>
+            <button type="button" class="parking-chip-rm" aria-label="Remove parked distraction">&times;</button>
+          `;
+          li.querySelector(".parking-chip-rm").addEventListener("click", () => {
+            state.distractions = state.distractions.filter(d => d.id !== item.id);
+            saveState();
+            renderParkingLot();
+          });
+          els.parkingList.appendChild(li);
+        });
+
+        if (!state.triage) {
+          els.triageGrid.hidden = true;
+          if (!els.parkingStatus.classList.contains("is-error")) {
+            els.parkingStatus.textContent = count > 0
+              ? `${count} parked · auto-triages at 00:00 or click Triage Now`
+              : "";
+          }
+          return;
+        }
+
+        els.triageGrid.hidden = false;
+        const fillBucket = (ul, items) => {
+          ul.innerHTML = "";
+          if (!items || items.length === 0) {
+            ul.innerHTML = `<span class="triage-empty">None</span>`;
+            return;
+          }
+          items.forEach(text => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            ul.appendChild(li);
+          });
+        };
+        fillBucket(els.triageQuick, state.triage.quickBreakTasks);
+        fillBucket(els.triageDefer, state.triage.deferLater);
+        fillBucket(els.triageIgnore, state.triage.ignore);
       }
 
       function renderAll() {
@@ -4434,6 +6469,9 @@
         renderTimer();
         renderStats();
         renderAmbient();
+        renderSoundtrack();
+        renderSprints();
+        renderParkingLot();
         renderTasks();
         renderSettingsInputs();
       }
@@ -4476,10 +6514,14 @@
         els.settingsDrawer.setAttribute("aria-hidden", "true");
         els.shortcutsModal.classList.remove("is-open");
         els.shortcutsModal.setAttribute("aria-hidden", "true");
+        els.debriefModal.classList.remove("is-open");
+        els.debriefModal.setAttribute("aria-hidden", "true");
       }
 
       function isAnyModalOpen() {
-        return els.settingsDrawer.classList.contains("is-open") || els.shortcutsModal.classList.contains("is-open");
+        return els.settingsDrawer.classList.contains("is-open") ||
+          els.shortcutsModal.classList.contains("is-open") ||
+          els.debriefModal.classList.contains("is-open");
       }
 
       /* ============================================================
@@ -4556,6 +6598,114 @@
           saveState();
           AudioEngine.syncAmbient(true);
           renderAmbient();
+        });
+
+        // AI Vibe Checker (Gemini + SoundFreely)
+        els.vibeForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          Soundtrack.matchVibeWithAI(els.vibeTaskInput.value);
+        });
+
+        // Focus Soundtrack controls
+        els.stForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          state.soundtrack.preset = "";
+          state.vibeMatch = null;
+          saveState();
+          Soundtrack.fetchTracks(els.stBriefInput.value, { autoPlay: true });
+        });
+
+        els.stPresetBtns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.stPreset;
+            const preset = SOUNDTRACK_PRESETS[key];
+            if (!preset) return;
+            state.soundtrack.preset = key;
+            state.soundtrack.brief = preset.brief;
+            state.vibeMatch = null;
+            els.stBriefInput.value = preset.brief;
+            saveState();
+            Soundtrack.fetchTracks(preset.brief, { autoPlay: true });
+          });
+        });
+
+        // AI Goal-to-Sprint Breakdown
+        els.sprintForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          breakDownGoalWithAI(els.sprintGoalInput.value);
+        });
+
+        els.btnClearSprints.addEventListener("click", () => {
+          state.sprints = [];
+          state.activeSprintId = null;
+          els.sprintStatus.hidden = true;
+          saveState();
+          renderSprints();
+          renderTimer();
+        });
+
+        // AI Distraction Parking Lot
+        els.parkingForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = els.parkingInput.value.trim();
+          if (!text) return;
+          state.distractions.push({ id: cryptoId(), text: text.slice(0, 140) });
+          els.parkingInput.value = "";
+          els.parkingStatus.classList.remove("is-error");
+          saveState();
+          renderParkingLot();
+        });
+
+        els.btnTriageNow.addEventListener("click", () => triageDistractionsWithAI());
+
+        els.btnClearParking.addEventListener("click", () => {
+          state.distractions = [];
+          state.triage = null;
+          els.parkingStatus.textContent = "";
+          els.parkingStatus.classList.remove("is-error");
+          saveState();
+          renderParkingLot();
+        });
+
+        // AI Focus Debrief modal
+        els.btnOpenDebrief.addEventListener("click", openDebriefModal);
+        els.btnCloseDebrief.addEventListener("click", closeModals);
+        els.btnDebriefSkip.addEventListener("click", closeModals);
+        els.debriefForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          submitDebriefWithAI(els.debriefInput.value);
+        });
+        els.btnLoadNextSprint.addEventListener("click", loadNextSprintFromDebrief);
+
+        // Gemini API Key setting
+        els.setGeminiKey.addEventListener("change", () => {
+          setGeminiApiKey(els.setGeminiKey.value);
+          showToast(els.setGeminiKey.value.trim() ? "Gemini API key saved locally." : "Gemini API key cleared.");
+        });
+
+        els.btnStPlay.addEventListener("click", () => Soundtrack.togglePlay());
+        els.btnStNext.addEventListener("click", () => Soundtrack.nextTrack({ autoPlay: true }));
+
+        els.btnStAutoPause.addEventListener("click", () => {
+          state.soundtrack.autoPause = !state.soundtrack.autoPause;
+          saveState();
+          renderSoundtrack();
+        });
+
+        els.stVolume.addEventListener("input", () => {
+          const val = clamp(parseInt(els.stVolume.value, 10) || 0, 0, 100) / 100;
+          state.soundtrack.volume = val;
+          els.stAudio.volume = val;
+          saveState();
+        });
+
+        els.stProgressTrack.addEventListener("click", (e) => {
+          const dur = els.stAudio.duration;
+          if (!dur || !Number.isFinite(dur)) return;
+          const rect = els.stProgressTrack.getBoundingClientRect();
+          const frac = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+          els.stAudio.currentTime = frac * dur;
+          els.stProgressFill.style.transform = `scaleX(${frac})`;
         });
 
         // Task form
@@ -4768,10 +6918,37 @@
       }
 
       /* ============================================================
+         PUBLIC TIMER CONTROLLER API (Ready for Webcam Monitor Hook)
+         ============================================================ */
+      const TimerController = {
+        start: () => startTimer(),
+        pause: () => pauseTimer(),
+        reset: (opts) => resetTimer(opts),
+        onTick: (callback) => {
+          if (typeof callback !== "function") return () => {};
+          tickListeners.add(callback);
+          return () => tickListeners.delete(callback);
+        },
+        onPhaseComplete: (callback) => {
+          if (typeof callback !== "function") return () => {};
+          phaseCompleteListeners.add(callback);
+          return () => phaseCompleteListeners.delete(callback);
+        },
+        getState: () => ({
+          phase: state.timer.phase,
+          status: state.timer.status,
+          remainingSeconds: state.timer.remainingSeconds,
+          sessionTotalSeconds: state.timer.sessionTotalSeconds
+        })
+      };
+      window.HearthTimer = TimerController;
+
+      /* ============================================================
          BOOT (Skip state icon animations on first mount)
          ============================================================ */
       buildRingTicks();
       buildAmbientTiles();
+      Soundtrack.bindAudioEvents();
       reconcilePersistedTimerOnLoad();
       wireEvents();
       runWithoutTransitions(() => {
