@@ -4,183 +4,223 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hearth — Cozy Pomodoro</title>
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d46747'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fffaf5' stroke-width='6'/%3E%3C/svg%3E" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23bd4f30'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fffaf5' stroke-width='6'/%3E%3C/svg%3E" />
   <style>
     /* ============================================================
-       DESIGN TOKENS — Warm & Cozy Phase-Driven Paper Palettes
+       DESIGN TOKENS — WCAG AA+ Warm Paper & Cozy Dark Palettes
        ============================================================ */
     :root {
       --font-ui: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --radius-xl: 28px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --font-display: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+      /* Concentric radius scale: outer = inner + padding + border */
+      --radius-card: 28px;    /* 12px inner + 16px pad */
+      --radius-inner: 12px;
+      --radius-control: 12px;
+      --radius-sm: 8px;
       --radius-pill: 999px;
 
-      --shadow-card: 0 10px 30px -12px rgba(68, 42, 26, 0.12), 0 2px 6px rgba(68, 42, 26, 0.05);
-      --shadow-soft: 0 4px 14px -4px rgba(68, 42, 26, 0.12);
-      --shadow-handle: 0 3px 10px rgba(45, 25, 14, 0.24);
+      /* Layered elevation rings (Light mode defaults) */
+      --shadow-border:
+        0px 0px 0px 1px oklch(0 0 0 / 0.06),
+        0px 1px 2px -1px oklch(0 0 0 / 0.06),
+        0px 2px 4px 0px oklch(0 0 0 / 0.04);
+      --shadow-border-hover:
+        0px 0px 0px 1px oklch(0 0 0 / 0.09),
+        0px 2px 4px -1px oklch(0 0 0 / 0.08),
+        0px 4px 8px 0px oklch(0 0 0 / 0.06);
+      --shadow-hero:
+        0px 0px 0px 1px oklch(0 0 0 / 0.06),
+        0px 4px 12px -4px oklch(0.25 0.03 40 / 0.09),
+        0px 16px 36px -14px oklch(0.25 0.03 40 / 0.13);
+      --shadow-overlay:
+        0px 0px 0px 1px oklch(0 0 0 / 0.08),
+        0px 24px 60px -12px oklch(0.18 0.02 40 / 0.28);
 
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
-    /* Light Paper — Focus (Warm Apricot / Terracotta) */
+    /* Light Paper — Focus (Warm Apricot Linen + Grounded Terracotta) */
     html[data-theme="light"][data-phase="focus"] {
-      --bg-canvas: #f7ece2;
-      --bg-canvas-2: #f1dccb;
-      --surface: #fffaf5;
-      --surface-subtle: #f5ebe1;
-      --surface-hover: #eedfd1;
-      --ink: #38271f;
-      --ink-muted: #7a6255;
-      --ink-faint: #a89082;
-      --border: rgba(120, 80, 56, 0.14);
-      --border-strong: rgba(120, 80, 56, 0.24);
-      --accent: #d46646;
-      --accent-hover: #bf5637;
-      --accent-soft: rgba(212, 102, 70, 0.13);
-      --accent-soft-2: rgba(212, 102, 70, 0.22);
-      --accent-ink: #fffaf5;
-      --ring-track: rgba(212, 102, 70, 0.16);
-      --ring-extend: #b44729;
-      --success: #548a63;
-      --success-soft: rgba(84, 138, 99, 0.15);
-      --danger: #c64b4b;
-      --danger-soft: rgba(198, 75, 75, 0.12);
+      --bg-canvas: #f6ebe1;
+      --bg-canvas-2: #edd8c7;
+      --surface-hero: #fffbf7;
+      --surface: #fdf7f1;
+      --surface-subtle: #f3e8dd;
+      --surface-hover: #eadbce;
+      --ink: #2c1d16;
+      --ink-muted: #614b3f;
+      --ink-faint: #755e52;
+      --divider: rgba(96, 62, 42, 0.12);
+      --border-input: rgba(96, 62, 42, 0.36);
+      --border-strong: rgba(96, 62, 42, 0.28);
+      --accent: #bd4f30;
+      --accent-hover: #a64226;
+      --accent-soft: rgba(189, 79, 48, 0.11);
+      --accent-soft-2: rgba(189, 79, 48, 0.24);
+      --accent-ink: #fffaf6;
+      --ring-track: rgba(189, 79, 48, 0.14);
+      --ring-extend: #8e3319;
+      --ring-glow: rgba(189, 79, 48, 0.09);
+      --success: #2f6e44;
+      --success-soft: rgba(47, 110, 68, 0.13);
+      --danger: #b53838;
+      --danger-soft: rgba(181, 56, 56, 0.12);
     }
 
-    /* Light Paper — Short Break (Soft Sage Leaf) */
+    /* Light Paper — Short Break (Soft Eucalyptus Sage) */
     html[data-theme="light"][data-phase="short"] {
-      --bg-canvas: #e7f0e6;
-      --bg-canvas-2: #d8e7d6;
-      --surface: #f9fcf8;
-      --surface-subtle: #ecf4eb;
-      --surface-hover: #e1ecdf;
-      --ink: #233327;
-      --ink-muted: #5a7260;
-      --ink-faint: #899f8e;
-      --border: rgba(58, 96, 68, 0.14);
-      --border-strong: rgba(58, 96, 68, 0.24);
-      --accent: #568a65;
-      --accent-hover: #477655;
-      --accent-soft: rgba(86, 138, 101, 0.14);
-      --accent-soft-2: rgba(86, 138, 101, 0.24);
-      --accent-ink: #f9fcf8;
-      --ring-track: rgba(86, 138, 101, 0.16);
-      --ring-extend: #396547;
-      --success: #467d56;
-      --success-soft: rgba(70, 125, 86, 0.15);
-      --danger: #c15454;
-      --danger-soft: rgba(193, 84, 84, 0.12);
+      --bg-canvas: #e6efe5;
+      --bg-canvas-2: #d6e6d5;
+      --surface-hero: #fafdfb;
+      --surface: #f4faf4;
+      --surface-subtle: #e8f2e7;
+      --surface-hover: #dcead9;
+      --ink: #1a2b1e;
+      --ink-muted: #425a48;
+      --ink-faint: #516b57;
+      --divider: rgba(44, 82, 54, 0.12);
+      --border-input: rgba(44, 82, 54, 0.36);
+      --border-strong: rgba(44, 82, 54, 0.28);
+      --accent: #396e49;
+      --accent-hover: #2d5c3b;
+      --accent-soft: rgba(57, 110, 73, 0.12);
+      --accent-soft-2: rgba(57, 110, 73, 0.24);
+      --accent-ink: #f8fcf9;
+      --ring-track: rgba(57, 110, 73, 0.14);
+      --ring-extend: #244d31;
+      --ring-glow: rgba(57, 110, 73, 0.08);
+      --success: #2e6b42;
+      --success-soft: rgba(46, 107, 66, 0.14);
+      --danger: #b23c3c;
+      --danger-soft: rgba(178, 60, 60, 0.12);
     }
 
-    /* Light Paper — Long Break (Misty Dusk-Blue) */
+    /* Light Paper — Long Break (Misty Slate Dusk-Blue) */
     html[data-theme="light"][data-phase="long"] {
-      --bg-canvas: #e6ecf3;
-      --bg-canvas-2: #d7e2ee;
-      --surface: #f8fafd;
-      --surface-subtle: #ecf1f7;
-      --surface-hover: #e0e8f2;
-      --ink: #24303e;
-      --ink-muted: #5b6c81;
-      --ink-faint: #8998ac;
-      --border: rgba(58, 80, 110, 0.14);
-      --border-strong: rgba(58, 80, 110, 0.24);
-      --accent: #5778a2;
-      --accent-hover: #48668e;
-      --accent-soft: rgba(87, 120, 162, 0.14);
-      --accent-soft-2: rgba(87, 120, 162, 0.24);
-      --accent-ink: #f8fafd;
-      --ring-track: rgba(87, 120, 162, 0.16);
-      --ring-extend: #3c5980;
-      --success: #548a63;
-      --success-soft: rgba(84, 138, 99, 0.15);
-      --danger: #c2555a;
-      --danger-soft: rgba(194, 85, 90, 0.12);
+      --bg-canvas: #e5ebf3;
+      --bg-canvas-2: #d5e0ee;
+      --surface-hero: #fafcff;
+      --surface: #f4f7fc;
+      --surface-subtle: #e7eef6;
+      --surface-hover: #dbe5f1;
+      --ink: #1b2736;
+      --ink-muted: #425368;
+      --ink-faint: #52647b;
+      --divider: rgba(44, 68, 98, 0.12);
+      --border-input: rgba(44, 68, 98, 0.36);
+      --border-strong: rgba(44, 68, 98, 0.28);
+      --accent: #3d5f8a;
+      --accent-hover: #304f76;
+      --accent-soft: rgba(61, 95, 138, 0.12);
+      --accent-soft-2: rgba(61, 95, 138, 0.24);
+      --accent-ink: #f8fbff;
+      --ring-track: rgba(61, 95, 138, 0.14);
+      --ring-extend: #274163;
+      --ring-glow: rgba(61, 95, 138, 0.08);
+      --success: #2f6e44;
+      --success-soft: rgba(47, 110, 68, 0.13);
+      --danger: #b23c42;
+      --danger-soft: rgba(178, 60, 66, 0.12);
     }
 
-    /* Cozy Dark — Warm Espresso / Charcoal with Subtle Phase Shifts */
+    /* Cozy Dark — Crisp White Hairline Rings + Warm Espresso Canvas */
     html[data-theme="dark"] {
-      --shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.24);
-      --shadow-soft: 0 4px 14px -4px rgba(0, 0, 0, 0.35);
-      --shadow-handle: 0 3px 12px rgba(0, 0, 0, 0.5);
+      --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+      --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+      --shadow-hero:
+        0 0 0 1px oklch(1 0 0 / 0.10),
+        0 18px 40px -16px oklch(0 0 0 / 0.52);
+      --shadow-overlay:
+        0 0 0 1px oklch(1 0 0 / 0.12),
+        0 24px 64px -10px oklch(0 0 0 / 0.65);
     }
 
     html[data-theme="dark"][data-phase="focus"] {
-      --bg-canvas: #221a17;
-      --bg-canvas-2: #2d211c;
-      --surface: #2d231f;
-      --surface-subtle: #372b26;
-      --surface-hover: #43352e;
-      --ink: #f5ebe2;
-      --ink-muted: #baa597;
-      --ink-faint: #8a7568;
-      --border: rgba(246, 224, 206, 0.10);
-      --border-strong: rgba(246, 224, 206, 0.20);
-      --accent: #e48464;
-      --accent-hover: #ee9476;
-      --accent-soft: rgba(228, 132, 100, 0.18);
-      --accent-soft-2: rgba(228, 132, 100, 0.28);
-      --accent-ink: #231814;
-      --ring-track: rgba(228, 132, 100, 0.18);
-      --ring-extend: #f3a68a;
-      --success: #7db88d;
-      --success-soft: rgba(125, 184, 141, 0.18);
-      --danger: #e07878;
-      --danger-soft: rgba(224, 120, 120, 0.16);
+      --bg-canvas: #1d1613;
+      --bg-canvas-2: #281e19;
+      --surface-hero: #29201c;
+      --surface: #241c18;
+      --surface-subtle: #312621;
+      --surface-hover: #3c2f29;
+      --ink: #f6ede5;
+      --ink-muted: #c8b4a6;
+      --ink-faint: #a79284;
+      --divider: rgba(248, 228, 212, 0.10);
+      --border-input: rgba(248, 228, 212, 0.28);
+      --border-strong: rgba(248, 228, 212, 0.24);
+      --accent: #eb8e6e;
+      --accent-hover: #f39e80;
+      --accent-soft: rgba(235, 142, 110, 0.16);
+      --accent-soft-2: rgba(235, 142, 110, 0.30);
+      --accent-ink: #1e130f;
+      --ring-track: rgba(235, 142, 110, 0.16);
+      --ring-extend: #f8b49b;
+      --ring-glow: rgba(235, 142, 110, 0.11);
+      --success: #84c595;
+      --success-soft: rgba(132, 197, 149, 0.16);
+      --danger: #eb8686;
+      --danger-soft: rgba(235, 134, 134, 0.16);
     }
 
     html[data-theme="dark"][data-phase="short"] {
-      --bg-canvas: #18211b;
-      --bg-canvas-2: #202d24;
-      --surface: #212c25;
-      --surface-subtle: #2b3930;
-      --surface-hover: #35463b;
-      --ink: #eaf2eb;
-      --ink-muted: #a1b8a6;
-      --ink-faint: #738a78;
-      --border: rgba(220, 240, 224, 0.10);
-      --border-strong: rgba(220, 240, 224, 0.20);
-      --accent: #7db68c;
-      --accent-hover: #90c59e;
-      --accent-soft: rgba(125, 182, 140, 0.18);
-      --accent-soft-2: rgba(125, 182, 140, 0.28);
-      --accent-ink: #142117;
-      --ring-track: rgba(125, 182, 140, 0.18);
-      --ring-extend: #a6d4b2;
-      --success: #82bf93;
-      --success-soft: rgba(130, 191, 147, 0.18);
-      --danger: #df7b7b;
-      --danger-soft: rgba(223, 123, 123, 0.16);
+      --bg-canvas: #141c17;
+      --bg-canvas-2: #1c2820;
+      --surface-hero: #1e2922;
+      --surface: #1a241e;
+      --surface-subtle: #25332a;
+      --surface-hover: #2f3f35;
+      --ink: #ecf4ed;
+      --ink-muted: #adc4b2;
+      --ink-faint: #8fa995;
+      --divider: rgba(224, 244, 228, 0.10);
+      --border-input: rgba(224, 244, 228, 0.28);
+      --border-strong: rgba(224, 244, 228, 0.24);
+      --accent: #84c294;
+      --accent-hover: #96cf9f;
+      --accent-soft: rgba(132, 194, 148, 0.16);
+      --accent-soft-2: rgba(132, 194, 148, 0.30);
+      --accent-ink: #101d14;
+      --ring-track: rgba(132, 194, 148, 0.16);
+      --ring-extend: #adddb9;
+      --ring-glow: rgba(132, 194, 148, 0.10);
+      --success: #88c99a;
+      --success-soft: rgba(136, 201, 154, 0.16);
+      --danger: #ea8888;
+      --danger-soft: rgba(234, 136, 136, 0.16);
     }
 
     html[data-theme="dark"][data-phase="long"] {
-      --bg-canvas: #191f27;
-      --bg-canvas-2: #212935;
-      --surface: #222a35;
-      --surface-subtle: #2c3543;
-      --surface-hover: #374253;
-      --ink: #ebf0f7;
-      --ink-muted: #a1b2c9;
-      --ink-faint: #73849c;
-      --border: rgba(220, 232, 248, 0.10);
-      --border-strong: rgba(220, 232, 248, 0.20);
-      --accent: #84a6d1;
-      --accent-hover: #97b6dd;
-      --accent-soft: rgba(132, 166, 209, 0.18);
-      --accent-soft-2: rgba(132, 166, 209, 0.28);
-      --accent-ink: #141c27;
-      --ring-track: rgba(132, 166, 209, 0.18);
-      --ring-extend: #abc6e8;
-      --success: #7db88d;
-      --success-soft: rgba(125, 184, 141, 0.18);
-      --danger: #df7d81;
-      --danger-soft: rgba(223, 125, 129, 0.16);
+      --bg-canvas: #151b23;
+      --bg-canvas-2: #1d2531;
+      --surface-hero: #1f2733;
+      --surface: #1b222d;
+      --surface-subtle: #26303f;
+      --surface-hover: #303c4e;
+      --ink: #edf2f9;
+      --ink-muted: #aebfd5;
+      --ink-faint: #90a4be;
+      --divider: rgba(224, 236, 250, 0.10);
+      --border-input: rgba(224, 236, 250, 0.28);
+      --border-strong: rgba(224, 236, 250, 0.24);
+      --accent: #8cb0dc;
+      --accent-hover: #9fc0e6;
+      --accent-soft: rgba(140, 176, 220, 0.16);
+      --accent-soft-2: rgba(140, 176, 220, 0.30);
+      --accent-ink: #111a25;
+      --ring-track: rgba(140, 176, 220, 0.16);
+      --ring-extend: #b2ceee;
+      --ring-glow: rgba(140, 176, 220, 0.10);
+      --success: #84c595;
+      --success-soft: rgba(132, 197, 149, 0.16);
+      --danger: #ea8a8e;
+      --danger-soft: rgba(234, 138, 142, 0.16);
     }
 
     /* ============================================================
-       BASE & PAPER TEXTURE
+       BASE, TYPOGRAPHY & PAPER TEXTURE
        ============================================================ */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -196,12 +236,15 @@
       font-family: var(--font-ui);
       color: var(--ink);
       background:
-        radial-gradient(circle at 16% 12%, var(--bg-canvas-2) 0%, transparent 52%),
-        radial-gradient(circle at 88% 84%, var(--bg-canvas-2) 0%, transparent 48%),
+        radial-gradient(ellipse 70% 55% at 20% 8%, var(--bg-canvas-2) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 88% 90%, var(--bg-canvas-2) 0%, transparent 60%),
         var(--bg-canvas);
-      transition: background-color 0.6s ease, color 0.35s ease;
-      line-height: 1.45;
+      transition-property: background-color, color;
+      transition-duration: 260ms;
+      transition-timing-function: ease;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
 
@@ -212,7 +255,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.032;
+      opacity: 0.028;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
@@ -226,6 +269,11 @@
       border: none;
       background: none;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
     }
 
     :focus-visible {
@@ -233,19 +281,107 @@
       outline-offset: 2px;
     }
 
+    /* Consistent rendered icon strokes matching text weight */
+    .ui-icon path,
+    .ui-icon circle,
+    .ui-icon line,
+    .ui-icon polyline,
+    .ui-icon polygon,
+    .ui-icon rect {
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* Shared contextual icon cross-fade container */
+    .icon-swap {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-swap-layer {
+      grid-area: 1 / 1;
+      display: grid;
+      place-items: center;
+      transition-property: opacity;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
+    }
+
+    .icon-swap-layer.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .icon-swap-layer.is-shown {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .icon-swap-layer {
+        transition-property: opacity, transform, filter;
+        transition-duration: 200ms;
+        transition-timing-function: var(--ease-out);
+      }
+
+      .icon-swap-layer.is-hidden {
+        transform: scale(0.9);
+        filter: blur(2px);
+      }
+
+      .icon-swap-layer.is-shown {
+        transform: scale(1);
+        filter: blur(0px);
+      }
+    }
+
+    /* Staged first-load entrance (3 semantic chunks, 60ms apart) */
+    .stagger-in {
+      animation: fade-in 260ms ease both;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stagger-in {
+        animation-name: fade-in-up;
+        animation-duration: 300ms;
+        animation-timing-function: var(--ease-out);
+      }
+    }
+
+    .stagger-1 { animation-delay: 0ms; }
+    .stagger-2 { animation-delay: 60ms; }
+    .stagger-3 { animation-delay: 120ms; }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    /* Tactile button press: transform scale(0.97) over 160ms var(--ease-out) */
+    @media (prefers-reduced-motion: no-preference) {
+      .pressable:not(:disabled):active {
+        transform: scale(0.97);
+      }
+    }
+
     /* ============================================================
-       APP SHELL — Fits 1 Desktop Viewport Cleanly
+       APP SHELL — Editorial 1-Viewport Layout
        ============================================================ */
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 22px 24px;
+      padding: 20px 28px 28px;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 20px;
     }
 
     /* Header Bar */
@@ -253,49 +389,52 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 4px 2px;
+      gap: 16px;
+      padding: 2px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       user-select: none;
     }
 
     .brand-mark {
       width: 36px;
       height: 36px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--accent);
       color: var(--accent-ink);
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow-soft);
-      transition: background-color 0.5s ease, transform 0.25s var(--ease-spring);
-    }
-
-    .brand:hover .brand-mark {
-      transform: rotate(-6deg) scale(1.05);
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.2), var(--shadow-border);
+      transition-property: background-color, transform;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out);
     }
 
     .brand-text {
       display: flex;
-      flex-direction: column;
-      line-height: 1.15;
+      align-items: baseline;
+      gap: 9px;
+      flex-wrap: wrap;
     }
 
     .brand-name {
-      font-size: 1.12rem;
-      font-weight: 750;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 760;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
     }
 
     .brand-sub {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
       font-weight: 500;
+      letter-spacing: -0.005em;
     }
 
     .topbar-actions {
@@ -304,52 +443,52 @@
       gap: 8px;
     }
 
+    /* Optical padding: 2px tighter on leading icon side */
     .icon-btn {
-      height: 38px;
-      min-width: 38px;
-      padding: 0 11px;
+      height: 36px;
+      min-width: 36px;
+      padding-inline-start: 11px;
+      padding-inline-end: 13px;
       border-radius: var(--radius-pill);
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
       color: var(--ink-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 0.84rem;
+      gap: 7px;
+      font-size: 0.82rem;
       font-weight: 600;
-      box-shadow: 0 2px 6px rgba(40, 25, 15, 0.04);
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring), border-color 0.2s ease;
+      transition-property: background-color, color, box-shadow, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
-    .icon-btn:hover {
-      background: var(--surface-hover);
-      color: var(--ink);
-      transform: translateY(-1px);
-    }
-
-    .icon-btn:active {
-      transform: translateY(0) scale(0.96);
+    .icon-btn--square {
+      width: 36px;
+      padding-inline: 0;
     }
 
     .icon-btn.is-active {
       background: var(--accent-soft);
       color: var(--accent);
       border-color: var(--accent-soft-2);
+      box-shadow: none;
     }
 
     .icon-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
-    /* Two-Column Main Workspace */
+    /* Two-Column Workspace — Hero Left, Calm Utility Right */
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+      gap: 24px;
       align-items: start;
     }
 
@@ -360,87 +499,126 @@
       min-width: 0;
     }
 
-    /* Cozy Paper Card */
+    /* Elevated Surfaces — Shadows for Elevation, Transparent Border for Forced Colors */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
-      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.35s ease;
+      border: 1px solid transparent;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-border);
+      transition-property: background-color, box-shadow;
+      transition-duration: 250ms;
+      transition-timing-function: ease;
+    }
+
+    .card--hero {
+      background: var(--surface-hero);
+      box-shadow: var(--shadow-hero);
     }
 
     /* ============================================================
-       TIMER HERO CARD
+       TIMER HERO CARD — Undisputed Visual Anchor
        ============================================================ */
     .timer-card {
-      padding: 20px 24px 22px;
+      padding: 24px 28px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       position: relative;
       overflow: hidden;
     }
 
-    /* Phase Segmented Switcher */
+    /* Soft ambient light halo behind dial */
+    .timer-card::before {
+      content: "";
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      width: 340px;
+      height: 340px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--ring-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Phase Segmented Control — Clip-Path Active Copy (in-sync background + text) */
     .phase-tabs {
-      display: inline-grid;
+      position: relative;
+      z-index: 1;
+      display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: var(--surface-subtle);
       padding: 4px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      gap: 4px;
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.05);
       width: 100%;
-      max-width: 370px;
+      max-width: 376px;
     }
 
     .phase-tab {
       padding: 8px 12px;
       border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 650;
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--ink-muted);
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-spring), box-shadow 0.25s ease;
       white-space: nowrap;
+      text-align: center;
+      transition-property: color, background-color;
+      transition-duration: 140ms;
+      transition-timing-function: ease;
     }
 
-    .phase-tab:hover:not(.is-active) {
-      color: var(--ink);
-      background: var(--surface-hover);
+    .phase-tabs-active {
+      position: absolute;
+      inset: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      pointer-events: none;
+      background: var(--surface-hero);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-border);
+      clip-path: inset(0 66.667% 0 0 round 999px);
     }
 
-    .phase-tab.is-active {
-      background: var(--surface);
+    @media (prefers-reduced-motion: no-preference) {
+      .phase-tabs-active {
+        transition-property: clip-path, background-color;
+        transition-duration: 250ms, 250ms;
+        transition-timing-function: var(--ease-in-out), ease;
+      }
+    }
+
+    .phase-tabs-active .phase-tab-copy {
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 680;
       color: var(--accent);
-      box-shadow: 0 2px 8px rgba(45, 25, 14, 0.08);
+      white-space: nowrap;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition-property: color;
+      transition-duration: 250ms;
+      transition-timing-function: ease;
+    }
+
+    .phase-tabs.is-instant .phase-tabs-active {
+      transition-duration: 0ms;
     }
 
     /* Draggable SVG Ring */
     .ring-stage {
       position: relative;
-      width: 268px;
-      height: 268px;
+      z-index: 1;
+      width: 292px;
+      height: 292px;
       display: grid;
       place-items: center;
       user-select: none;
       touch-action: none;
-    }
-
-    .ring-stage.is-celebrating::after {
-      content: "";
-      position: absolute;
-      inset: 14px;
-      border-radius: 50%;
-      border: 3px solid var(--accent);
-      opacity: 0;
-      animation: ringPulse 0.9s var(--ease-smooth) 2;
-      pointer-events: none;
-    }
-
-    @keyframes ringPulse {
-      0% { transform: scale(0.94); opacity: 0.65; }
-      100% { transform: scale(1.14); opacity: 0; }
     }
 
     .timer-svg {
@@ -451,42 +629,56 @@
 
     .ring-ticks line {
       stroke: var(--ink-faint);
-      opacity: 0.35;
+      opacity: 0.28;
       stroke-linecap: round;
     }
 
     .ring-ticks line.major {
-      opacity: 0.6;
+      opacity: 0.52;
     }
 
     .ring-track {
       fill: none;
       stroke: var(--ring-track);
-      stroke-width: 13;
+      stroke-width: 11;
       cursor: pointer;
     }
 
     .ring-progress {
       fill: none;
       stroke: var(--accent);
-      stroke-width: 13;
+      stroke-width: 11;
       stroke-linecap: round;
       pointer-events: none;
-      transition: stroke 0.5s ease;
+      transition-property: stroke;
+      transition-duration: 250ms;
+      transition-timing-function: ease;
+    }
+
+    .ring-pulse-ring {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      opacity: 0;
+      pointer-events: none;
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
     .ring-extend {
       fill: none;
       stroke: var(--ring-extend);
-      stroke-width: 13;
+      stroke-width: 11;
       stroke-linecap: round;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, stroke 0.5s ease;
+      transition-property: opacity, stroke;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-out);
     }
 
     .ring-extend.is-visible {
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .ring-handle-hit {
@@ -500,68 +692,97 @@
     }
 
     .ring-handle {
-      fill: var(--surface);
+      fill: var(--surface-hero);
       stroke: var(--accent);
-      stroke-width: 4.5;
-      filter: drop-shadow(0 3px 6px rgba(45, 25, 14, 0.22));
-      transition: r 0.18s var(--ease-spring), stroke 0.4s ease, fill 0.35s ease;
+      stroke-width: 4;
+      filter: drop-shadow(0 2px 5px oklch(0 0 0 / 0.2));
+      transition-property: r, stroke, fill;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
       pointer-events: none;
     }
 
     .ring-handle-inner {
       fill: var(--accent);
-      transition: r 0.18s var(--ease-spring), fill 0.4s ease;
+      transition-property: r, fill;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
       pointer-events: none;
     }
 
-    .ring-stage:hover .ring-handle,
     .ring-stage.is-dragging .ring-handle {
-      r: 12.5;
+      r: 12;
     }
 
     .ring-stage.is-dragging .ring-handle-inner {
-      r: 4.5;
+      r: 4.2;
     }
 
-    /* Center Countdown Readout */
+    /* Center Countdown Readout — Refined Display Scale */
     .ring-center {
       position: absolute;
-      inset: 38px;
+      inset: 42px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       pointer-events: none;
-      gap: 4px;
+      gap: 6px;
+      transition-property: opacity;
+      transition-duration: 160ms;
+      transition-timing-function: ease;
+    }
+
+    .ring-center.is-switching {
+      opacity: 0.55;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ring-center {
+        transition-property: opacity, filter;
+        transition-duration: 160ms;
+        transition-timing-function: ease;
+      }
+
+      .ring-center.is-switching {
+        opacity: 0.65;
+        filter: blur(2px);
+      }
     }
 
     .phase-kicker {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--accent);
-      transition: color 0.4s ease;
+      transition-property: color;
+      transition-duration: 250ms;
+      transition-timing-function: ease;
     }
 
     .time-digits {
-      font-size: 3.65rem;
+      font-family: var(--font-display);
+      font-size: 4.15rem;
       font-weight: 750;
-      letter-spacing: -0.03em;
-      line-height: 1.02;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1;
       color: var(--ink);
     }
 
     .ring-hint {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 550;
       color: var(--ink-muted);
-      min-height: 1.2em;
+      min-height: 1.4em;
       padding: 2px 10px;
       border-radius: var(--radius-pill);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition-property: background-color, color;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
     }
 
     .ring-stage.is-dragging .ring-hint {
@@ -570,23 +791,30 @@
       font-weight: 650;
     }
 
-    /* Active Task Pill inside Timer Card */
+    /* Active Task Pill inside Timer Hero */
     .active-task-pill {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       max-width: 100%;
-      padding: 6px 14px;
+      padding-block: 7px;
+      padding-inline-start: 12px;
+      padding-inline-end: 14px;
       border-radius: var(--radius-pill);
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       font-size: 0.84rem;
       color: var(--ink-muted);
+      transition-property: background-color, color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
     .active-task-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
@@ -594,15 +822,16 @@
 
     .active-task-pill.is-empty .active-task-dot {
       background: var(--ink-faint);
+      opacity: 0.55;
     }
 
     .active-task-name {
       color: var(--ink);
-      font-weight: 650;
+      font-weight: 620;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 260px;
+      max-width: 280px;
     }
 
     .active-task-pill.is-empty .active-task-name {
@@ -612,38 +841,49 @@
 
     /* Primary Timer Controls */
     .timer-controls {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       margin-top: 2px;
     }
 
+    /* Optical padding: 2px less on leading icon side */
     .btn-primary {
-      height: 50px;
-      min-width: 154px;
-      padding: 0 28px;
+      height: 52px;
+      min-width: 162px;
+      padding-inline-start: 24px;
+      padding-inline-end: 28px;
       border-radius: var(--radius-pill);
       background: var(--accent);
       color: var(--accent-ink);
       font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.005em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      box-shadow: 0 8px 20px -6px var(--accent-soft-2), 0 3px 0 rgba(0, 0, 0, 0.09);
-      transition: background-color 0.25s ease, transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+      gap: 10px;
+      border: 1px solid transparent;
+      box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.22),
+        0 6px 18px -6px var(--accent-soft-2),
+        0 2px 4px oklch(0 0 0 / 0.08);
+      transition-property: background-color, box-shadow, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
+    .btn-primary svg {
+      width: 18px;
+      height: 18px;
     }
 
-    .btn-primary:active {
-      transform: translateY(1px) scale(0.98);
+    /* Optical alignment: play triangle shifted 2px toward its point (physical) */
+    .play-triangle-nudge {
+      transform: translateX(2px);
     }
 
     .btn-secondary {
@@ -651,34 +891,27 @@
       width: 44px;
       border-radius: 50%;
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
       color: var(--ink-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+      transition-property: background-color, color, box-shadow, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      color: var(--ink);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary:active {
-      transform: scale(0.94);
-    }
-
-    .btn-secondary svg, .btn-primary svg {
-      width: 19px;
-      height: 19px;
+    .btn-secondary svg {
+      width: 18px;
+      height: 18px;
     }
 
     /* ============================================================
-       AMBIENT MINI-MIXER CARD
+       AMBIENT MINI-MIXER CARD (Concentric: 16px pad + 12px inner = 28px)
        ============================================================ */
     .ambient-card {
-      padding: 16px 20px 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -689,46 +922,48 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding-inline: 2px;
     }
 
     .section-title {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.92rem;
+      font-size: 0.78rem;
       font-weight: 720;
-      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
     }
 
     .section-title svg {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       color: var(--accent);
     }
 
     .ambient-head-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .pill-toggle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding-block: 5px;
+      padding-inline-start: 9px;
+      padding-inline-end: 11px;
       border-radius: var(--radius-pill);
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       font-size: 0.76rem;
-      font-weight: 650;
+      font-weight: 620;
       color: var(--ink-muted);
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .pill-toggle:hover {
-      background: var(--surface-hover);
-      color: var(--ink);
+      transition-property: background-color, color, border-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
     .pill-toggle.is-on {
@@ -738,8 +973,8 @@
     }
 
     .pill-toggle .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: currentColor;
       opacity: 0.45;
@@ -756,14 +991,16 @@
     }
 
     .sound-tile {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      border-radius: var(--radius-inner);
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      gap: 10px;
+      transition-property: background-color, border-color;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
     }
 
     .sound-tile.is-active {
@@ -781,31 +1018,38 @@
     .sound-toggle-btn {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.83rem;
-      font-weight: 650;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 620;
       color: var(--ink);
       text-align: left;
       flex: 1;
       min-width: 0;
+      transition-property: transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
+    /* Circular icon badge avoids competing rectangular corner radius inside tile */
     .sound-icon {
       width: 26px;
       height: 26px;
-      border-radius: 8px;
-      background: var(--surface);
+      border-radius: 50%;
+      background: var(--surface-hero);
       color: var(--ink-muted);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+      box-shadow: var(--shadow-border);
+      transition-property: background-color, color;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
     }
 
     .sound-tile.is-active .sound-icon {
       background: var(--accent);
       color: var(--accent-ink);
-      transform: scale(1.05);
+      box-shadow: none;
     }
 
     .sound-icon svg {
@@ -814,8 +1058,8 @@
     }
 
     .sound-status-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 680;
       color: var(--ink-faint);
       font-variant-numeric: tabular-nums;
     }
@@ -829,7 +1073,7 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
       background: var(--border-strong);
       outline: none;
@@ -843,13 +1087,11 @@
       height: 15px;
       border-radius: 50%;
       background: var(--accent);
-      border: 2.5px solid var(--surface);
-      box-shadow: 0 2px 5px rgba(30, 18, 10, 0.25);
-      transition: transform 0.15s var(--ease-spring);
-    }
-
-    input[type="range"].cozy-range::-webkit-slider-thumb:hover {
-      transform: scale(1.18);
+      border: 2.5px solid var(--surface-hero);
+      box-shadow: 0 1px 4px oklch(0 0 0 / 0.25);
+      transition-property: transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
     input[type="range"].cozy-range::-moz-range-thumb {
@@ -857,57 +1099,68 @@
       height: 15px;
       border-radius: 50%;
       background: var(--accent);
-      border: 2.5px solid var(--surface);
-      box-shadow: 0 2px 5px rgba(30, 18, 10, 0.25);
+      border: 2.5px solid var(--surface-hero);
+      box-shadow: 0 1px 4px oklch(0 0 0 / 0.25);
     }
 
     .ambient-footnote {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-height: 1.2em;
+      padding-inline: 2px;
+      min-height: 1.3em;
     }
 
     /* ============================================================
-       DAILY STATS CARD
+       TODAY'S RHYTHM — Clean Hairline Editorial Stat Strip
        ============================================================ */
     .stats-card {
-      padding: 18px 20px;
+      padding: 18px 20px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
+    .stats-date {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Editorial hairline-divided strip (replaces cluttered box-in-box cards) */
     .stats-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      padding-block: 4px;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
     }
 
     .metric-box {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      padding: 10px 8px;
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       gap: 2px;
     }
 
+    .metric-box:not(:first-child) {
+      padding-inline-start: 14px;
+      border-left: 1px solid var(--divider);
+    }
+
     .metric-value {
-      font-size: 1.32rem;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
       font-weight: 760;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
     }
 
     .metric-label {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 560;
       color: var(--ink-muted);
     }
 
@@ -915,7 +1168,7 @@
     .progress-rows {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .cycle-row {
@@ -923,7 +1176,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
+      font-weight: 560;
       color: var(--ink-muted);
     }
 
@@ -935,56 +1189,61 @@
     }
 
     .cycle-dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: var(--surface-subtle);
+      background: transparent;
       border: 2px solid var(--border-strong);
-      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-spring);
+      transition-property: background-color, border-color;
+      transition-duration: 240ms;
+      transition-timing-function: ease;
     }
 
     .cycle-dot.is-filled {
       background: var(--accent);
       border-color: var(--accent);
-      transform: scale(1.08);
     }
 
     .goal-bar-wrap {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .goal-bar-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
     .goal-track {
-      height: 8px;
+      height: 7px;
       border-radius: var(--radius-pill);
       background: var(--surface-subtle);
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
     .goal-fill {
       height: 100%;
-      width: 0%;
+      width: 100%;
       border-radius: var(--radius-pill);
       background: var(--accent);
-      transition: width 0.5s var(--ease-smooth), background-color 0.45s ease;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition-property: transform, background-color;
+      transition-duration: 280ms, 250ms;
+      transition-timing-function: var(--ease-out), ease;
     }
 
     /* ============================================================
-       TASK LIST CARD
+       TASK LIST CARD (Concentric: 16px pad + 12px inner = 28px)
        ============================================================ */
     .tasks-card {
-      padding: 18px 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -996,17 +1255,20 @@
       gap: 8px;
     }
 
+    /* Form inputs keep structural borders with >= 3:1 non-text contrast */
     .task-input {
       flex: 1;
       min-width: 0;
       height: 40px;
       padding: 0 13px;
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background: var(--surface-hero);
+      border: 1px solid var(--border-input);
       font-size: 0.88rem;
       color: var(--ink);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition-property: border-color, box-shadow;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
     }
 
     .task-input::placeholder {
@@ -1016,42 +1278,40 @@
     .task-input:focus {
       outline: none;
       border-color: var(--accent);
-      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
+    /* Concentric stepper: 8px inner + 4px pad + 1px border = 13px */
     .est-stepper {
       display: inline-flex;
       align-items: center;
       height: 40px;
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 0 4px;
+      border-radius: 13px;
+      background: var(--surface-hero);
+      border: 1px solid var(--border-input);
+      padding: 4px;
       gap: 2px;
       flex-shrink: 0;
     }
 
     .est-btn {
-      width: 24px;
-      height: 28px;
-      border-radius: 7px;
+      width: 26px;
+      height: 30px;
+      border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--ink-muted);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .est-btn:hover {
-      background: var(--surface-hover);
-      color: var(--ink);
+      transition-property: background-color, color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
     .est-val {
       min-width: 24px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
@@ -1059,35 +1319,31 @@
 
     .btn-add {
       height: 40px;
-      padding: 0 15px;
-      border-radius: var(--radius-md);
+      padding: 0 16px;
+      border-radius: var(--radius-control);
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       flex-shrink: 0;
-      transition: background-color 0.2s ease, transform 0.18s var(--ease-spring);
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.18);
+      transition-property: background-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
-    .btn-add:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-add:active {
-      transform: scale(0.96);
-    }
-
-    /* Task List Scroll Container */
+    /* Scrollable Task List with Overscroll Containment */
     .task-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       max-height: 300px;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding-right: 2px;
     }
 
@@ -1101,28 +1357,28 @@
     }
 
     .task-empty {
-      padding: 22px 14px;
+      padding: 24px 16px;
       text-align: center;
       color: var(--ink-muted);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       background: var(--surface-subtle);
       border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-inner);
+      text-wrap: balance;
     }
 
+    /* High-frequency row transitions kept <= 140ms on background/border */
     .task-item {
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 9px 11px;
-      border-radius: var(--radius-md);
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: var(--radius-inner);
       background: var(--surface-subtle);
       border: 1.5px solid transparent;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, opacity 0.2s ease;
-    }
-
-    .task-item:hover {
-      background: var(--surface-hover);
+      transition-property: background-color, border-color, opacity;
+      transition-duration: 130ms;
+      transition-timing-function: ease;
     }
 
     .task-item.is-active {
@@ -1131,12 +1387,11 @@
     }
 
     .task-item.is-completed {
-      opacity: 0.62;
+      opacity: 0.65;
     }
 
     .task-item.is-dragging {
       opacity: 0.45;
-      transform: scale(0.98);
     }
 
     .task-item.drag-over {
@@ -1151,34 +1406,30 @@
       place-items: center;
       flex-shrink: 0;
       padding: 2px;
-    }
-
-    .task-drag-grip:hover {
-      color: var(--ink-muted);
+      transition-property: color;
+      transition-duration: 120ms;
+      transition-timing-function: ease;
     }
 
     .task-check {
       width: 21px;
       height: 21px;
       border-radius: 7px;
-      border: 2px solid var(--border-strong);
-      background: var(--surface);
+      border: 2px solid var(--border-input);
+      background: var(--surface-hero);
       display: grid;
       place-items: center;
       flex-shrink: 0;
       color: transparent;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
-    }
-
-    .task-check:hover {
-      border-color: var(--accent);
+      transition-property: background-color, border-color, color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
     .task-item.is-completed .task-check {
       background: var(--success);
       border-color: var(--success);
-      color: #fff;
-      transform: scale(1.04);
+      color: var(--accent-ink);
     }
 
     .task-body {
@@ -1187,13 +1438,14 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .task-title {
-      font-size: 0.88rem;
-      font-weight: 620;
+      font-size: 0.89rem;
+      font-weight: 600;
       color: var(--ink);
+      line-height: 1.3;
       word-break: break-word;
     }
 
@@ -1205,38 +1457,34 @@
     .task-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .task-count-pill {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      padding: 2px 7px;
+      padding: 1px 8px;
       border-radius: var(--radius-pill);
-      background: var(--surface);
+      background: var(--surface-hero);
       color: var(--ink-muted);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-border);
     }
 
     .task-count-pill.is-reached {
       background: var(--success-soft);
       color: var(--success);
-      border-color: transparent;
-      animation: softGlow 1.6s ease 2;
-    }
-
-    @keyframes softGlow {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+      border-color: var(--success);
+      box-shadow: none;
     }
 
     .active-badge {
-      font-size: 0.67rem;
+      font-size: 0.69rem;
       font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--accent);
     }
 
@@ -1248,23 +1496,19 @@
     }
 
     .task-act-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
       color: var(--ink-muted);
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition-property: background-color, color, transform;
+      transition-duration: 140ms;
+      transition-timing-function: var(--ease-out);
     }
 
-    .task-act-btn:hover {
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .task-act-btn.danger:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
+    .task-act-btn:disabled {
+      opacity: 0.32;
     }
 
     .task-act-btn svg {
@@ -1283,24 +1527,25 @@
     .task-edit-input {
       flex: 1;
       min-width: 0;
-      height: 32px;
-      padding: 0 9px;
-      border-radius: 8px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
       border: 1.5px solid var(--accent);
-      background: var(--surface);
-      font-size: 0.85rem;
+      background: var(--surface-hero);
+      font-size: 0.86rem;
     }
 
     .task-edit-est {
-      width: 52px;
-      height: 32px;
+      width: 54px;
+      height: 34px;
       padding: 0 6px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-input);
+      background: var(--surface-hero);
+      font-size: 0.84rem;
       font-weight: 700;
       text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
     .tasks-footer {
@@ -1310,20 +1555,19 @@
       gap: 10px;
       font-size: 0.76rem;
       color: var(--ink-muted);
-      padding-top: 2px;
+      padding: 6px 2px 0;
+      border-top: 1px solid var(--divider);
     }
 
     .text-link-btn {
-      font-size: 0.77rem;
-      font-weight: 650;
+      font-size: 0.78rem;
+      font-weight: 660;
       color: var(--accent);
-      padding: 3px 8px;
-      border-radius: 8px;
-      transition: background-color 0.15s ease;
-    }
-
-    .text-link-btn:hover {
-      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      transition-property: background-color, transform;
+      transition-duration: 150ms;
+      transition-timing-function: var(--ease-out);
     }
 
     /* ============================================================
@@ -1332,12 +1576,14 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 16, 11, 0.36);
+      background: oklch(0.14 0.015 40 / 0.42);
       backdrop-filter: blur(3px);
       z-index: 40;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition-property: opacity;
+      transition-duration: 180ms;
+      transition-timing-function: ease;
     }
 
     .backdrop.is-open {
@@ -1345,49 +1591,70 @@
       pointer-events: auto;
     }
 
+    /* Reduced-motion default: opacity cross-fade; movement added under no-preference */
     .drawer {
       position: fixed;
       top: 12px;
       right: 12px;
       bottom: 12px;
       width: min(410px, calc(100vw - 24px));
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 24px 60px rgba(20, 12, 8, 0.32);
+      background: var(--surface-hero);
+      border: 1px solid transparent;
+      border-radius: 24px;
+      box-shadow: var(--shadow-overlay);
       z-index: 50;
       display: flex;
       flex-direction: column;
-      transform: translateX(calc(100% + 24px));
-      transition: transform 0.34s var(--ease-smooth);
+      opacity: 0;
+      pointer-events: none;
+      transition-property: opacity;
+      transition-duration: 180ms;
+      transition-timing-function: ease;
       overflow: hidden;
     }
 
     .drawer.is-open {
-      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .drawer {
+        transform: translateX(calc(100% + 24px));
+        transition-property: transform, opacity;
+        transition-duration: 360ms;
+        transition-timing-function: var(--ease-drawer);
+      }
+
+      .drawer.is-open {
+        transform: translateX(0);
+      }
     }
 
     .drawer-head {
-      padding: 18px 22px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 18px 22px 15px;
+      border-bottom: 1px solid var(--divider);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .drawer-title {
+      font-family: var(--font-display);
       font-size: 1.06rem;
-      font-weight: 750;
-      letter-spacing: -0.01em;
+      font-weight: 740;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 22px 24px;
+      overscroll-behavior: contain;
+      padding: 20px 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
 
     .setting-group {
@@ -1397,10 +1664,10 @@
     }
 
     .setting-group-label {
-      font-size: 0.74rem;
-      font-weight: 750;
+      font-size: 0.72rem;
+      font-weight: 740;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--ink-muted);
     }
 
@@ -1413,16 +1680,16 @@
     .field-card {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      padding: 10px;
-      border-radius: var(--radius-md);
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: var(--radius-inner);
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-input);
     }
 
     .field-card label {
       font-size: 0.74rem;
-      font-weight: 650;
+      font-weight: 620;
       color: var(--ink-muted);
     }
 
@@ -1430,7 +1697,7 @@
       width: 100%;
       border: none;
       background: transparent;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 750;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
@@ -1440,38 +1707,44 @@
       outline: none;
     }
 
+    /* Clean hairline-separated list rows inside drawer */
+    .setting-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--divider);
+    }
+
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      gap: 14px;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--divider);
     }
 
     .setting-row-text {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
     }
 
     .setting-row-title {
-      font-size: 0.87rem;
-      font-weight: 650;
+      font-size: 0.88rem;
+      font-weight: 620;
+      color: var(--ink);
     }
 
     .setting-row-desc {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--ink-muted);
     }
 
     .mini-num-input {
       width: 64px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-input);
       background: var(--surface);
       text-align: center;
       font-size: 0.92rem;
@@ -1483,7 +1756,7 @@
     .switch {
       position: relative;
       width: 44px;
-      height: 25px;
+      height: 26px;
       flex-shrink: 0;
     }
 
@@ -1500,7 +1773,9 @@
       border-radius: 999px;
       background: var(--border-strong);
       cursor: pointer;
-      transition: background-color 0.22s ease;
+      transition-property: background-color;
+      transition-duration: 180ms;
+      transition-timing-function: ease;
     }
 
     .switch-track::after {
@@ -1508,12 +1783,19 @@
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: var(--surface);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-      transition: transform 0.22s var(--ease-spring);
+      background: var(--surface-hero);
+      box-shadow: 0 1px 4px oklch(0 0 0 / 0.22);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .switch-track::after {
+        transition-property: transform;
+        transition-duration: 180ms;
+        transition-timing-function: var(--ease-out);
+      }
     }
 
     .switch input:checked + .switch-track {
@@ -1521,7 +1803,7 @@
     }
 
     .switch input:checked + .switch-track::after {
-      transform: translateX(19px);
+      transform: translateX(18px);
     }
 
     .switch input:focus-visible + .switch-track {
@@ -1537,70 +1819,93 @@
 
     .chime-pill {
       padding: 9px 8px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-inner);
       background: var(--surface-subtle);
-      border: 1.5px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 650;
+      border: 1.5px solid transparent;
+      font-size: 0.82rem;
+      font-weight: 620;
       color: var(--ink-muted);
-      transition: all 0.2s ease;
-    }
-
-    .chime-pill:hover {
-      color: var(--ink);
-      background: var(--surface-hover);
+      transition-property: background-color, border-color, color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
     .chime-pill.is-active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
+      font-weight: 680;
     }
 
     .danger-btn {
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      border-radius: var(--radius-inner);
       background: var(--danger-soft);
+      border: 1px solid transparent;
       color: var(--danger);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-align: center;
-      transition: filter 0.15s ease;
+      transition-property: background-color, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
     }
 
-    .danger-btn:hover {
-      filter: brightness(0.95);
-    }
-
-    /* Shortcuts Modal */
+    /* Shortcuts Modal — Concentric: 10px inner + 16px pad = 26px */
     .modal {
       position: fixed;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -46%) scale(0.96);
-      width: min(390px, calc(100vw - 28px));
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 24px 60px rgba(20, 12, 8, 0.3);
+      transform: translate(-50%, -50%);
+      width: min(396px, calc(100vw - 28px));
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--surface-hero);
+      border: 1px solid transparent;
+      border-radius: 26px;
+      box-shadow: var(--shadow-overlay);
       z-index: 55;
-      padding: 20px 22px;
+      padding: 16px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.25s var(--ease-spring);
+      transition-property: opacity;
+      transition-duration: 150ms;
+      transition-timing-function: ease;
     }
 
     .modal.is-open {
       opacity: 1;
       pointer-events: auto;
-      transform: translate(-50%, -50%) scale(1);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .modal {
+        transform: translate(-50%, -50%) scale(0.96);
+        transition-property: opacity, transform;
+        transition-duration: 200ms;
+        transition-timing-function: var(--ease-out);
+      }
+
+      .modal.is-open {
+        transform: translate(-50%, -50%) scale(1);
+        transition-duration: 240ms;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 12px;
+      border-bottom: 1px solid var(--divider);
     }
 
     .shortcut-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 6px;
+      margin-top: 12px;
     }
 
     .shortcut-row {
@@ -1608,7 +1913,7 @@
       align-items: center;
       justify-content: space-between;
       font-size: 0.85rem;
-      padding: 6px 8px;
+      padding: 8px 10px;
       border-radius: 10px;
       background: var(--surface-subtle);
     }
@@ -1620,19 +1925,19 @@
       min-width: 26px;
       padding: 2px 7px;
       border-radius: 7px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 2px 0 var(--border);
+      background: var(--surface-hero);
+      border: 1px solid var(--border-input);
+      box-shadow: 0 1px 0 var(--divider);
       font-family: inherit;
       font-size: 0.76rem;
-      font-weight: 750;
+      font-weight: 720;
       color: var(--ink);
     }
 
-    /* Toast Banner */
+    /* Toast Banner — CSS Transitions Only (No Keyframes, Symmetric Bottom Path) */
     .toast-stack {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 80;
@@ -1647,22 +1952,49 @@
     .toast {
       pointer-events: auto;
       background: var(--ink);
-      color: var(--surface);
-      padding: 10px 16px;
+      color: var(--surface-hero);
+      padding: 10px 18px;
       border-radius: var(--radius-pill);
       font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      box-shadow: var(--shadow-overlay);
       display: flex;
       align-items: center;
       gap: 10px;
-      animation: toastIn 0.3s var(--ease-spring);
       text-align: center;
+      opacity: 0;
+      transition-property: opacity;
+      transition-duration: 240ms;
+      transition-timing-function: ease;
     }
 
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .toast.is-visible {
+      opacity: 1;
+    }
+
+    .toast.is-leaving {
+      opacity: 0;
+      transition-duration: 180ms;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .toast {
+        transform: translateY(100%);
+        transition-property: opacity, transform;
+        transition-duration: 300ms;
+        transition-timing-function: var(--ease-out);
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .toast.is-leaving {
+        opacity: 0;
+        transform: translateY(100%);
+        transition-duration: 200ms;
+      }
     }
 
     /* Celebration Canvas */
@@ -1676,11 +2008,117 @@
     }
 
     /* ============================================================
-       RESPONSIVE & REDUCED MOTION
+       HOVER-ONLY EFFECTS — Strictly Gated Behind (hover: hover) and (pointer: fine)
        ============================================================ */
-    @media (max-width: 860px) {
+    @media (hover: hover) and (pointer: fine) {
+      @media (prefers-reduced-motion: no-preference) {
+        .brand:hover .brand-mark {
+          transform: rotate(-5deg);
+        }
+
+        input[type="range"].cozy-range::-webkit-slider-thumb:hover {
+          transform: scale(1.12);
+        }
+      }
+
+      .icon-btn:hover {
+        background: var(--surface-hover);
+        color: var(--ink);
+        box-shadow: var(--shadow-border-hover);
+      }
+
+      .icon-btn.is-active:hover {
+        background: var(--accent-soft-2);
+        color: var(--accent);
+        box-shadow: none;
+      }
+
+      .phase-tab:hover:not(.is-active) {
+        color: var(--ink);
+        background: var(--surface-hover);
+      }
+
+      .ring-stage:hover .ring-handle {
+        r: 12;
+      }
+
+      .active-task-pill:hover {
+        background: var(--surface-hover);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-hover);
+        color: var(--ink);
+        box-shadow: var(--shadow-border-hover);
+      }
+
+      .pill-toggle:hover {
+        background: var(--surface-hover);
+        color: var(--ink);
+      }
+
+      .pill-toggle.is-on:hover {
+        background: var(--accent-soft-2);
+        color: var(--accent);
+      }
+
+      .est-btn:hover {
+        background: var(--surface-hover);
+        color: var(--ink);
+      }
+
+      .btn-add:hover {
+        background: var(--accent-hover);
+      }
+
+      .task-item:hover:not(.is-active) {
+        background: var(--surface-hover);
+      }
+
+      .task-drag-grip:hover {
+        color: var(--ink-muted);
+      }
+
+      .task-check:hover {
+        border-color: var(--accent);
+      }
+
+      .task-act-btn:hover:not(:disabled) {
+        background: var(--surface-hero);
+        color: var(--ink);
+      }
+
+      .task-act-btn.danger:hover:not(:disabled) {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .text-link-btn:hover {
+        background: var(--accent-soft);
+      }
+
+      .chime-pill:hover:not(.is-active) {
+        color: var(--ink);
+        background: var(--surface-hover);
+      }
+
+      .danger-btn:hover {
+        background: var(--danger);
+        color: var(--surface-hero);
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 900px) {
       .app-shell {
-        padding: 12px 14px 28px;
+        padding: 14px 16px 28px;
+        gap: 16px;
       }
       .workspace {
         grid-template-columns: 1fr;
@@ -1690,23 +2128,30 @@
         max-height: none;
       }
       .ring-stage {
-        width: 248px;
-        height: 248px;
+        width: 264px;
+        height: 264px;
       }
       .time-digits {
-        font-size: 3.3rem;
+        font-size: 3.65rem;
       }
       .icon-btn .btn-label {
         display: none;
       }
+      .icon-btn {
+        width: 36px;
+        padding-inline: 0;
+      }
     }
 
-    @media (max-width: 440px) {
+    @media (max-width: 460px) {
+      .brand-sub {
+        display: none;
+      }
+      .timer-card {
+        padding: 20px 18px 22px;
+      }
       .mixer-grid {
         grid-template-columns: 1fr;
-      }
-      .stats-metrics {
-        grid-template-columns: repeat(3, 1fr);
       }
       .task-form {
         flex-wrap: wrap;
@@ -1722,25 +2167,17 @@
         flex: 1;
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
   </style>
 </head>
 <body>
   <canvas id="celebration-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
+    <!-- Top Header (Stagger 1) -->
+    <header class="topbar stagger-in stagger-1">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="13" r="8"></circle>
             <path d="M12 9v4l2.5 1.5"></path>
             <path d="M9.5 3.5c1.5 1 3.5 1 5 0"></path>
@@ -1754,31 +2191,58 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="btn-notify" class="icon-btn" type="button" title="Toggle desktop notifications" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
+        <button id="btn-notify" class="icon-btn pressable" type="button" title="Toggle desktop notifications" aria-pressed="false">
+          <span class="icon-swap" aria-hidden="true">
+            <span class="icon-swap-layer is-shown" id="notify-icon-off">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </span>
+            <span class="icon-swap-layer is-hidden" id="notify-icon-on">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none"></path>
+              </svg>
+            </span>
+          </span>
           <span class="btn-label" id="notify-label">Alerts</span>
         </button>
 
-        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Cozy Dark mode" aria-pressed="false">
-          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+        <button id="btn-theme" class="icon-btn pressable" type="button" title="Toggle Cozy Dark mode" aria-pressed="false">
+          <span class="icon-swap" aria-hidden="true">
+            <span class="icon-swap-layer is-shown" id="theme-icon-moon">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+            <span class="icon-swap-layer is-hidden" id="theme-icon-sun">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+          </span>
           <span class="btn-label" id="theme-label">Cozy Dark</span>
         </button>
 
-        <button id="btn-shortcuts" class="icon-btn" type="button" title="Keyboard shortcuts (?)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="btn-shortcuts" class="icon-btn icon-btn--square pressable" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
             <line x1="12" y1="17" x2="12.01" y2="17"></line>
           </svg>
         </button>
 
-        <button id="btn-settings" class="icon-btn" type="button" title="Timer & audio settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="btn-settings" class="icon-btn pressable" type="button" title="Timer & audio settings">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="21" x2="4" y2="14"></line>
             <line x1="4" y1="10" x2="4" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="12"></line>
@@ -1796,57 +2260,74 @@
 
     <!-- Main 2-Column Workspace -->
     <main class="workspace">
-      <!-- LEFT COLUMN: Timer Hero + Ambient Mini-Mixer -->
-      <div class="col-left">
-        <section class="card timer-card" aria-label="Pomodoro timer">
-          <div class="phase-tabs" role="tablist" aria-label="Timer phases">
+      <!-- LEFT COLUMN (Stagger 2): Timer Hero + Ambient Mini-Mixer -->
+      <div class="col-left stagger-in stagger-2">
+        <section class="card card--hero timer-card" aria-label="Pomodoro timer">
+          <div class="phase-tabs" id="phase-tabs" role="tablist" aria-label="Timer phases">
             <button class="phase-tab is-active" role="tab" aria-selected="true" data-phase-btn="focus" type="button">Focus</button>
             <button class="phase-tab" role="tab" aria-selected="false" data-phase-btn="short" type="button">Short Break</button>
             <button class="phase-tab" role="tab" aria-selected="false" data-phase-btn="long" type="button">Long Break</button>
+            <div class="phase-tabs-active" id="phase-tabs-active" aria-hidden="true">
+              <span class="phase-tab-copy">Focus</span>
+              <span class="phase-tab-copy">Short Break</span>
+              <span class="phase-tab-copy">Long Break</span>
+            </div>
           </div>
 
           <div class="ring-stage" id="ring-stage">
             <svg class="timer-svg" id="timer-svg" viewBox="0 0 280 280" aria-hidden="true">
               <g class="ring-ticks" id="ring-ticks"></g>
+              <circle class="ring-pulse-ring" id="ring-pulse-1" cx="140" cy="140" r="112"></circle>
+              <circle class="ring-pulse-ring" id="ring-pulse-2" cx="140" cy="140" r="112"></circle>
               <circle class="ring-track" id="ring-track" cx="140" cy="140" r="112"></circle>
               <circle class="ring-progress" id="ring-progress" cx="140" cy="140" r="112" transform="rotate(-90 140 140)"></circle>
               <circle class="ring-extend" id="ring-extend" cx="140" cy="140" r="112" transform="rotate(-90 140 140)"></circle>
               <g id="ring-handle-group" transform="translate(140, 28)">
                 <circle class="ring-handle-hit" id="ring-handle-hit" cx="0" cy="0" r="24" tabindex="0" role="slider" aria-label="Adjust current session minutes" aria-valuemin="1" aria-valuemax="60" aria-valuenow="25"></circle>
-                <circle class="ring-handle" cx="0" cy="0" r="10.5"></circle>
-                <circle class="ring-handle-inner" cx="0" cy="0" r="3.5"></circle>
+                <circle class="ring-handle" cx="0" cy="0" r="10"></circle>
+                <circle class="ring-handle-inner" cx="0" cy="0" r="3.2"></circle>
               </g>
             </svg>
 
-            <div class="ring-center" aria-live="off">
+            <div class="ring-center" id="ring-center" aria-live="off">
               <span class="phase-kicker" id="phase-kicker">Time to Focus</span>
               <div class="time-digits" id="time-display">25:00</div>
-              <span class="ring-hint" id="ring-hint">Drag dial to tweak</span>
+              <span class="ring-hint" id="ring-hint">Drag handle to tweak</span>
             </div>
           </div>
 
-          <div class="active-task-pill is-empty" id="active-task-pill">
+          <button class="active-task-pill is-empty pressable" id="active-task-pill" type="button" title="Jump to focus tasks">
             <span class="active-task-dot" aria-hidden="true"></span>
             <span class="active-task-name" id="active-task-label">Pick a task to focus on</span>
-          </div>
+          </button>
 
           <div class="timer-controls">
-            <button id="btn-reset" class="btn-secondary" type="button" title="Reset current phase (R)" aria-label="Reset timer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <button id="btn-reset" class="btn-secondary pressable" type="button" title="Reset current phase (R)" aria-label="Reset timer">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
                 <path d="M3 3v5h5"></path>
               </svg>
             </button>
 
-            <button id="btn-start-pause" class="btn-primary" type="button" title="Start or pause (Space)">
-              <svg id="play-pause-icon" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="7 4 20 12 7 20 7 4"></polygon>
-              </svg>
+            <button id="btn-start-pause" class="btn-primary pressable" type="button" title="Start or pause (Space)">
+              <span class="icon-swap" aria-hidden="true">
+                <span class="icon-swap-layer is-shown" id="icon-play-layer">
+                  <svg class="play-triangle-nudge" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </span>
+                <span class="icon-swap-layer is-hidden" id="icon-pause-layer">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
+                    <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
+                  </svg>
+                </span>
+              </span>
               <span id="play-pause-label">Start</span>
             </button>
 
-            <button id="btn-skip" class="btn-secondary" type="button" title="Skip to next phase (S)" aria-label="Skip phase">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <button id="btn-skip" class="btn-secondary pressable" type="button" title="Skip to next phase (S)" aria-label="Skip phase">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="5 4 15 12 5 20 5 4"></polygon>
                 <line x1="19" y1="5" x2="19" y2="19"></line>
               </svg>
@@ -1858,7 +2339,7 @@
         <section class="card ambient-card" aria-label="Ambient sound mixer">
           <div class="section-head">
             <div class="section-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 18V5l12-2v13"></path>
                 <circle cx="6" cy="18" r="3"></circle>
                 <circle cx="18" cy="16" r="3"></circle>
@@ -1866,19 +2347,17 @@
               <span>Ambient Mixer</span>
             </div>
             <div class="ambient-head-actions">
-              <button id="btn-focus-only" class="pill-toggle is-on" type="button" title="Automatically fade ambient sound in during Focus and out during breaks or pauses" aria-pressed="true">
+              <button id="btn-focus-only" class="pill-toggle pressable is-on" type="button" title="Automatically fade ambient sound in during Focus and out during breaks or pauses" aria-pressed="true">
                 <span class="dot" aria-hidden="true"></span>
                 <span>Focus only</span>
               </button>
-              <button id="btn-mute-ambient" class="pill-toggle" type="button" title="Mute/unmute all ambient layers (M)" aria-pressed="false">
+              <button id="btn-mute-ambient" class="pill-toggle pressable" type="button" title="Mute/unmute all ambient layers (M)" aria-pressed="false">
                 <span id="mute-label">Sound On</span>
               </button>
             </div>
           </div>
 
-          <div class="mixer-grid" id="mixer-grid">
-            <!-- Populated cleanly via JS -->
-          </div>
+          <div class="mixer-grid" id="mixer-grid"></div>
 
           <div class="ambient-footnote">
             <span id="ambient-status">Toggle any layers to blend your cozy study backdrop.</span>
@@ -1886,19 +2365,19 @@
         </section>
       </div>
 
-      <!-- RIGHT COLUMN: Daily Stats + Task List -->
-      <div class="col-right">
+      <!-- RIGHT COLUMN (Stagger 3): Daily Stats + Task List -->
+      <div class="col-right stagger-in stagger-3">
         <section class="card stats-card" aria-label="Daily progress">
           <div class="section-head">
             <div class="section-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 20V10"></path>
                 <path d="M18 20V4"></path>
                 <path d="M6 20v-4"></path>
               </svg>
               <span>Today's Rhythm</span>
             </div>
-            <span style="font-size:0.76rem;color:var(--ink-muted);font-weight:600;" id="today-date-label"></span>
+            <span class="stats-date" id="today-date-label"></span>
           </div>
 
           <div class="stats-metrics">
@@ -1938,23 +2417,23 @@
         <section class="card tasks-card" aria-label="Focus tasks">
           <div class="section-head">
             <div class="section-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 11l3 3L22 4"></path>
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
               </svg>
               <span>Focus Tasks</span>
             </div>
-            <button id="btn-clear-completed" class="text-link-btn" type="button" hidden>Clear completed</button>
+            <button id="btn-clear-completed" class="text-link-btn pressable" type="button" hidden>Clear completed</button>
           </div>
 
           <form class="task-form" id="task-form">
             <input id="task-title-input" class="task-input" type="text" maxlength="120" placeholder="Add a cozy task..." autocomplete="off" aria-label="New task title" />
             <div class="est-stepper" title="Estimated Pomodoros">
-              <button class="est-btn" id="est-dec" type="button" aria-label="Decrease estimated Pomodoros">−</button>
+              <button class="est-btn pressable" id="est-dec" type="button" aria-label="Decrease estimated Pomodoros">−</button>
               <span class="est-val" id="est-val">1</span>
-              <button class="est-btn" id="est-inc" type="button" aria-label="Increase estimated Pomodoros">+</button>
+              <button class="est-btn pressable" id="est-inc" type="button" aria-label="Increase estimated Pomodoros">+</button>
             </div>
-            <button class="btn-add" type="submit">Add</button>
+            <button class="btn-add pressable" type="submit">Add</button>
           </form>
 
           <ul class="task-list" id="task-list" aria-label="Task list"></ul>
@@ -1975,8 +2454,8 @@
   <aside class="drawer" id="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true">
     <div class="drawer-head">
       <h2 class="drawer-title" id="settings-title" style="margin:0;">Settings</h2>
-      <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Close settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <button id="btn-close-settings" class="icon-btn icon-btn--square pressable" type="button" aria-label="Close settings">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -2006,46 +2485,50 @@
       <!-- Cycles & Goal -->
       <div class="setting-group">
         <span class="setting-group-label">Cycles & Daily Goal</span>
-        <div class="setting-row">
-          <div class="setting-row-text">
-            <span class="setting-row-title">Long break interval</span>
-            <span class="setting-row-desc">Focus sessions before a Long Break</span>
+        <div class="setting-list">
+          <div class="setting-row">
+            <div class="setting-row-text">
+              <span class="setting-row-title">Long break interval</span>
+              <span class="setting-row-desc">Focus sessions before a Long Break</span>
+            </div>
+            <input id="set-interval" class="mini-num-input" type="number" min="2" max="10" value="4" />
           </div>
-          <input id="set-interval" class="mini-num-input" type="number" min="2" max="10" value="4" />
-        </div>
 
-        <div class="setting-row">
-          <div class="setting-row-text">
-            <span class="setting-row-title">Daily Pomodoro goal</span>
-            <span class="setting-row-desc">Resets automatically at local midnight</span>
+          <div class="setting-row">
+            <div class="setting-row-text">
+              <span class="setting-row-title">Daily Pomodoro goal</span>
+              <span class="setting-row-desc">Resets automatically at local midnight</span>
+            </div>
+            <input id="set-goal" class="mini-num-input" type="number" min="1" max="30" value="8" />
           </div>
-          <input id="set-goal" class="mini-num-input" type="number" min="1" max="30" value="8" />
         </div>
       </div>
 
       <!-- Auto-Start -->
       <div class="setting-group">
         <span class="setting-group-label">Flow & Transitions</span>
-        <div class="setting-row">
-          <div class="setting-row-text">
-            <span class="setting-row-title">Auto-start breaks</span>
-            <span class="setting-row-desc">Begin Short or Long Break immediately</span>
+        <div class="setting-list">
+          <div class="setting-row">
+            <div class="setting-row-text">
+              <span class="setting-row-title">Auto-start breaks</span>
+              <span class="setting-row-desc">Begin Short or Long Break immediately</span>
+            </div>
+            <label class="switch">
+              <input id="set-auto-breaks" type="checkbox" />
+              <span class="switch-track"></span>
+            </label>
           </div>
-          <label class="switch">
-            <input id="set-auto-breaks" type="checkbox" />
-            <span class="switch-track"></span>
-          </label>
-        </div>
 
-        <div class="setting-row">
-          <div class="setting-row-text">
-            <span class="setting-row-title">Auto-start focus</span>
-            <span class="setting-row-desc">Begin next Focus session after a break</span>
+          <div class="setting-row">
+            <div class="setting-row-text">
+              <span class="setting-row-title">Auto-start focus</span>
+              <span class="setting-row-desc">Begin next Focus session after a break</span>
+            </div>
+            <label class="switch">
+              <input id="set-auto-focus" type="checkbox" />
+              <span class="switch-track"></span>
+            </label>
           </div>
-          <label class="switch">
-            <input id="set-auto-focus" type="checkbox" />
-            <span class="switch-track"></span>
-          </label>
         </div>
       </div>
 
@@ -2053,33 +2536,35 @@
       <div class="setting-group">
         <span class="setting-group-label">Completion Chime</span>
         <div class="chime-pills" id="chime-pills">
-          <button type="button" class="chime-pill is-active" data-chime="marimba">Marimba</button>
-          <button type="button" class="chime-pill" data-chime="bell">Soft Bell</button>
-          <button type="button" class="chime-pill" data-chime="bowl">Singing Bowl</button>
+          <button type="button" class="chime-pill pressable is-active" data-chime="marimba">Marimba</button>
+          <button type="button" class="chime-pill pressable" data-chime="bell">Soft Bell</button>
+          <button type="button" class="chime-pill pressable" data-chime="bowl">Singing Bowl</button>
         </div>
-        <div class="setting-row">
-          <div class="setting-row-text" style="flex:1;">
-            <span class="setting-row-title">Chime volume (<span id="chime-vol-pct">70%</span>)</span>
-            <input id="set-chime-vol" class="cozy-range" type="range" min="0" max="100" value="70" style="margin-top:6px;" />
+        <div class="setting-list">
+          <div class="setting-row">
+            <div class="setting-row-text" style="flex:1;">
+              <span class="setting-row-title">Chime volume (<span id="chime-vol-pct">70%</span>)</span>
+              <input id="set-chime-vol" class="cozy-range" type="range" min="0" max="100" value="70" style="margin-top:8px;" />
+            </div>
+            <button id="btn-preview-chime" class="pill-toggle pressable is-on" type="button">Preview</button>
           </div>
-          <button id="btn-preview-chime" class="pill-toggle is-on" type="button">Preview</button>
         </div>
       </div>
 
       <!-- Stats Reset -->
       <div class="setting-group">
         <span class="setting-group-label">Data & Reset</span>
-        <button id="btn-reset-stats" class="danger-btn" type="button">Reset Today's Stats & Cycle Dots</button>
+        <button id="btn-reset-stats" class="danger-btn pressable" type="button">Reset Today's Stats & Cycle Dots</button>
       </div>
     </div>
   </aside>
 
   <!-- Keyboard Shortcuts Modal -->
   <div class="modal" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" aria-hidden="true">
-    <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div class="modal-head">
       <h2 class="drawer-title" id="shortcuts-title" style="margin:0;">Keyboard Shortcuts</h2>
-      <button id="btn-close-shortcuts" class="icon-btn" type="button" aria-label="Close shortcuts">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <button id="btn-close-shortcuts" class="icon-btn icon-btn--square pressable" type="button" aria-label="Close shortcuts">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -2114,31 +2599,31 @@
       const RING_CIRC = 2 * Math.PI * RING_R;
 
       const PHASE_META = {
-        focus: { label: "Focus", kicker: "Time to Focus", emoji: "🍅" },
-        short: { label: "Short Break", kicker: "Take a Breather", emoji: "🌿" },
-        long:  { label: "Long Break", kicker: "Deep Recharge", emoji: "☁️" }
+        focus: { label: "Focus", kicker: "Time to Focus" },
+        short: { label: "Short Break", kicker: "Take a Breather" },
+        long:  { label: "Long Break", kicker: "Deep Recharge" }
       };
 
       const AMBIENT_DEFS = [
         {
           id: "brown",
           name: "Brown Noise",
-          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>`
+          icon: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>`
         },
         {
           id: "pink",
           name: "Pink Noise",
-          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14c1.5-5 3-5 4.5 0S10.5 19 12 14s3-5 4.5 0S19.5 19 21 14"/></svg>`
+          icon: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14c1.5-5 3-5 4.5 0S10.5 19 12 14s3-5 4.5 0S19.5 19 21 14"/></svg>`
         },
         {
           id: "rain",
           name: "Soft Rain",
-          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13a4 4 0 0 0 0-8h-1.26A6 6 0 1 0 6 13"/><path d="M8 16v3M12 17v3M16 16v3"/></svg>`
+          icon: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13a4 4 0 0 0 0-8h-1.26A6 6 0 1 0 6 13"/><path d="M8 16v3M12 17v3M16 16v3"/></svg>`
         },
         {
           id: "tick",
           name: "Soft Tick",
-          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`
+          icon: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`
         }
       ];
 
@@ -2184,7 +2669,7 @@
           activeTaskId: null,
           timer: {
             phase: "focus",
-            status: "idle", // "idle" | "running" | "paused"
+            status: "idle",
             sessionTotalSeconds: 25 * 60,
             remainingSeconds: 25 * 60,
             endTime: null,
@@ -2315,17 +2800,25 @@
       const els = {
         favicon: $("dynamic-favicon"),
         btnNotify: $("btn-notify"),
+        notifyIconOff: $("notify-icon-off"),
+        notifyIconOn: $("notify-icon-on"),
         notifyLabel: $("notify-label"),
         btnTheme: $("btn-theme"),
-        themeIcon: $("theme-icon"),
+        themeIconMoon: $("theme-icon-moon"),
+        themeIconSun: $("theme-icon-sun"),
         themeLabel: $("theme-label"),
         btnShortcuts: $("btn-shortcuts"),
         btnSettings: $("btn-settings"),
 
+        phaseTabs: $("phase-tabs"),
+        phaseTabsActive: $("phase-tabs-active"),
         phaseBtns: Array.from(document.querySelectorAll("[data-phase-btn]")),
         ringStage: $("ring-stage"),
+        ringCenter: $("ring-center"),
         timerSvg: $("timer-svg"),
         ringTicks: $("ring-ticks"),
+        ringPulse1: $("ring-pulse-1"),
+        ringPulse2: $("ring-pulse-2"),
         ringTrack: $("ring-track"),
         ringProgress: $("ring-progress"),
         ringExtend: $("ring-extend"),
@@ -2339,7 +2832,8 @@
 
         btnReset: $("btn-reset"),
         btnStartPause: $("btn-start-pause"),
-        playPauseIcon: $("play-pause-icon"),
+        iconPlayLayer: $("icon-play-layer"),
+        iconPauseLayer: $("icon-pause-layer"),
         playPauseLabel: $("play-pause-label"),
         btnSkip: $("btn-skip"),
 
@@ -2391,19 +2885,39 @@
       };
 
       /* ============================================================
-         TOAST NOTIFICATIONS
+         THEME-SWITCH TRANSITION SUPPRESSION (prevents smearing)
+         ============================================================ */
+      function runWithoutTransitions(fn) {
+        const style = document.createElement("style");
+        style.append(document.createTextNode("*,*::before,*::after{transition:none !important}"));
+        document.head.append(style);
+        fn();
+        void document.body.offsetHeight;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => style.remove());
+        });
+      }
+
+      /* ============================================================
+         TOAST NOTIFICATIONS (CSS transitions only, no keyframes)
          ============================================================ */
       function showToast(message, durationMs = 3600) {
         const toast = document.createElement("div");
         toast.className = "toast";
         toast.textContent = message;
         els.toastStack.appendChild(toast);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => toast.classList.add("is-visible"));
+        });
         setTimeout(() => {
-          toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
-          toast.style.opacity = "0";
-          toast.style.transform = "translateY(8px) scale(0.96)";
-          setTimeout(() => toast.remove(), 260);
+          toast.classList.remove("is-visible");
+          toast.classList.add("is-leaving");
+          setTimeout(() => toast.remove(), 220);
         }, durationMs);
+      }
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       }
 
       /* ============================================================
@@ -2413,7 +2927,7 @@
         let ctx = null;
         let masterAmbientGain = null;
         let noiseBuffers = null;
-        const activeNodes = {}; // { brown, pink, rain }
+        const activeNodes = {};
         let rainDropTimer = null;
         let tickTimer = null;
         let tickToggle = false;
@@ -2439,7 +2953,6 @@
           if (noiseBuffers) return noiseBuffers;
           const length = audioCtx.sampleRate * 4;
 
-          // Brown noise (warm integrated random walk, DC removed & normalized)
           const brownBuf = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
           const brownData = brownBuf.getChannelData(0);
           let lastOut = 0;
@@ -2454,7 +2967,6 @@
           for (let i = 0; i < length; i++) brownData[i] *= bNorm;
           crossfadeLoop(brownData, Math.floor(audioCtx.sampleRate * 0.08));
 
-          // Pink noise (Paul Kellet 7-stage filter)
           const pinkBuf = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
           const pinkData = pinkBuf.getChannelData(0);
           let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
@@ -2529,7 +3041,6 @@
             lp.type = "lowpass";
             lp.frequency.value = 2800;
 
-            // Gentle organic swell LFO on rain filter
             const lfo = audioCtx.createOscillator();
             const lfoGain = audioCtx.createGain();
             lfo.frequency.value = 0.14;
@@ -2562,7 +3073,6 @@
           const bp = ctx.createBiquadFilter();
           const g = ctx.createGain();
 
-          // Soft water-drop blip
           const startFreq = 1100 + Math.random() * 1400;
           osc.type = "sine";
           osc.frequency.setValueAtTime(startFreq, now);
@@ -2583,8 +3093,7 @@
           osc.start(now);
           osc.stop(now + dur + 0.01);
 
-          const nextDelay = 110 + Math.random() * 320;
-          rainDropTimer = setTimeout(scheduleRainDrop, nextDelay);
+          rainDropTimer = setTimeout(scheduleRainDrop, 110 + Math.random() * 320);
         }
 
         function playTickImpulse() {
@@ -2629,7 +3138,6 @@
           const playNow = shouldAmbientPlayNow();
           const now = ctx.currentTime;
 
-          // Continuous noise layers
           for (const id of ["brown", "pink", "rain"]) {
             const cfg = state.ambient.layers[id];
             if (cfg.enabled) {
@@ -2642,7 +3150,6 @@
             }
           }
 
-          // Rain droplets
           if (playNow && state.ambient.layers.rain.enabled) {
             if (!rainDropTimer) scheduleRainDrop();
           } else {
@@ -2650,7 +3157,6 @@
             rainDropTimer = null;
           }
 
-          // Mechanical soft tick
           if (playNow && state.ambient.layers.tick.enabled) {
             if (!tickTimer) {
               tickTimer = setInterval(playTickImpulse, 1000);
@@ -2672,7 +3178,7 @@
           master.connect(audioCtx.destination);
 
           if (type === "marimba") {
-            const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+            const notes = [523.25, 659.25, 783.99, 1046.5];
             notes.forEach((freq, idx) => {
               const t = now + idx * 0.135;
               const osc = audioCtx.createOscillator();
@@ -2704,7 +3210,7 @@
               overtone.stop(t + 0.16);
             });
           } else if (type === "bell") {
-            const chord = [349.23, 440.0, 523.25, 783.99]; // Fmaj9 cozy shimmer
+            const chord = [349.23, 440.0, 523.25, 783.99];
             chord.forEach((freq, idx) => {
               const t = now + idx * 0.055;
               const osc = audioCtx.createOscillator();
@@ -2736,7 +3242,6 @@
               shimmer.stop(t + 1.2);
             });
           } else {
-            // Singing Bowl
             const partials = [
               { freq: 220, amp: 0.34, dur: 3.4 },
               { freq: 608, amp: 0.14, dur: 2.6 },
@@ -2774,17 +3279,50 @@
       })();
 
       /* ============================================================
-         CELEBRATION PETAL ANIMATION
+         COMPLETION PULSE (WAAPI SVG Rings + Gentle Petals, Reduced-Motion Gated)
          ============================================================ */
-      function triggerCelebration() {
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          return;
-        }
-        els.ringStage.classList.remove("is-celebrating");
-        void els.ringStage.offsetWidth;
-        els.ringStage.classList.add("is-celebrating");
-        setTimeout(() => els.ringStage.classList.remove("is-celebrating"), 1900);
+      function triggerCompletionPulse() {
+        const reduced = prefersReducedMotion();
+        const rings = [els.ringPulse1, els.ringPulse2];
 
+        rings.forEach((ring, i) => {
+          if (!ring || typeof ring.animate !== "function") return;
+          if (reduced) {
+            if (i > 0) return;
+            ring.animate(
+              [{ opacity: 0 }, { opacity: 0.36 }, { opacity: 0 }],
+              { duration: 420, easing: "ease" }
+            );
+          } else {
+            ring.animate(
+              [
+                { transform: "scale(1)", opacity: 0.44 },
+                { transform: "scale(1.13)", opacity: 0 }
+              ],
+              {
+                duration: 680,
+                delay: i * 160,
+                easing: "cubic-bezier(0.23, 1, 0.32, 1)"
+              }
+            );
+          }
+        });
+
+        if (!reduced && els.ringStage && typeof els.ringStage.animate === "function") {
+          els.ringStage.animate(
+            [
+              { transform: "scale(1)" },
+              { transform: "scale(1.022)", offset: 0.38 },
+              { transform: "scale(1)" }
+            ],
+            { duration: 340, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+          );
+        }
+      }
+
+      function triggerCelebration() {
+        triggerCompletionPulse();
+        if (prefersReducedMotion()) return;
         const canvas = els.celebrationCanvas;
         const c = canvas.getContext("2d");
         if (!c) return;
@@ -2798,18 +3336,18 @@
         const originX = rect.left + rect.width / 2;
         const originY = rect.top + rect.height / 2;
 
-        const palette = ["#d46646", "#e8a87c", "#568a65", "#94b49f", "#5778a2", "#e9c46a"];
-        const particles = Array.from({ length: 38 }, () => {
+        const palette = ["#bd4f30", "#e8a87c", "#396e49", "#84c294", "#3d5f8a", "#e4be62"];
+        const particles = Array.from({ length: 36 }, () => {
           const angle = Math.random() * Math.PI * 2;
-          const speed = 2.4 + Math.random() * 4.4;
+          const speed = 2.2 + Math.random() * 4.2;
           return {
-            x: originX + Math.cos(angle) * 32,
-            y: originY + Math.sin(angle) * 32,
+            x: originX + Math.cos(angle) * 30,
+            y: originY + Math.sin(angle) * 30,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 2.2,
-            size: 5 + Math.random() * 5.5,
+            vy: Math.sin(angle) * speed - 2.0,
+            size: 5 + Math.random() * 5,
             rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.16,
+            vrot: (Math.random() - 0.5) * 0.15,
             color: palette[Math.floor(Math.random() * palette.length)],
             alpha: 1,
             shape: Math.random() > 0.45 ? "petal" : "dot"
@@ -2828,7 +3366,7 @@
             p.vx *= 0.985;
             p.vy += 0.11;
             p.rot += p.vrot;
-            p.alpha = Math.max(0, 1 - elapsed / 2100);
+            p.alpha = Math.max(0, 1 - elapsed / 2000);
             if (p.alpha <= 0.01) continue;
             alive = true;
 
@@ -2839,7 +3377,7 @@
             c.fillStyle = p.color;
             if (p.shape === "dot") {
               c.beginPath();
-              c.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+              c.arc(0, 0, p.size * 0.46, 0, Math.PI * 2);
               c.fill();
             } else {
               c.beginPath();
@@ -2849,7 +3387,7 @@
             c.restore();
           }
 
-          if (alive && elapsed < 2200) {
+          if (alive && elapsed < 2100) {
             requestAnimationFrame(frame);
           } else {
             c.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -2901,7 +3439,7 @@
             showToast("Desktop notifications enabled.");
           } else {
             const extra = location.protocol === "file:"
-              ? " (Note: browsers often restrict alerts on local file:// pages — chimes & tab alerts still work!)"
+              ? " (Local file:// pages often restrict alerts — chimes & tab alerts still work!)"
               : "";
             showToast("Desktop notifications not granted." + extra, 4500);
           }
@@ -2916,9 +3454,7 @@
         try {
           const n = new Notification(title, { body, silent: true });
           setTimeout(() => n.close(), 6000);
-        } catch (err) {
-          // Graceful no-op on restricted contexts
-        }
+        } catch (_) {}
       }
 
       /* ============================================================
@@ -2990,7 +3526,8 @@
         }
       }
 
-      function resetTimer() {
+      function resetTimer({ instant = false } = {}) {
+        const prevDeg = currentRingDeg;
         const def = getPhaseDefaultSeconds();
         state.timer.status = "idle";
         state.timer.sessionTotalSeconds = def;
@@ -3000,11 +3537,26 @@
         state.timer.focusedSecondsThisSession = 0;
         saveState();
         AudioEngine.syncAmbient(false);
-        renderTimer();
+        renderTimer({ skipRingPaint: !instant && !prefersReducedMotion() });
+        if (!instant && !prefersReducedMotion()) {
+          glideRingTo(prevDeg, 360);
+        }
         renderAmbient();
       }
 
-      function switchPhase(phase, { autoStart = false, resetCycleIfLeavingLong = false } = {}) {
+      let readoutSwitchTimer = null;
+      function pulseReadoutCrossfade() {
+        clearTimeout(readoutSwitchTimer);
+        els.ringCenter.classList.add("is-switching");
+        readoutSwitchTimer = setTimeout(() => {
+          els.ringCenter.classList.remove("is-switching");
+        }, 90);
+      }
+
+      function switchPhase(phase, { autoStart = false, resetCycleIfLeavingLong = false, instant = false } = {}) {
+        const prevDeg = currentRingDeg;
+        const phaseChanged = phase !== state.timer.phase;
+
         if (resetCycleIfLeavingLong && state.timer.phase === "long" && phase === "focus") {
           state.stats.cycleCount = 0;
         }
@@ -3017,25 +3569,42 @@
         state.timer.lastTickTime = null;
         state.timer.focusedSecondsThisSession = 0;
 
+        if (instant) {
+          els.phaseTabs.classList.add("is-instant");
+        } else if (phaseChanged) {
+          pulseReadoutCrossfade();
+        }
+
         if (autoStart) {
           startTimer();
         } else {
           saveState();
           AudioEngine.syncAmbient(false);
-          renderAll();
+          const shouldGlide = !instant && !prefersReducedMotion() && Math.abs(prevDeg - 360) > 1;
+          renderHeaderButtons();
+          renderTimer({ skipRingPaint: shouldGlide });
+          if (shouldGlide) glideRingTo(prevDeg, 360);
+          renderStats();
+          renderAmbient();
+          renderTasks();
+          renderSettingsInputs();
+        }
+
+        if (instant) {
+          void els.phaseTabs.offsetWidth;
+          els.phaseTabs.classList.remove("is-instant");
         }
       }
 
-      function skipPhase() {
-        // Skipping NEVER credits stats, cycle dots, or task counters
+      function skipPhase({ instant = false } = {}) {
         const cur = state.timer.phase;
         if (cur === "focus") {
           const next = state.stats.cycleCount >= state.settings.longBreakInterval ? "long" : "short";
-          switchPhase(next, { autoStart: false });
+          switchPhase(next, { autoStart: false, instant });
           showToast(`Skipped to ${PHASE_META[next].label} (not counted).`);
         } else {
           const resetCycle = cur === "long" && state.stats.cycleCount >= state.settings.longBreakInterval;
-          switchPhase("focus", { autoStart: false, resetCycleIfLeavingLong: resetCycle });
+          switchPhase("focus", { autoStart: false, resetCycleIfLeavingLong: resetCycle, instant });
           showToast("Skipped back to Focus.");
         }
       }
@@ -3065,7 +3634,6 @@
           state.stats.todayMinutes += focusedMin;
           state.stats.cycleCount = Math.min(state.settings.longBreakInterval, state.stats.cycleCount + 1);
 
-          // Increment active incomplete task
           const activeTask = state.tasks.find(t => t.id === state.activeTaskId && !t.completed);
           if (activeTask) {
             activeTask.done += 1;
@@ -3084,7 +3652,6 @@
           shouldAutoStart = !awayMode && state.settings.autoStartFocus;
         }
 
-        // Transition into next phase cleanly
         const nextDef = getPhaseDefaultSeconds(nextPhase);
         state.timer.phase = nextPhase;
         state.timer.sessionTotalSeconds = nextDef;
@@ -3132,7 +3699,6 @@
         const now = Date.now();
         const msLeft = state.timer.endTime - now;
         if (msLeft <= 500) {
-          // Credit exactly 1 completed session and rest at next phase
           accumulateFocusTime(state.timer.endTime);
           completeCurrentPhase({ awayMode: true });
         } else {
@@ -3142,8 +3708,27 @@
         }
       }
 
-      // Main 250ms drift-proof ticker
       let tickLoopId = null;
+      let ringRafId = null;
+
+      function syncSmoothRingLoop() {
+        cancelAnimationFrame(ringRafId);
+        ringRafId = null;
+        if (state.timer.status !== "running" || !state.timer.endTime || document.hidden || dragState.active) {
+          return;
+        }
+        const step = () => {
+          if (state.timer.status !== "running" || !state.timer.endTime || document.hidden || dragState.active) {
+            ringRafId = null;
+            return;
+          }
+          const msLeft = Math.max(0, state.timer.endTime - Date.now());
+          renderRingVisual(msLeft / 1000, state.timer.sessionTotalSeconds);
+          ringRafId = requestAnimationFrame(step);
+        };
+        ringRafId = requestAnimationFrame(step);
+      }
+
       function startTickLoop() {
         clearInterval(tickLoopId);
         tickLoopId = setInterval(() => {
@@ -3160,10 +3745,7 @@
             if (secLeft !== state.timer.remainingSeconds) {
               state.timer.remainingSeconds = secLeft;
               saveState();
-              renderTimer();
-            } else {
-              // Still smoothly update the ring arc between integer seconds
-              renderRingVisual(msLeft / 1000, state.timer.sessionTotalSeconds, false, 0);
+              renderTimer({ skipRingPaint: !document.hidden });
             }
           }
         }, 250);
@@ -3188,13 +3770,13 @@
           const rad = ((deg - 90) * Math.PI) / 180;
           const isMajor = i % 5 === 0;
           const rOuter = 132;
-          const rInner = isMajor ? 124.5 : 127.5;
+          const rInner = isMajor ? 125 : 128;
           const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
           line.setAttribute("x1", (RING_CX + Math.cos(rad) * rInner).toFixed(2));
           line.setAttribute("y1", (RING_CY + Math.sin(rad) * rInner).toFixed(2));
           line.setAttribute("x2", (RING_CX + Math.cos(rad) * rOuter).toFixed(2));
           line.setAttribute("y2", (RING_CY + Math.sin(rad) * rOuter).toFixed(2));
-          line.setAttribute("stroke-width", isMajor ? "2" : "1.2");
+          line.setAttribute("stroke-width", isMajor ? "1.8" : "1.1");
           if (isMajor) line.classList.add("major");
           frag.appendChild(line);
         }
@@ -3207,7 +3789,6 @@
         const cy = rect.top + rect.height / 2;
         const dx = clientX - cx;
         const dy = clientY - cy;
-        // 0° at 12 o'clock, increasing clockwise to 360°
         let deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
         if (deg < 0) deg += 360;
         return deg;
@@ -3237,8 +3818,56 @@
         renderTimer();
       }
 
+      let currentRingDeg = 360;
+      let ringGlideRafId = null;
+
+      function cancelRingGlide() {
+        if (ringGlideRafId) {
+          cancelAnimationFrame(ringGlideRafId);
+          ringGlideRafId = null;
+        }
+      }
+
+      // Exact cubic-bezier(0.77, 0, 0.175, 1) evaluator matching --ease-in-out
+      function evalEaseInOut(t) {
+        const x = clamp(t, 0, 1);
+        if (x === 0 || x === 1) return x;
+        const x1 = 0.77, x2 = 0.175;
+        let s = x;
+        for (let i = 0; i < 6; i++) {
+          const u = 1 - s;
+          const bx = 3 * u * u * s * x1 + 3 * u * s * s * x2 + s * s * s;
+          const dbx = 3 * u * u * x1 + 6 * u * s * (x2 - x1) + 3 * s * s * (1 - x2);
+          if (Math.abs(dbx) < 1e-6) break;
+          s = clamp(s - (bx - x) / dbx, 0, 1);
+        }
+        const u = 1 - s;
+        return 3 * u * s * s + s * s * s; // y1 = 0, y2 = 1
+      }
+
+      function glideRingTo(fromDeg, toDeg, durationMs = 260) {
+        cancelRingGlide();
+        if (Math.abs(toDeg - fromDeg) < 0.5 || prefersReducedMotion()) {
+          renderRingFromDegrees(toDeg, 0, toDeg);
+          return;
+        }
+        const start = performance.now();
+        function step(now) {
+          const p = clamp((now - start) / durationMs, 0, 1);
+          const deg = fromDeg + (toDeg - fromDeg) * evalEaseInOut(p);
+          renderRingFromDegrees(deg, 0, deg);
+          if (p < 1) {
+            ringGlideRafId = requestAnimationFrame(step);
+          } else {
+            ringGlideRafId = null;
+          }
+        }
+        ringGlideRafId = requestAnimationFrame(step);
+      }
+
       function beginRingDrag(e, jumpToClick = false) {
         e.preventDefault();
+        cancelRingGlide();
         AudioEngine.ensureContext();
         const baseMinutes = clamp(Math.round(state.timer.sessionTotalSeconds / 60), 1, 60);
         const ptrDeg = getPointerAngleDeg(e.clientX, e.clientY);
@@ -3259,9 +3888,7 @@
         dragState.previewMinutes = degToMinutes(initialUnwrapped, baseMinutes);
 
         els.ringStage.classList.add("is-dragging");
-        try {
-          els.ringStage.setPointerCapture(e.pointerId);
-        } catch (_) {}
+        try { els.ringStage.setPointerCapture(e.pointerId); } catch (_) {}
 
         updateDragPreview();
       }
@@ -3286,9 +3913,7 @@
         if (!dragState.active || e.pointerId !== dragState.pointerId) return;
         dragState.active = false;
         els.ringStage.classList.remove("is-dragging");
-        try {
-          els.ringStage.releasePointerCapture(e.pointerId);
-        } catch (_) {}
+        try { els.ringStage.releasePointerCapture(e.pointerId); } catch (_) {}
 
         applyTweakedMinutes(dragState.previewMinutes);
       }
@@ -3311,6 +3936,7 @@
       }
 
       function renderRingFromDegrees(mainDeg, extraDeg, handleDeg) {
+        currentRingDeg = mainDeg;
         const mainFrac = clamp(mainDeg / 360, 0, 1);
         const extraFrac = clamp(extraDeg / 360, 0, 1);
 
@@ -3352,18 +3978,17 @@
           document.title = `Hearth — Cozy Pomodoro`;
         }
 
-        // Throttle favicon SVG regeneration to ~2.5% steps or phase/status change
         const pctBucket = Math.round((state.timer.remainingSeconds / Math.max(1, state.timer.sessionTotalSeconds)) * 40);
         const key = `${state.theme}|${state.timer.phase}|${state.timer.status}|${pctBucket}`;
         if (key === lastFaviconKey) return;
         lastFaviconKey = key;
 
         const accentColors = {
-          light: { focus: "#d46646", short: "#568a65", long: "#5778a2" },
-          dark:  { focus: "#e48464", short: "#7db68c", long: "#84a6d1" }
+          light: { focus: "#bd4f30", short: "#396e49", long: "#3d5f8a" },
+          dark:  { focus: "#eb8e6e", short: "#84c294", long: "#8cb0dc" }
         };
         const bg = accentColors[state.theme][state.timer.phase];
-        const fg = state.theme === "dark" ? "#221a17" : "#fffaf5";
+        const fg = state.theme === "dark" ? "#1d1613" : "#fffaf6";
         const frac = pctBucket / 40;
         const r = 18;
         const c = 2 * Math.PI * r;
@@ -3379,9 +4004,24 @@
       /* ============================================================
          RENDERING FUNCTIONS
          ============================================================ */
+      function setIconSwap(showEl, hideEl) {
+        showEl.classList.add("is-shown");
+        showEl.classList.remove("is-hidden");
+        hideEl.classList.add("is-hidden");
+        hideEl.classList.remove("is-shown");
+      }
+
       function renderThemeAndPhase() {
         htmlEl.setAttribute("data-theme", state.theme);
         htmlEl.setAttribute("data-phase", state.timer.phase);
+
+        const phaseOrder = ["focus", "short", "long"];
+        const activeIdx = Math.max(0, phaseOrder.indexOf(state.timer.phase));
+        const leftPct = (activeIdx * 33.3333).toFixed(4);
+        const rightPct = ((2 - activeIdx) * 33.3333).toFixed(4);
+        if (els.phaseTabsActive) {
+          els.phaseTabsActive.style.clipPath = `inset(0 ${rightPct}% 0 ${leftPct}% round 999px)`;
+        }
 
         els.phaseBtns.forEach(btn => {
           const active = btn.dataset.phaseBtn === state.timer.phase;
@@ -3395,24 +4035,37 @@
         els.btnTheme.classList.toggle("is-active", isDark);
         els.btnTheme.setAttribute("aria-pressed", String(isDark));
         els.themeLabel.textContent = isDark ? "Warm Paper" : "Cozy Dark";
-        els.themeIcon.innerHTML = isDark
-          ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`
-          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        if (isDark) {
+          setIconSwap(els.themeIconSun, els.themeIconMoon);
+        } else {
+          setIconSwap(els.themeIconMoon, els.themeIconSun);
+        }
 
         const notifyOn = state.settings.notificationsEnabled && notificationsSupported() && Notification.permission === "granted";
         els.btnNotify.classList.toggle("is-active", notifyOn);
         els.btnNotify.setAttribute("aria-pressed", String(notifyOn));
         els.notifyLabel.textContent = notifyOn ? "Alerts On" : "Alerts";
+        if (notifyOn) {
+          setIconSwap(els.notifyIconOn, els.notifyIconOff);
+        } else {
+          setIconSwap(els.notifyIconOff, els.notifyIconOn);
+        }
       }
 
-      function renderTimer() {
+      function renderTimer({ skipRingPaint = false } = {}) {
         renderThemeAndPhase();
         const meta = PHASE_META[state.timer.phase];
         els.phaseKicker.textContent = meta.kicker;
 
         if (!dragState.active) {
           els.timeDisplay.textContent = formatTime(state.timer.remainingSeconds);
-          renderRingVisual(state.timer.remainingSeconds, state.timer.sessionTotalSeconds);
+          if (!skipRingPaint) {
+            cancelRingGlide();
+            const exactSec = state.timer.status === "running" && state.timer.endTime
+              ? Math.max(0, (state.timer.endTime - Date.now()) / 1000)
+              : state.timer.remainingSeconds;
+            renderRingVisual(exactSec, state.timer.sessionTotalSeconds);
+          }
 
           const defSec = getPhaseDefaultSeconds();
           if (state.timer.status === "running") {
@@ -3431,11 +4084,14 @@
 
         const running = state.timer.status === "running";
         els.playPauseLabel.textContent = running ? "Pause" : (state.timer.status === "paused" ? "Resume" : "Start");
-        els.playPauseIcon.innerHTML = running
-          ? `<rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>`
-          : `<polygon points="7 4 20 12 7 20 7 4"></polygon>`;
+        if (running) {
+          setIconSwap(els.iconPauseLayer, els.iconPlayLayer);
+        } else {
+          setIconSwap(els.iconPlayLayer, els.iconPauseLayer);
+        }
 
-        // Active Task Pill
+        syncSmoothRingLoop();
+
         const activeTask = state.tasks.find(t => t.id === state.activeTaskId && !t.completed);
         if (activeTask) {
           els.activeTaskPill.classList.remove("is-empty");
@@ -3467,7 +4123,7 @@
         const interval = state.settings.longBreakInterval;
         const filled = Math.min(interval, state.stats.cycleCount);
         els.cycleLabel.textContent = filled >= interval
-          ? `Cycle complete! Enjoy your Long Break`
+          ? `Cycle complete — enjoy Long Break`
           : `Cycle ${filled} of ${interval} toward Long Break`;
 
         els.cycleDots.innerHTML = "";
@@ -3480,7 +4136,7 @@
         els.goalFraction.textContent = `${pomos} / ${goal} sessions`;
         els.goalProgressbar.setAttribute("aria-valuemax", String(goal));
         els.goalProgressbar.setAttribute("aria-valuenow", String(pomos));
-        els.goalFill.style.width = `${pct}%`;
+        els.goalFill.style.transform = `scaleX(${pct / 100})`;
       }
 
       function renderAmbient() {
@@ -3527,7 +4183,7 @@
 
           tile.innerHTML = `
             <div class="sound-tile-top">
-              <button type="button" class="sound-toggle-btn" aria-pressed="${cfg.enabled}">
+              <button type="button" class="sound-toggle-btn pressable" aria-pressed="${cfg.enabled}">
                 <span class="sound-icon" aria-hidden="true">${def.icon}</span>
                 <span>${def.name}</span>
               </button>
@@ -3572,7 +4228,7 @@
         if (state.tasks.length === 0) {
           const empty = document.createElement("li");
           empty.className = "task-empty";
-          empty.textContent = "Your cozy desk is clear. Add a task above to track Pomodoros.";
+          empty.textContent = "Your desk is clear. Add a task above to link Pomodoros.";
           els.taskList.appendChild(empty);
           els.tasksSummary.textContent = "No tasks yet";
           renderTimer();
@@ -3596,11 +4252,11 @@
             form.innerHTML = `
               <input type="text" class="task-edit-input" maxlength="120" value="${escapeAttr(task.title)}" aria-label="Edit task title" />
               <input type="number" class="task-edit-est" min="1" max="20" value="${task.est}" aria-label="Edit estimated Pomodoros" title="Estimated Pomodoros" />
-              <button type="submit" class="task-act-btn" title="Save">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <button type="submit" class="task-act-btn pressable" title="Save">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </button>
-              <button type="button" class="task-act-btn" data-cancel-edit title="Cancel">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <button type="button" class="task-act-btn pressable" data-cancel-edit title="Cancel">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
               </button>
             `;
             const titleIn = form.querySelector(".task-edit-input");
@@ -3640,8 +4296,8 @@
                 <circle cx="3.5" cy="12.5" r="1.3"/><circle cx="8.5" cy="12.5" r="1.3"/>
               </svg>
             </span>
-            <button type="button" class="task-check" aria-label="${task.completed ? "Mark incomplete" : "Mark complete"}" aria-pressed="${task.completed}">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <button type="button" class="task-check pressable" aria-label="${task.completed ? "Mark incomplete" : "Mark complete"}" aria-pressed="${task.completed}">
+              <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </button>
             <div class="task-body" role="button" tabindex="0" aria-label="Select task: ${escapeAttr(task.title)}">
               <span class="task-title">${escapeHtml(task.title)}</span>
@@ -3651,22 +4307,21 @@
               </div>
             </div>
             <div class="task-actions">
-              <button type="button" class="task-act-btn" data-move="-1" title="Move up" aria-label="Move task up" ${idx === 0 ? "disabled style='opacity:0.3;'" : ""}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              <button type="button" class="task-act-btn pressable" data-move="-1" title="Move up" aria-label="Move task up" ${idx === 0 ? "disabled" : ""}>
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
               </button>
-              <button type="button" class="task-act-btn" data-move="1" title="Move down" aria-label="Move task down" ${idx === state.tasks.length - 1 ? "disabled style='opacity:0.3;'" : ""}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              <button type="button" class="task-act-btn pressable" data-move="1" title="Move down" aria-label="Move task down" ${idx === state.tasks.length - 1 ? "disabled" : ""}>
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
-              <button type="button" class="task-act-btn" data-edit title="Edit task" aria-label="Edit task">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              <button type="button" class="task-act-btn pressable" data-edit title="Edit task" aria-label="Edit task">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button type="button" class="task-act-btn danger" data-delete title="Delete task" aria-label="Delete task">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
+              <button type="button" class="task-act-btn pressable danger" data-delete title="Delete task" aria-label="Delete task">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
               </button>
             </div>
           `;
 
-          // Check off
           li.querySelector(".task-check").addEventListener("click", () => {
             task.completed = !task.completed;
             if (task.completed && state.activeTaskId === task.id) {
@@ -3677,7 +4332,6 @@
             renderTasks();
           });
 
-          // Select active
           const bodyEl = li.querySelector(".task-body");
           const selectTask = () => {
             if (task.completed) return;
@@ -3693,7 +4347,6 @@
             }
           });
 
-          // Move up/down
           li.querySelectorAll("[data-move]").forEach(btn => {
             btn.addEventListener("click", () => {
               const dir = parseInt(btn.dataset.move, 10);
@@ -3706,13 +4359,11 @@
             });
           });
 
-          // Edit
           li.querySelector("[data-edit]").addEventListener("click", () => {
             editingTaskId = task.id;
             renderTasks();
           });
 
-          // Delete
           li.querySelector("[data-delete]").addEventListener("click", () => {
             state.tasks = state.tasks.filter(t => t.id !== task.id);
             if (state.activeTaskId === task.id) {
@@ -3723,7 +4374,6 @@
             renderTasks();
           });
 
-          // Drag & Drop Reorder
           li.addEventListener("dragstart", (ev) => {
             draggedTaskId = task.id;
             li.classList.add("is-dragging");
@@ -3836,12 +4486,14 @@
          EVENT WIRING
          ============================================================ */
       function wireEvents() {
-        // Header controls
+        // Theme switch with transition suppression so colors never smear
         els.btnTheme.addEventListener("click", () => {
-          state.theme = state.theme === "dark" ? "light" : "dark";
-          saveState();
-          renderHeaderButtons();
-          renderTimer();
+          runWithoutTransitions(() => {
+            state.theme = state.theme === "dark" ? "light" : "dark";
+            saveState();
+            renderHeaderButtons();
+            renderTimer();
+          });
         });
 
         els.btnNotify.addEventListener("click", toggleNotifications);
@@ -3850,6 +4502,12 @@
         els.btnCloseSettings.addEventListener("click", closeModals);
         els.btnCloseShortcuts.addEventListener("click", closeModals);
         els.backdrop.addEventListener("click", closeModals);
+
+        // Clicking the active task pill scrolls/focuses the task input cleanly
+        els.activeTaskPill.addEventListener("click", () => {
+          els.taskTitleInput.focus();
+          els.taskTitleInput.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
 
         // Phase switcher
         els.phaseBtns.forEach(btn => {
@@ -3864,8 +4522,8 @@
 
         // Timer primary controls
         els.btnStartPause.addEventListener("click", toggleStartPause);
-        els.btnReset.addEventListener("click", resetTimer);
-        els.btnSkip.addEventListener("click", skipPhase);
+        els.btnReset.addEventListener("click", () => resetTimer());
+        els.btnSkip.addEventListener("click", () => skipPhase());
 
         // Draggable SVG ring
         els.ringHandleHit.addEventListener("pointerdown", (e) => beginRingDrag(e, false));
@@ -3874,7 +4532,6 @@
         els.ringStage.addEventListener("pointerup", endRingDrag);
         els.ringStage.addEventListener("pointercancel", endRingDrag);
 
-        // Keyboard adjustment on ring handle slider
         els.ringHandleHit.addEventListener("keydown", (e) => {
           const curMin = Math.round(state.timer.remainingSeconds / 60);
           if (e.key === "ArrowRight" || e.key === "ArrowUp") {
@@ -4013,7 +4670,7 @@
           showToast("Today's stats & cycle dots reset.");
         });
 
-        // Global Keyboard Shortcuts (disabled while typing in inputs/modals)
+        // Global Keyboard Shortcuts
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
             if (isAnyModalOpen()) {
@@ -4045,16 +4702,15 @@
           if (isAnyModalOpen()) return;
 
           if (e.code === "Space") {
-            // Avoid double-triggering if a button already has focus
             if (tag === "BUTTON") return;
             e.preventDefault();
             toggleStartPause();
           } else if (e.key === "r" || e.key === "R") {
             e.preventDefault();
-            resetTimer();
+            resetTimer({ instant: true });
           } else if (e.key === "s" || e.key === "S") {
             e.preventDefault();
-            skipPhase();
+            skipPhase({ instant: true });
           } else if (e.key === "m" || e.key === "M") {
             e.preventDefault();
             state.ambient.muted = !state.ambient.muted;
@@ -4066,30 +4722,31 @@
             e.preventDefault();
             const resetCycle = state.timer.phase === "long" &&
               state.stats.cycleCount >= state.settings.longBreakInterval;
-            switchPhase("focus", { resetCycleIfLeavingLong: resetCycle });
+            switchPhase("focus", { resetCycleIfLeavingLong: resetCycle, instant: true });
           } else if (e.key === "2") {
             e.preventDefault();
-            switchPhase("short");
+            switchPhase("short", { instant: true });
           } else if (e.key === "3") {
             e.preventDefault();
-            switchPhase("long");
+            switchPhase("long", { instant: true });
           }
         });
 
-        // Catch up accurately when returning to a backgrounded tab
         document.addEventListener("visibilitychange", () => {
-          if (!document.hidden) {
-            checkMidnightRollover();
-            if (state.timer.status === "running" && state.timer.endTime) {
-              const now = Date.now();
-              accumulateFocusTime(now);
-              const msLeft = state.timer.endTime - now;
-              if (msLeft <= 0) {
-                completeCurrentPhase({ awayMode: false });
-              } else {
-                state.timer.remainingSeconds = Math.ceil(msLeft / 1000);
-                renderTimer();
-              }
+          if (document.hidden) {
+            syncSmoothRingLoop();
+            return;
+          }
+          checkMidnightRollover();
+          if (state.timer.status === "running" && state.timer.endTime) {
+            const now = Date.now();
+            accumulateFocusTime(now);
+            const msLeft = state.timer.endTime - now;
+            if (msLeft <= 0) {
+              completeCurrentPhase({ awayMode: false });
+            } else {
+              state.timer.remainingSeconds = Math.ceil(msLeft / 1000);
+              renderTimer();
             }
           }
         });
@@ -4107,18 +4764,19 @@
         document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
         document.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
 
-        // Periodic local midnight check if left open overnight
         setInterval(checkMidnightRollover, 30000);
       }
 
       /* ============================================================
-         BOOT
+         BOOT (Skip state icon animations on first mount)
          ============================================================ */
       buildRingTicks();
       buildAmbientTiles();
       reconcilePersistedTimerOnLoad();
       wireEvents();
-      renderAll();
+      runWithoutTransitions(() => {
+        renderAll();
+      });
       startTickLoop();
     })();
   </script>
